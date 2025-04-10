@@ -1,22 +1,43 @@
-Ogólny opis systemu
-Tworzona przez nas aplikacja internetowa służy do zarządzania serwisem komputerowym poprzez wsparcie procesów związanych z obsługą zgłoszeń serwisowych oraz zarządzaniem inwentarzem. Aplikacja będzie oparta na języku C# z wykorzystaniem technologii ADO .NET do komunikacji z relacyjną bazą danych, w której przechowywane będą wszystkie kluczowe informacje, w tym dane użytkowników, zgłoszenia, wiadomości oraz stan magazynowy serwisu.
-System będzie posiadał mechanizm uwierzytelniania użytkowników z podziałem na dwie role klientów i pracowników. Pracownicy natomiast będą mieli dostęp do panelu zarządzania, w którym będą wykonywać czynności związane z zarządzaniem serwisem.
+Ogólny opis systemu: 
+
+Tworzona przez nas aplikacja internetowa służy do zarządzania serwisem komputerowym poprzez wsparcie procesów związanych z obsługą zgłoszeń serwisowych oraz zarządzaniem inwentarzem. Aplikacja będzie oparta na języku C# z wykorzystaniem technologii ADO .NET do komunikacji z relacyjną bazą danych, w której przechowywane będą wszystkie kluczowe informacje, w tym dane użytkowników, zgłoszenia, wiadomości oraz stan magazynowy serwisu. 
+
+System będzie posiadał mechanizm uwierzytelniania użytkowników z podziałem na dwie role: klientów i pracowników. Pracownicy natomiast będą mieli dostęp do panelu zarządzania, w którym będą wykonywać czynności związane z zarządzaniem serwisem, oraz komunikacją z klientem. 
+
+  
+
+Funkcjonalności: 
+
+  
+
+Klient: 
+
+- Logowanie się do systemu  
+
+- Tworzenie zgłoszeń serwisowych opisujących problemy ze sprzętem wymagającym naprawy 
+
+- Wymiana wiadomości z pracownikami serwisu zajmujących się zgłoszeniem  
+
+  
+
+Pracownik serwisu: 
+
+-  przeglądanie i odpowiadanie na zgłoszenia klientów (komunikacja poprzez system wiadomości w ramach konkretnego zgłoszenia) 
+
+- zmienianie statusu zgłoszeń (np. ‘w trakcie’, ‘zakończone’) 
+
+- zarządzanie inwentarzem serwisu (dodawanie, edycja, usuwanie sprzętu i części) 
+
+- sporządzanie zamówienia na brakujące produkty w celu uzupełnienia wyposażenia serwisu. 
+
+  
+
  
-Funkcjonalności
- 
-Klient
-- Logowanie się do systemu 
-- Tworzenie zgłoszeń serwisowych opisujących problemy ze sprzętem wymagającym naprawy
-- Wymiana wiadomości z pracownikami serwisu zajmujących się zgłoszeniem 
- 
-Pracownik serwisu
--  przeglądanie i odpowiadanie na zgłoszenia klientów (komunikacja poprzez system wiadomości w ramach konkretnego zgłoszenia)
-- zmienianie statusu zgłoszeń (np. ‘w trakcie’, ‘zakończone’)
-- zarządzanie inwentarzem serwisu (dodawanie, edycja, usuwanie sprzętu i części)
-- sporządzanie zamówienia na brakujące produkty w celu uzupełnienia wyposażenia serwisu.
+
  
 
+ 
 
+ 
 
-
-
+ 
