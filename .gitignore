@@ -1,0 +1,43 @@
+# Ignore binary files
+*.exe
+*.dll
+*.so
+*.o
+*.a
+*.bin
+*.class
+*.jar
+*.pyc
+*.pyo
+*.obj
+*.out
+*.app
+*.dmg
+*.ipa
+*.apk
+*.zip
+*.tar
+*.gz
+*.7z
+*.tgz
+*.xz
+*.msi
+*.deb
+*.rpm
+
+# Ignore build directories
+/build/
+/bin/
+/obj/
+/dist/
+/out/
+
+# Ignore IDE specific files
+/.vs/
+
+# Ignore other common binary files
+*.log
+*.cache
+*.tmp
+*.swp
+*.swo
