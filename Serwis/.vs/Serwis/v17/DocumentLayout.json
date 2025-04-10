@@ -1,0 +1,210 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\idal\\iuzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|solutionrelative:idal\\iuzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\dal\\uzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|solutionrelative:dal\\uzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\ibll\\iuzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|solutionrelative:ibll\\iuzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\bll\\uzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|solutionrelative:bll\\uzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2FD4E0F-F59D-4508-ADC7-10438F19F2B4}|KonsolaTestowa\\KonsolaTestowa.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\konsolatestowa\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2FD4E0F-F59D-4508-ADC7-10438F19F2B4}|KonsolaTestowa\\KonsolaTestowa.csproj|solutionrelative:konsolatestowa\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SerwisKomp2/True/SqlTable/dbo.Uzytkownicy.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122855_Init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DAL\\Migrations\\20250410122855_Init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\dal\\dbserwis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|solutionrelative:dal\\dbserwis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\student\\desktop\\kd\\magisterka\\taiib-projekt\\serwis\\model\\uzytkownik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\uzytkownik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DAL\\Migrations\\20250410122727_Init2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UzytkownicyWSerwisie.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\BLL\\UzytkownicyWSerwisie.cs",
+              "RelativeDocumentMoniker": "BLL\\UzytkownicyWSerwisie.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\BLL\\UzytkownicyWSerwisie.cs",
+              "RelativeToolTip": "BLL\\UzytkownicyWSerwisie.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:41:12.888Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IUzytkownicyWSerwisie.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IBLL\\IUzytkownicyWSerwisie.cs",
+              "RelativeDocumentMoniker": "IBLL\\IUzytkownicyWSerwisie.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IBLL\\IUzytkownicyWSerwisie.cs",
+              "RelativeToolTip": "IBLL\\IUzytkownicyWSerwisie.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:37:57.757Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20250410122855_Init.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122855_Init.cs",
+              "RelativeDocumentMoniker": "DAL\\Migrations\\20250410122855_Init.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122855_Init.cs",
+              "RelativeToolTip": "DAL\\Migrations\\20250410122855_Init.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:28:55.447Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "20250410122727_Init2.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs",
+              "RelativeDocumentMoniker": "DAL\\Migrations\\20250410122727_Init2.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs",
+              "RelativeToolTip": "DAL\\Migrations\\20250410122727_Init2.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:27:27.472Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\KonsolaTestowa\\Program.cs",
+              "RelativeDocumentMoniker": "KonsolaTestowa\\Program.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\KonsolaTestowa\\Program.cs",
+              "RelativeToolTip": "KonsolaTestowa\\Program.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAA3AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:25:21.334Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UzytkownikRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\UzytkownikRepository.cs",
+              "RelativeDocumentMoniker": "DAL\\UzytkownikRepository.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\UzytkownikRepository.cs",
+              "RelativeToolTip": "DAL\\UzytkownikRepository.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAAAowBQAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:16:01.944Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IUzytkownikRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IUzytkownikRepository.cs",
+              "RelativeDocumentMoniker": "IDAL\\IUzytkownikRepository.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IUzytkownikRepository.cs",
+              "RelativeToolTip": "IDAL\\IUzytkownikRepository.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAASAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:00:28.824Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "dbo.Uzytkownicy [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SerwisKomp2/True/SqlTable/dbo.Uzytkownicy.sql",
+              "ToolTip": "dbo.Uzytkownicy [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-04-10T12:31:18.644Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DbSerwis.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\DbSerwis.cs",
+              "RelativeDocumentMoniker": "DAL\\DbSerwis.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\DbSerwis.cs",
+              "RelativeToolTip": "DAL\\DbSerwis.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:08:34.884Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Uzytkownik.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Uzytkownik.cs",
+              "RelativeDocumentMoniker": "Model\\Uzytkownik.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Uzytkownik.cs",
+              "RelativeToolTip": "Model\\Uzytkownik.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:02:05.29Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

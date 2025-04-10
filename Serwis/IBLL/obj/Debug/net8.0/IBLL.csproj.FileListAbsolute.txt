@@ -1,0 +1,16 @@
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\bin\Debug\net8.0\IBLL.deps.json
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\bin\Debug\net8.0\IBLL.dll
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\bin\Debug\net8.0\IBLL.pdb
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\bin\Debug\net8.0\Model.dll
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\bin\Debug\net8.0\Model.pdb
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.csproj.AssemblyReference.cache
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.AssemblyInfoInputs.cache
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.AssemblyInfo.cs
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.csproj.CoreCompileInputs.cache
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.sourcelink.json
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.csproj.Up2Date
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.dll
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\refint\IBLL.dll
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\IBLL.pdb
+C:\Users\Student\Desktop\KD\Magisterka\taiib-projekt\Serwis\IBLL\obj\Debug\net8.0\ref\IBLL.dll
