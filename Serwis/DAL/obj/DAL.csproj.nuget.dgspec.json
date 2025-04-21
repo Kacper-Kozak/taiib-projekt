@@ -1,24 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\DAL.csproj": {}
+    "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\DAL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\DAL.csproj": {
+    "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\DAL.csproj",
+        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\DAL.csproj",
         "projectName": "DAL",
-        "projectPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\DAL.csproj",
-        "packagesPath": "C:\\Users\\Student\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\obj\\",
+        "projectPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\DAL.csproj",
+        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Student\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -27,15 +26,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IDAL.csproj": {
-                "projectPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IDAL.csproj"
+              "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IDAL.csproj": {
+                "projectPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IDAL.csproj"
               }
             }
           }
@@ -49,7 +47,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -92,25 +91,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.204/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IDAL.csproj": {
+    "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IDAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IDAL.csproj",
+        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IDAL.csproj",
         "projectName": "IDAL",
-        "projectPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\IDAL.csproj",
-        "packagesPath": "C:\\Users\\Student\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\IDAL\\obj\\",
+        "projectPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IDAL.csproj",
+        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Student\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -119,15 +117,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Model.csproj": {
-                "projectPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Model.csproj"
+              "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Model.csproj": {
+                "projectPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Model.csproj"
               }
             }
           }
@@ -141,7 +138,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -162,25 +160,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.204/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Model.csproj": {
+    "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Model.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Model.csproj",
+        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Model.csproj",
         "projectName": "Model",
-        "projectPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\Model.csproj",
-        "packagesPath": "C:\\Users\\Student\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\Model\\obj\\",
+        "projectPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Model.csproj",
+        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Student\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -189,7 +186,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -207,7 +203,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -228,7 +225,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.204/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

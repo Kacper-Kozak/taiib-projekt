@@ -1,4 +1,5 @@
 ﻿using IDAL;
+using Microsoft.EntityFrameworkCore;
 using Model;
 using System;
 using System.Collections.Generic;
@@ -11,17 +12,23 @@ namespace DAL
     public class UzytkownikRepository : IUzytkownikRepository
     {
         public DbSerwis db;
+
         public UzytkownikRepository(DbSerwis db) { 
-        this.db = db;
+            this.db = db;
         }
+
         public void DeleteUzytkownik(int uzytkownikId)
         {
-            throw new NotImplementedException();
+            var uzytkownik = db.Uzytkownicy.Find(uzytkownikId);
+            if (uzytkownik != null)
+            {
+                db.Uzytkownicy.Remove(uzytkownik);
+            }
         }
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            db.Dispose();
         }
 
         public IQueryable<Uzytkownik> GetUzytkownicy()
@@ -31,22 +38,30 @@ namespace DAL
 
         public Uzytkownik GetUzytkownikByID(int uzytkownikId)
         {
-            throw new NotImplementedException();
+            return db.Uzytkownicy.Find(uzytkownikId);
         }
 
         public void InsertUzytkownik(Uzytkownik uzytkownik)
         {
-            throw new NotImplementedException();
+            if (uzytkownik == null)
+            {
+                throw new ArgumentNullException(nameof(uzytkownik));
+            }
+            db.Uzytkownicy.Add(uzytkownik);
         }
 
         public void Save()
         {
-            throw new NotImplementedException();
+            db.SaveChanges();
         }
 
         public void UpdateUzytkownik(Uzytkownik uzytkownik)
         {
-            throw new NotImplementedException();
+            if (uzytkownik == null)
+            {
+                throw new ArgumentNullException(nameof(uzytkownik));
+            }
+            db.Entry(uzytkownik).State = EntityState.Modified;
         }
     }
 }
