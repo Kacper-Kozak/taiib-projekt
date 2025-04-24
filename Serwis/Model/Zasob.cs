@@ -9,9 +9,10 @@ namespace Model
     public class Zasob
     {
         public int ZasobId { get; set; }
-
         public string Nazwa { get; set; }
-
         public int Ilosc { get; set; }
+
+        public ICollection<Zamowienie> Zamowienia { get; set; }
     }
+
 }

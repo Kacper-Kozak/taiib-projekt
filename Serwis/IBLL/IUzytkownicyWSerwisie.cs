@@ -4,7 +4,7 @@ namespace IBLL
 {
     public interface IUzytkownicyWSerwisie
     {
-        int PoliczUzytkowników();
-        IEnumerable<Uzytkownik> PobierzPosortowanychUrzytkonikow();
+        int PoliczUzytkownikow();
+        IEnumerable<Uzytkownik> PobierzPosortowanychUzytkownikow();
     }
 }

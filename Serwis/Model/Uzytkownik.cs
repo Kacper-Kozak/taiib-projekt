@@ -1,14 +1,20 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Model
 {
     public class Uzytkownik
     {
-        public int UzytkownikId {  get; set; }
+        public int UzytkownikId { get; set; }
 
         [MaxLength(100)]
         public string Nazwa { get; set; }
 
+        [MaxLength(50)]
         public string Rola { get; set; }
+
+        public ICollection<Zamowienie> Zamowienia { get; set; }
+        public ICollection<Zlecenie> ZleceniaZleceniodawcy { get; set; }
+        public ICollection<Zlecenie> ZleceniaWykonawcy { get; set; }
     }
 }

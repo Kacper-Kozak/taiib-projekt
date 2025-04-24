@@ -4,11 +4,11 @@ namespace IDAL
 {
     public interface IUzytkownikRepository : IDisposable
     {
-        IQueryable<Uzytkownik> GetUzytkownicy();
-        Uzytkownik GetUzytkownikByID(int uzytkownikId);
-        void InsertUzytkownik(Uzytkownik uzytkownik );
-        void DeleteUzytkownik(int uzytkownikId);
-        void UpdateUzytkownik(Uzytkownik uzytkownik);
-        void Save();
+        IQueryable<Uzytkownik> PobierzUzytkownikow();
+        Uzytkownik PobierzUzytkownikaPoId(int id);
+        void DodajUzytkownika(Uzytkownik uzytkownik);
+        void UsunUzytkownika(int id);
+        void AktualizujUzytkownika(Uzytkownik uzytkownik);
+        void Zapisz();
     }
 }

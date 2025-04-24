@@ -1,64 +1,84 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\",
+  "WorkspaceRootPath": "D:\\Programowanie\\Talib\\Serwis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\dal\\uzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Programowanie\\Talib\\Serwis\\DAL\\Migrations\\20250424155330_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DAL\\Migrations\\20250424155330_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|d:\\programowanie\\talib\\serwis\\dal\\uzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|solutionrelative:dal\\uzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\dal\\dbserwis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|d:\\programowanie\\talib\\serwis\\dal\\sprzetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|solutionrelative:dal\\sprzetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|d:\\programowanie\\talib\\serwis\\dal\\dbserwis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|solutionrelative:dal\\dbserwis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\idal\\iuzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|solutionrelative:idal\\iuzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\ibll\\iuzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|solutionrelative:ibll\\iuzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\model\\zasob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\zasob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\model\\sprzet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\sprzet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\model\\uzytkownik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\uzytkownik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\model\\wiadomosc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\wiadomosc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\model\\zamowienie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\zamowienie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\model\\zlecenie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|d:\\programowanie\\talib\\serwis\\model\\zlecenie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\zlecenie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\bll\\uzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|d:\\programowanie\\talib\\serwis\\model\\zasob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\zasob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|d:\\programowanie\\talib\\serwis\\model\\zamowienie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\zamowienie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|d:\\programowanie\\talib\\serwis\\model\\wiadomosc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\wiadomosc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|d:\\programowanie\\talib\\serwis\\model\\uzytkownik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\uzytkownik.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|d:\\programowanie\\talib\\serwis\\model\\sprzet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28E8C951-E58F-4B62-98D2-189E5DD75787}|Model\\Model.csproj|solutionrelative:model\\sprzet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|d:\\programowanie\\talib\\serwis\\idal\\iuzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|solutionrelative:idal\\iuzytkownikrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|d:\\programowanie\\talib\\serwis\\idal\\isprzetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB5B3000-0E3D-4B98-A2D4-7C69517D2834}|IDAL\\IDAL.csproj|solutionrelative:idal\\isprzetrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|d:\\programowanie\\talib\\serwis\\ibll\\iuzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|solutionrelative:ibll\\iuzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|d:\\programowanie\\talib\\serwis\\ibll\\izarzadzaniesprzetem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26AB0C57-46D8-4C67-9293-35B9489F351A}|IBLL\\IBLL.csproj|solutionrelative:ibll\\izarzadzaniesprzetem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Programowanie\\Talib\\Serwis\\IDAL\\Migrations\\20250424153612_Wszystko.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:IDAL\\Migrations\\20250424153612_Wszystko.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B2FD4E0F-F59D-4508-ADC7-10438F19F2B4}|KonsolaTestowa\\KonsolaTestowa.csproj|d:\\programowanie\\talib\\serwis\\konsolatestowa\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2FD4E0F-F59D-4508-ADC7-10438F19F2B4}|KonsolaTestowa\\KonsolaTestowa.csproj|solutionrelative:konsolatestowa\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|d:\\programowanie\\talib\\serwis\\bll\\uzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|solutionrelative:bll\\uzytkownicywserwisie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B2FD4E0F-F59D-4508-ADC7-10438F19F2B4}|KonsolaTestowa\\KonsolaTestowa.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\konsolatestowa\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B2FD4E0F-F59D-4508-ADC7-10438F19F2B4}|KonsolaTestowa\\KonsolaTestowa.csproj|solutionrelative:konsolatestowa\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|d:\\programowanie\\talib\\serwis\\bll\\zarzadzaniesprzetem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{931E3703-926D-49A5-83FF-6FFFC8871D79}|BLL\\BLL.csproj|solutionrelative:bll\\zarzadzaniesprzetem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SerwisKomp2/True/SqlTable/dbo.Uzytkownicy.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|c:\\users\\admin\\desktop\\taiib-projekt-main\\serwis\\dal\\migrations\\20250410122855_init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9E1A59FB-397A-4950-BBEA-EC943D4152D8}|DAL\\DAL.csproj|solutionrelative:dal\\migrations\\20250410122855_init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -68,141 +88,235 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Zasob.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Zasob.cs",
-              "RelativeDocumentMoniker": "Model\\Zasob.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Zasob.cs",
-              "RelativeToolTip": "Model\\Zasob.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "20250424155330_Initial.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\DAL\\Migrations\\20250424155330_Initial.cs",
+              "RelativeDocumentMoniker": "DAL\\Migrations\\20250424155330_Initial.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\DAL\\Migrations\\20250424155330_Initial.cs",
+              "RelativeToolTip": "DAL\\Migrations\\20250424155330_Initial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-21T18:49:39.904Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Wiadomosc.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Wiadomosc.cs",
-              "RelativeDocumentMoniker": "Model\\Wiadomosc.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Wiadomosc.cs",
-              "RelativeToolTip": "Model\\Wiadomosc.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-21T18:45:53.44Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Sprzet.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Sprzet.cs",
-              "RelativeDocumentMoniker": "Model\\Sprzet.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Sprzet.cs",
-              "RelativeToolTip": "Model\\Sprzet.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-21T18:45:41.006Z",
+              "WhenOpened": "2025-04-24T15:53:30.737Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "Zlecenie.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Zlecenie.cs",
-              "RelativeDocumentMoniker": "Model\\Zlecenie.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Zlecenie.cs",
-              "RelativeToolTip": "Model\\Zlecenie.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAoAAAAAAAAAA==",
+              "Title": "Sprzet.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\Model\\Sprzet.cs",
+              "RelativeDocumentMoniker": "Model\\Sprzet.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\Model\\Sprzet.cs",
+              "RelativeToolTip": "Model\\Sprzet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-21T18:44:13.741Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-21T18:45:41.006Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "Zamowienie.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Zamowienie.cs",
-              "RelativeDocumentMoniker": "Model\\Zamowienie.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Zamowienie.cs",
-              "RelativeToolTip": "Model\\Zamowienie.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAqAAAAAAAAAA==",
+              "Title": "Uzytkownik.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\Model\\Uzytkownik.cs",
+              "RelativeDocumentMoniker": "Model\\Uzytkownik.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\Model\\Uzytkownik.cs",
+              "RelativeToolTip": "Model\\Uzytkownik.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-21T18:42:32.716Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-10T12:02:05.29Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "UzytkownicyWSerwisie.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\BLL\\UzytkownicyWSerwisie.cs",
-              "RelativeDocumentMoniker": "BLL\\UzytkownicyWSerwisie.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\BLL\\UzytkownicyWSerwisie.cs",
-              "RelativeToolTip": "BLL\\UzytkownicyWSerwisie.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "Zamowienie.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\Model\\Zamowienie.cs",
+              "RelativeDocumentMoniker": "Model\\Zamowienie.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\Model\\Zamowienie.cs",
+              "RelativeToolTip": "Model\\Zamowienie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:41:12.888Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-21T18:42:32.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Wiadomosc.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\Model\\Wiadomosc.cs",
+              "RelativeDocumentMoniker": "Model\\Wiadomosc.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\Model\\Wiadomosc.cs",
+              "RelativeToolTip": "Model\\Wiadomosc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-21T18:45:53.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Zasob.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\Model\\Zasob.cs",
+              "RelativeDocumentMoniker": "Model\\Zasob.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\Model\\Zasob.cs",
+              "RelativeToolTip": "Model\\Zasob.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-21T18:49:39.904Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Zlecenie.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\Model\\Zlecenie.cs",
+              "RelativeDocumentMoniker": "Model\\Zlecenie.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\Model\\Zlecenie.cs",
+              "RelativeToolTip": "Model\\Zlecenie.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAUwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-21T18:44:13.741Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "IUzytkownicyWSerwisie.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IBLL\\IUzytkownicyWSerwisie.cs",
-              "RelativeDocumentMoniker": "IBLL\\IUzytkownicyWSerwisie.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IBLL\\IUzytkownicyWSerwisie.cs",
-              "RelativeToolTip": "IBLL\\IUzytkownicyWSerwisie.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:37:57.757Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UzytkownikRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\UzytkownikRepository.cs",
-              "RelativeDocumentMoniker": "DAL\\UzytkownikRepository.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\UzytkownikRepository.cs",
-              "RelativeToolTip": "DAL\\UzytkownikRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD8AAAA+AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:16:01.944Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "IUzytkownikRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IUzytkownikRepository.cs",
-              "RelativeDocumentMoniker": "IDAL\\IUzytkownikRepository.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\IDAL\\IUzytkownikRepository.cs",
-              "RelativeToolTip": "IDAL\\IUzytkownikRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:00:28.824Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "DbSerwis.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\DbSerwis.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\DAL\\DbSerwis.cs",
               "RelativeDocumentMoniker": "DAL\\DbSerwis.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\DbSerwis.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\DAL\\DbSerwis.cs",
               "RelativeToolTip": "DAL\\DbSerwis.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAMwBMAAAD1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-10T12:08:34.884Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SprzetRepository.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\DAL\\SprzetRepository.cs",
+              "RelativeDocumentMoniker": "DAL\\SprzetRepository.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\DAL\\SprzetRepository.cs",
+              "RelativeToolTip": "DAL\\SprzetRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T15:08:42.544Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UzytkownikRepository.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\DAL\\UzytkownikRepository.cs",
+              "RelativeDocumentMoniker": "DAL\\UzytkownikRepository.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\DAL\\UzytkownikRepository.cs",
+              "RelativeToolTip": "DAL\\UzytkownikRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:16:01.944Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IUzytkownikRepository.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\IDAL\\IUzytkownikRepository.cs",
+              "RelativeDocumentMoniker": "IDAL\\IUzytkownikRepository.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\IDAL\\IUzytkownikRepository.cs",
+              "RelativeToolTip": "IDAL\\IUzytkownikRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:00:28.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ISprzetRepository.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\IDAL\\ISprzetRepository.cs",
+              "RelativeDocumentMoniker": "IDAL\\ISprzetRepository.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\IDAL\\ISprzetRepository.cs",
+              "RelativeToolTip": "IDAL\\ISprzetRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T15:08:12.962Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 12,
+              "Title": "IUzytkownicyWSerwisie.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\IBLL\\IUzytkownicyWSerwisie.cs",
+              "RelativeDocumentMoniker": "IBLL\\IUzytkownicyWSerwisie.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\IBLL\\IUzytkownicyWSerwisie.cs",
+              "RelativeToolTip": "IBLL\\IUzytkownicyWSerwisie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:37:57.757Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IZarzadzanieSprzetem.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\IBLL\\IZarzadzanieSprzetem.cs",
+              "RelativeDocumentMoniker": "IBLL\\IZarzadzanieSprzetem.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\IBLL\\IZarzadzanieSprzetem.cs",
+              "RelativeToolTip": "IBLL\\IZarzadzanieSprzetem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T15:09:24.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20250424153612_Wszystko.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\IDAL\\Migrations\\20250424153612_Wszystko.cs",
+              "RelativeDocumentMoniker": "IDAL\\Migrations\\20250424153612_Wszystko.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\IDAL\\Migrations\\20250424153612_Wszystko.cs",
+              "RelativeToolTip": "IDAL\\Migrations\\20250424153612_Wszystko.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T15:36:12.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\KonsolaTestowa\\Program.cs",
+              "RelativeDocumentMoniker": "KonsolaTestowa\\Program.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\KonsolaTestowa\\Program.cs",
+              "RelativeToolTip": "KonsolaTestowa\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAmwA8AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:25:21.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "UzytkownicyWSerwisie.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\BLL\\UzytkownicyWSerwisie.cs",
+              "RelativeDocumentMoniker": "BLL\\UzytkownicyWSerwisie.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\BLL\\UzytkownicyWSerwisie.cs",
+              "RelativeToolTip": "BLL\\UzytkownicyWSerwisie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T12:41:12.888Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ZarzadzanieSprzetem.cs",
+              "DocumentMoniker": "D:\\Programowanie\\Talib\\Serwis\\BLL\\ZarzadzanieSprzetem.cs",
+              "RelativeDocumentMoniker": "BLL\\ZarzadzanieSprzetem.cs",
+              "ToolTip": "D:\\Programowanie\\Talib\\Serwis\\BLL\\ZarzadzanieSprzetem.cs",
+              "RelativeToolTip": "BLL\\ZarzadzanieSprzetem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T15:09:54.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
               "Title": "dbo.Uzytkownicy.sql",
               "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SerwisKomp2/True/SqlTable/dbo.Uzytkownicy.sql",
               "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SerwisKomp2/True/SqlTable/dbo.Uzytkownicy.sql",
@@ -211,53 +325,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Uzytkownik.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Uzytkownik.cs",
-              "RelativeDocumentMoniker": "Model\\Uzytkownik.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\Model\\Uzytkownik.cs",
-              "RelativeToolTip": "Model\\Uzytkownik.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:02:05.29Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\KonsolaTestowa\\Program.cs",
-              "RelativeDocumentMoniker": "KonsolaTestowa\\Program.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\KonsolaTestowa\\Program.cs",
-              "RelativeToolTip": "KonsolaTestowa\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:25:21.334Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 19,
               "Title": "20250410122727_Init2.cs",
               "DocumentMoniker": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs",
               "ToolTip": "C:\\Users\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs",
-              "RelativeToolTip": "..\\..\\..\\..\\Student\\Desktop\\KD\\Magisterka\\taiib-projekt\\Serwis\\DAL\\Migrations\\20250410122727_Init2.cs",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-10T12:27:27.472Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "20250410122855_Init.cs",
-              "DocumentMoniker": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\Migrations\\20250410122855_Init.cs",
-              "RelativeDocumentMoniker": "DAL\\Migrations\\20250410122855_Init.cs",
-              "ToolTip": "C:\\Users\\Admin\\Desktop\\taiib-projekt-main\\Serwis\\DAL\\Migrations\\20250410122855_Init.cs",
-              "RelativeToolTip": "DAL\\Migrations\\20250410122855_Init.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-10T12:28:55.447Z",
-              "EditorCaption": ""
             }
           ]
         }

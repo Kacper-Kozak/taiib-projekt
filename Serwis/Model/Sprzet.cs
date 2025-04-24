@@ -12,7 +12,10 @@ namespace Model
         public int SprzetId { get; set; }
 
         public string Nazwa { get; set; }
-
         public string Typ { get; set; }
+
+        public int ZlecenieId { get; set; }
+
+        public Zlecenie Zlecenie { get; set; }
     }
 }

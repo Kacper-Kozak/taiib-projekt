@@ -1,67 +1,39 @@
 ﻿using IDAL;
 using Microsoft.EntityFrameworkCore;
 using Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DAL
 {
     public class UzytkownikRepository : IUzytkownikRepository
     {
-        public DbSerwis db;
+        private readonly DbSerwis db;
 
-        public UzytkownikRepository(DbSerwis db) { 
-            this.db = db;
-        }
+        public UzytkownikRepository(DbSerwis db) => this.db = db;
 
-        public void DeleteUzytkownik(int uzytkownikId)
+        public IQueryable<Uzytkownik> PobierzUzytkownikow() => db.Uzytkownicy;
+
+        public Uzytkownik PobierzUzytkownikaPoId(int id) => db.Uzytkownicy.Find(id);
+
+        public void DodajUzytkownika(Uzytkownik uzytkownik)
         {
-            var uzytkownik = db.Uzytkownicy.Find(uzytkownikId);
-            if (uzytkownik != null)
-            {
-                db.Uzytkownicy.Remove(uzytkownik);
-            }
-        }
-
-        public void Dispose()
-        {
-            db.Dispose();
-        }
-
-        public IQueryable<Uzytkownik> GetUzytkownicy()
-        {
-            return db.Uzytkownicy;
-        }
-
-        public Uzytkownik GetUzytkownikByID(int uzytkownikId)
-        {
-            return db.Uzytkownicy.Find(uzytkownikId);
-        }
-
-        public void InsertUzytkownik(Uzytkownik uzytkownik)
-        {
-            if (uzytkownik == null)
-            {
-                throw new ArgumentNullException(nameof(uzytkownik));
-            }
+            if (uzytkownik == null) throw new ArgumentNullException(nameof(uzytkownik));
             db.Uzytkownicy.Add(uzytkownik);
         }
 
-        public void Save()
+        public void UsunUzytkownika(int id)
         {
-            db.SaveChanges();
+            var uzytkownik = db.Uzytkownicy.Find(id);
+            if (uzytkownik != null) db.Uzytkownicy.Remove(uzytkownik);
         }
 
-        public void UpdateUzytkownik(Uzytkownik uzytkownik)
+        public void AktualizujUzytkownika(Uzytkownik uzytkownik)
         {
-            if (uzytkownik == null)
-            {
-                throw new ArgumentNullException(nameof(uzytkownik));
-            }
+            if (uzytkownik == null) throw new ArgumentNullException(nameof(uzytkownik));
             db.Entry(uzytkownik).State = EntityState.Modified;
         }
+
+        public void Zapisz() => db.SaveChanges();
+
+        public void Dispose() => db.Dispose();
     }
 }
