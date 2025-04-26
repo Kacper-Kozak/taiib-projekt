@@ -18,7 +18,7 @@ namespace BLL
         public IEnumerable<Zlecenie> PobierzWszystkiePosortowane() =>
             repo.PobierzWszystkie().OrderByDescending(z => z.ZlecenieId);
 
-        public IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(string status) =>
+        public IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status) =>
             repo.PobierzWszystkie().Where(z => z.Status == status).OrderByDescending(z => z.ZlecenieId);
 
         public IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)

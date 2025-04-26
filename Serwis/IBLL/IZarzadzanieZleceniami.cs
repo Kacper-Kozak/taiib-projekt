@@ -10,7 +10,7 @@ namespace IBLL
     public interface IZarzadzanieZleceniami
     {
         IEnumerable<Zlecenie> PobierzWszystkiePosortowane();
-        IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(string status);
+        IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status);
         IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca);
         int PoliczZlecenia();
     }

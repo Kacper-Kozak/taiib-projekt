@@ -11,7 +11,7 @@ namespace Model
         public string Nazwa { get; set; }
 
         [MaxLength(50)]
-        public string Rola { get; set; }
+        public RolaUzytkownika Rola { get; set; }
 
         public ICollection<Zamowienie> Zamowienia { get; set; }
         public ICollection<Zlecenie> ZleceniaZleceniodawcy { get; set; }

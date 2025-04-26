@@ -26,272 +26,272 @@ namespace DAL.Migrations
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("Model.Sprzet", b =>
-                {
-                    b.Property<int>("SprzetId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("SprzetId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SprzetId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SprzetId"));
 
-                    b.Property<string>("Nazwa")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nazwa")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Typ")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Typ")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("ZlecenieId")
-                        .HasColumnType("int");
+                b.Property<int>("ZlecenieId")
+                    .HasColumnType("int");
 
-                    b.HasKey("SprzetId");
+                b.HasKey("SprzetId");
 
-                    b.HasIndex("ZlecenieId");
+                b.HasIndex("ZlecenieId");
 
-                    b.ToTable("Sprzety");
-                });
+                b.ToTable("Sprzety");
+            });
 
             modelBuilder.Entity("Model.Uzytkownik", b =>
-                {
-                    b.Property<int>("UzytkownikId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("UzytkownikId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UzytkownikId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UzytkownikId"));
 
-                    b.Property<string>("Nazwa")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.Property<string>("Nazwa")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("Rola")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                b.Property<string>("Rola")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("UzytkownikId");
+                b.HasKey("UzytkownikId");
 
-                    b.ToTable("Uzytkownicy");
-                });
+                b.ToTable("Uzytkownicy");
+            });
 
             modelBuilder.Entity("Model.Wiadomosc", b =>
-                {
-                    b.Property<int>("WiadomoscId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("WiadomoscId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WiadomoscId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WiadomoscId"));
 
-                    b.Property<int>("AdresatId")
-                        .HasColumnType("int");
+                b.Property<int>("AdresatId")
+                    .HasColumnType("int");
 
-                    b.Property<DateTime>("DataWyslania")
-                        .HasColumnType("datetime2");
+                b.Property<DateTime>("DataWyslania")
+                    .HasColumnType("datetime2");
 
-                    b.Property<int>("NadawcaId")
-                        .HasColumnType("int");
+                b.Property<int>("NadawcaId")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Tresc")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Tresc")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("ZlecenieId")
-                        .HasColumnType("int");
+                b.Property<int>("ZlecenieId")
+                    .HasColumnType("int");
 
-                    b.HasKey("WiadomoscId");
+                b.HasKey("WiadomoscId");
 
-                    b.HasIndex("AdresatId");
+                b.HasIndex("AdresatId");
 
-                    b.HasIndex("NadawcaId");
+                b.HasIndex("NadawcaId");
 
-                    b.HasIndex("ZlecenieId");
+                b.HasIndex("ZlecenieId");
 
-                    b.ToTable("Wiadomosci");
-                });
+                b.ToTable("Wiadomosci");
+            });
 
             modelBuilder.Entity("Model.Zamowienie", b =>
-                {
-                    b.Property<int>("ZamowienieId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("ZamowienieId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ZamowienieId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ZamowienieId"));
 
-                    b.Property<DateTime>("Data")
-                        .HasColumnType("datetime2");
+                b.Property<DateTime>("Data")
+                    .HasColumnType("datetime2");
 
-                    b.Property<int?>("UzytkownikId")
-                        .HasColumnType("int");
+                b.Property<int?>("UzytkownikId")
+                    .HasColumnType("int");
 
-                    b.HasKey("ZamowienieId");
+                b.HasKey("ZamowienieId");
 
-                    b.HasIndex("UzytkownikId");
+                b.HasIndex("UzytkownikId");
 
-                    b.ToTable("Zamowienia");
-                });
+                b.ToTable("Zamowienia");
+            });
 
             modelBuilder.Entity("Model.Zasob", b =>
-                {
-                    b.Property<int>("ZasobId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("ZasobId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ZasobId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ZasobId"));
 
-                    b.Property<int>("Ilosc")
-                        .HasColumnType("int");
+                b.Property<int>("Ilosc")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Nazwa")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nazwa")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ZasobId");
+                b.HasKey("ZasobId");
 
-                    b.ToTable("Zasoby");
-                });
+                b.ToTable("Zasoby");
+            });
 
             modelBuilder.Entity("Model.Zlecenie", b =>
-                {
-                    b.Property<int>("ZlecenieId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("ZlecenieId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ZlecenieId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ZlecenieId"));
 
-                    b.Property<string>("Opis")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                b.Property<string>("Opis")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("WykonawcaId")
-                        .HasColumnType("int");
+                b.Property<int>("WykonawcaId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("ZleceniodawcaId")
-                        .HasColumnType("int");
+                b.Property<int>("ZleceniodawcaId")
+                    .HasColumnType("int");
 
-                    b.HasKey("ZlecenieId");
+                b.HasKey("ZlecenieId");
 
-                    b.HasIndex("WykonawcaId");
+                b.HasIndex("WykonawcaId");
 
-                    b.HasIndex("ZleceniodawcaId");
+                b.HasIndex("ZleceniodawcaId");
 
-                    b.ToTable("Zlecenia");
-                });
+                b.ToTable("Zlecenia");
+            });
 
             modelBuilder.Entity("ZamowienieZasob", b =>
-                {
-                    b.Property<int>("ZamowieniaZamowienieId")
-                        .HasColumnType("int");
+            {
+                b.Property<int>("ZamowieniaZamowienieId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("ZasobyZasobId")
-                        .HasColumnType("int");
+                b.Property<int>("ZasobyZasobId")
+                    .HasColumnType("int");
 
-                    b.HasKey("ZamowieniaZamowienieId", "ZasobyZasobId");
+                b.HasKey("ZamowieniaZamowienieId", "ZasobyZasobId");
 
-                    b.HasIndex("ZasobyZasobId");
+                b.HasIndex("ZasobyZasobId");
 
-                    b.ToTable("ZamowienieZasob");
-                });
+                b.ToTable("ZamowienieZasob");
+            });
 
             modelBuilder.Entity("Model.Sprzet", b =>
-                {
-                    b.HasOne("Model.Zlecenie", "Zlecenie")
-                        .WithMany("Sprzety")
-                        .HasForeignKey("ZlecenieId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+            {
+                b.HasOne("Model.Zlecenie", "Zlecenie")
+                    .WithMany("Sprzety")
+                    .HasForeignKey("ZlecenieId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Zlecenie");
-                });
+                b.Navigation("Zlecenie");
+            });
 
             modelBuilder.Entity("Model.Wiadomosc", b =>
-                {
-                    b.HasOne("Model.Uzytkownik", "Adresat")
-                        .WithMany()
-                        .HasForeignKey("AdresatId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+            {
+                b.HasOne("Model.Uzytkownik", "Adresat")
+                    .WithMany()
+                    .HasForeignKey("AdresatId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-                    b.HasOne("Model.Uzytkownik", "Nadawca")
-                        .WithMany()
-                        .HasForeignKey("NadawcaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                b.HasOne("Model.Uzytkownik", "Nadawca")
+                    .WithMany()
+                    .HasForeignKey("NadawcaId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-                    b.HasOne("Model.Zlecenie", "Zlecenie")
-                        .WithMany("Wiadomosci")
-                        .HasForeignKey("ZlecenieId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.HasOne("Model.Zlecenie", "Zlecenie")
+                    .WithMany("Wiadomosci")
+                    .HasForeignKey("ZlecenieId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Adresat");
+                b.Navigation("Adresat");
 
-                    b.Navigation("Nadawca");
+                b.Navigation("Nadawca");
 
-                    b.Navigation("Zlecenie");
-                });
+                b.Navigation("Zlecenie");
+            });
 
             modelBuilder.Entity("Model.Zamowienie", b =>
-                {
-                    b.HasOne("Model.Uzytkownik", null)
-                        .WithMany("Zamowienia")
-                        .HasForeignKey("UzytkownikId");
-                });
+            {
+                b.HasOne("Model.Uzytkownik", null)
+                    .WithMany("Zamowienia")
+                    .HasForeignKey("UzytkownikId");
+            });
 
             modelBuilder.Entity("Model.Zlecenie", b =>
-                {
-                    b.HasOne("Model.Uzytkownik", "Wykonawca")
-                        .WithMany("ZleceniaWykonawcy")
-                        .HasForeignKey("WykonawcaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+            {
+                b.HasOne("Model.Uzytkownik", "Wykonawca")
+                    .WithMany("ZleceniaWykonawcy")
+                    .HasForeignKey("WykonawcaId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-                    b.HasOne("Model.Uzytkownik", "Zleceniodawca")
-                        .WithMany("ZleceniaZleceniodawcy")
-                        .HasForeignKey("ZleceniodawcaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                b.HasOne("Model.Uzytkownik", "Zleceniodawca")
+                    .WithMany("ZleceniaZleceniodawcy")
+                    .HasForeignKey("ZleceniodawcaId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-                    b.Navigation("Wykonawca");
+                b.Navigation("Wykonawca");
 
-                    b.Navigation("Zleceniodawca");
-                });
+                b.Navigation("Zleceniodawca");
+            });
 
             modelBuilder.Entity("ZamowienieZasob", b =>
-                {
-                    b.HasOne("Model.Zamowienie", null)
-                        .WithMany()
-                        .HasForeignKey("ZamowieniaZamowienieId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+            {
+                b.HasOne("Model.Zamowienie", null)
+                    .WithMany()
+                    .HasForeignKey("ZamowieniaZamowienieId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.HasOne("Model.Zasob", null)
-                        .WithMany()
-                        .HasForeignKey("ZasobyZasobId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                b.HasOne("Model.Zasob", null)
+                    .WithMany()
+                    .HasForeignKey("ZasobyZasobId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
 
             modelBuilder.Entity("Model.Uzytkownik", b =>
-                {
-                    b.Navigation("Zamowienia");
+            {
+                b.Navigation("Zamowienia");
 
-                    b.Navigation("ZleceniaWykonawcy");
+                b.Navigation("ZleceniaWykonawcy");
 
-                    b.Navigation("ZleceniaZleceniodawcy");
-                });
+                b.Navigation("ZleceniaZleceniodawcy");
+            });
 
             modelBuilder.Entity("Model.Zlecenie", b =>
-                {
-                    b.Navigation("Sprzety");
+            {
+                b.Navigation("Sprzety");
 
-                    b.Navigation("Wiadomosci");
-                });
+                b.Navigation("Wiadomosci");
+            });
 #pragma warning restore 612, 618
         }
     }

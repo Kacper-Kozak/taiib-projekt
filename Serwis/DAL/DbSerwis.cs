@@ -53,6 +53,13 @@ namespace DAL
                 .HasForeignKey(w => w.AdresatId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            //modelBuilder.Entity<Zlecenie>()
+            //.Property(z => z.Status)
+            //.HasConversion<string>();
+
+
+
+
             base.OnModelCreating(modelBuilder);
 
 

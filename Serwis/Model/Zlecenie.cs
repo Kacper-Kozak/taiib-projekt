@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
+
 namespace Model
 {
     public class Zlecenie
@@ -16,7 +17,7 @@ namespace Model
         public string Opis { get; set; }
 
         [MaxLength(50)]
-        public string Status { get; set; }
+        public StatusZlecenia Status { get; set; }
 
         public int ZleceniodawcaId { get; set; }
         public int WykonawcaId { get; set; }
