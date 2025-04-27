@@ -49,7 +49,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZlecenieId");
 
-                    b.ToTable("Sprzety");
+                    b.ToTable("Sprzety", (string)null);
                 });
 
             modelBuilder.Entity("Model.Uzytkownik", b =>
@@ -71,7 +71,7 @@ namespace DAL.Migrations
 
                     b.HasKey("UzytkownikId");
 
-                    b.ToTable("Uzytkownicy");
+                    b.ToTable("Uzytkownicy", (string)null);
                 });
 
             modelBuilder.Entity("Model.Wiadomosc", b =>
@@ -106,7 +106,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZlecenieId");
 
-                    b.ToTable("Wiadomosci");
+                    b.ToTable("Wiadomosci", (string)null);
                 });
 
             modelBuilder.Entity("Model.Zamowienie", b =>
@@ -127,7 +127,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("UzytkownikId");
 
-                    b.ToTable("Zamowienia");
+                    b.ToTable("Zamowienia", (string)null);
                 });
 
             modelBuilder.Entity("Model.Zasob", b =>
@@ -147,7 +147,7 @@ namespace DAL.Migrations
 
                     b.HasKey("ZasobId");
 
-                    b.ToTable("Zasoby");
+                    b.ToTable("Zasoby", (string)null);
                 });
 
             modelBuilder.Entity("Model.Zlecenie", b =>
@@ -179,7 +179,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZleceniodawcaId");
 
-                    b.ToTable("Zlecenia");
+                    b.ToTable("Zlecenia", (string)null);
                 });
 
             modelBuilder.Entity("ZamowienieZasob", b =>
@@ -194,7 +194,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZasobyZasobId");
 
-                    b.ToTable("ZamowienieZasob");
+                    b.ToTable("ZamowienieZasob", (string)null);
                 });
 
             modelBuilder.Entity("Model.Sprzet", b =>
