@@ -27,6 +27,7 @@ namespace KonsolaTestowa
             foreach (var s in repoSprzet.PobierzWszystkie())
             {
                 Console.WriteLine($"- {s.Nazwa} ({s.Typ})");
+                Console.WriteLine($"NR Seryjny:  {s.NrSeryjny}");
             }
 
             var repoZlecenie = new ZlecenieRepository(db);

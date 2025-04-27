@@ -19,6 +19,10 @@ namespace DAL
 
         public Sprzet PobierzPoId(int id) => db.Sprzety.Find(id);
 
+        public Sprzet PobierzPoNrSeryjnym(string nrSer) {
+            return db.Sprzety.First(s => s.NrSeryjny == nrSer);
+        } 
+
         public void Dodaj(Sprzet sprzet)
         {
             if (sprzet == null) throw new ArgumentNullException(nameof(sprzet));
@@ -40,6 +44,8 @@ namespace DAL
         public void Zapisz() => db.SaveChanges();
 
         public void Dispose() => db.Dispose();
+
+
     }
 }
 

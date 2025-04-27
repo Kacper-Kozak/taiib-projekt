@@ -13,6 +13,7 @@ namespace Model
 
         public string Nazwa { get; set; }
         public string Typ { get; set; }
+        public string NrSeryjny { get; set; }
 
         public int ZlecenieId { get; set; }
 

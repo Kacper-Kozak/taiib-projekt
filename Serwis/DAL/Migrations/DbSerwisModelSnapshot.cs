@@ -34,6 +34,10 @@ namespace DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("NrSeryjny")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Typ")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

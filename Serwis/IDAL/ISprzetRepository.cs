@@ -11,6 +11,7 @@ namespace IDAL
     {
         IQueryable<Sprzet> PobierzWszystkie();
         Sprzet PobierzPoId(int id);
+        Sprzet PobierzPoNrSeryjnym(string nrSer);
         void Dodaj(Sprzet sprzet);
         void Usun(int id);
         void Aktualizuj(Sprzet sprzet);
