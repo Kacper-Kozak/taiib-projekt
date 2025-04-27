@@ -32,7 +32,6 @@ namespace KonsolaTestowa
 
             var repoZlecenie = new ZlecenieRepository(db);
             var serwisZlecenie = new ZarzadzanieZleceniami(repoZlecenie);
-
             Console.WriteLine("Lista wszystkich zleceń:");
             foreach (var z in serwisZlecenie.PobierzWszystkiePosortowane())
             {
@@ -49,8 +48,25 @@ namespace KonsolaTestowa
                     }
                 }
             }
-
             Console.WriteLine($"\nLiczba zleceń: {serwisZlecenie.PoliczZlecenia()}\n");
+
+
+
+            var repoZamowienie = new ZamowienieRepository(db);
+            var serwisZamowienie = new ZarzadzanieZamowieniami(repoZamowienie);
+            Console.WriteLine("Lista wszystkich Zamówień:");
+            foreach (var z in serwisZamowienie.PobierzWszystkiePosortowane())
+            {
+                Console.WriteLine($"- Zamowienie #{z.ZamowienieId}: {z.Data}");
+
+                if (z.Zasoby != null && z.Zasoby.Any())
+                {
+
+                }
+            }
+            Console.WriteLine($"\nLiczba zamowień: {serwisZamowienie.PoliczZamowienia()}\n");
+
+
 
 
             Console.WriteLine("\n Test zakończony.");
