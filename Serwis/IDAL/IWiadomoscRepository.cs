@@ -7,16 +7,16 @@ using System.Threading.Tasks;
 
 namespace IDAL
 {
-    public interface IWiadomoscRepository: IDisposable
+    public interface IWiadomoscRepository : IDisposable
     {
         IQueryable<Wiadomosc> PobierzWszystkie();
         Wiadomosc PobierzPoId(int id);
-        Wiadomosc PobierzPoNadawcy(int NadawcaId);
-        Wiadomosc PobierzPoAdresacie(int AdresatID);
-        Wiadomosc PobierzPoZleceniu(int ZlecenieId);
-        void Dodaj(Wiadomosc zamowienie);
+        IQueryable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId);
+        IQueryable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId);
+        IQueryable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId);
+        void Dodaj(Wiadomosc wiadomosc);
         void Usun(int id);
-        void Aktualizuj(Wiadomosc zamowienie);
+        void Aktualizuj(Wiadomosc wiadomosc);
         void Zapisz();
     }
 }

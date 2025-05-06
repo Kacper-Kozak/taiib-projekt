@@ -7,11 +7,13 @@ using DAL;
 using IDAL;
 using Microsoft.EntityFrameworkCore;
 using Model;
+
 namespace DAL
 {
     public class WiadomoscRepository : IWiadomoscRepository
     {
         private readonly DbSerwis db;
+
         public WiadomoscRepository(DbSerwis db) => this.db = db;
 
         public IQueryable<Wiadomosc> PobierzWszystkie() => db.Wiadomosci
@@ -25,23 +27,23 @@ namespace DAL
             .Include(w => w.Nadawca)
             .FirstOrDefault(z => z.WiadomoscId == id);
 
-        public Wiadomosc PobierzPoNadawcy(int NadawcaId) => db.Wiadomosci
+        public IQueryable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId) => db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .FirstOrDefault(z => z.NadawcaId == NadawcaId);
+            .Where(z => z.NadawcaId == nadawcaId);
 
-        public Wiadomosc PobierzPoAdresacie(int AdresatID) => db.Wiadomosci
+        public IQueryable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId) => db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .FirstOrDefault(z => z.AdresatId == AdresatID);
+            .Where(z => z.AdresatId == adresatId);
 
-        public Wiadomosc PobierzPoZleceniu(int ZlecenieId) => db.Wiadomosci
+        public IQueryable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId) => db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .FirstOrDefault(z => z.ZlecenieId == ZlecenieId);
+            .Where(z => z.ZlecenieId == zlecenieId);
 
         public void Dodaj(Wiadomosc wiadomosc)
         {
@@ -62,6 +64,7 @@ namespace DAL
         }
 
         public void Zapisz() => db.SaveChanges();
+
         public void Dispose() => db.Dispose();
     }
 }
