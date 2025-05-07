@@ -12,7 +12,7 @@ namespace Model
         public string Nazwa { get; set; }
         public int Ilosc { get; set; }
 
-        public ICollection<Zamowienie> Zamowienia { get; set; }
+        public ICollection<ZamowienieZasob> PowiazaneZamowienia { get; set; }
     }
 
 }

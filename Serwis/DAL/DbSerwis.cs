@@ -17,7 +17,7 @@ namespace DAL
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=\"New Database 2\";Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False"); 
+            optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Talib;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False"); 
         }
 
 
@@ -37,9 +37,18 @@ namespace DAL
                 .HasForeignKey(z => z.WykonawcaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Zamowienie>()
-                .HasMany(z => z.Zasoby)
-                .WithMany(z => z.Zamowienia);
+            modelBuilder.Entity<ZamowienieZasob>()
+                .HasKey(zz => new { zz.ZamowienieId, zz.ZasobId });
+
+            modelBuilder.Entity<ZamowienieZasob>()
+                .HasOne(zz => zz.Zamowienie)
+                .WithMany(zamowienie => zamowienie.PowiazaneZasoby)
+                .HasForeignKey(zz => zz.ZamowienieId);
+
+            modelBuilder.Entity<ZamowienieZasob>()
+                .HasOne(zz => zz.Zasob)
+                .WithMany(zasob => zasob.PowiazaneZamowienia)
+                .HasForeignKey(zz => zz.ZasobId);
 
             modelBuilder.Entity<Wiadomosc>()
                 .HasOne(w => w.Nadawca)

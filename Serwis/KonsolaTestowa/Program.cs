@@ -154,12 +154,15 @@ namespace KonsolaTestowa
             {
                 Console.WriteLine($"- Zamówienie #{z.ZamowienieId} z dnia {z.Data.ToShortDateString()}");
 
-                if (z.Zasoby != null && z.Zasoby.Any())
+                if (z.PowiazaneZasoby != null && z.PowiazaneZasoby.Any())
                 {
                     Console.WriteLine("  Zamówione zasoby:");
-                    foreach (var zasob in z.Zasoby)
+                    foreach (var pz in z.PowiazaneZasoby)
                     {
-                        Console.WriteLine($"  - {zasob.Nazwa}: {zasob.Ilosc} szt.");
+                        if (pz.Zasob != null)
+                            Console.WriteLine($"- {pz.Zasob.Nazwa}: {pz.Ilosc} szt.");
+                        else
+                            Console.WriteLine($"- Zasób ID {pz.ZasobId}: {pz.Ilosc} szt. (brak załadowanej nazwy)");
                     }
                 }
                 else

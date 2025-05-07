@@ -16,11 +16,11 @@ namespace DAL
         public ZasobRepository(DbSerwis db) => this.db = db;
 
         public IQueryable<Zasob> PobierzWszystkie() => db.Zasoby
-            .Include(z => z.Zamowienia);
+            .Include(z => z.PowiazaneZamowienia);
 
         public Zasob PobierzPoId(int id)
         {
-            return db.Zasoby.Include(z => z.Zamowienia)
+            return db.Zasoby.Include(z => z.PowiazaneZamowienia)
             .FirstOrDefault(z => z.ZasobId == id);
         }
 

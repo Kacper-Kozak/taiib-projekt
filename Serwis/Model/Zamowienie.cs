@@ -14,7 +14,7 @@ namespace Model
         public int ZamowienieId { get; set; }
         public DateTime Data { get; set; }
 
-        public ICollection<Zasob> Zasoby { get; set; }
+        public ICollection<ZamowienieZasob> PowiazaneZasoby { get; set; }
     }
 
 }

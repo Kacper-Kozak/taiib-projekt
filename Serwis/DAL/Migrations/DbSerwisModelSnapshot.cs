@@ -49,7 +49,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZlecenieId");
 
-                    b.ToTable("Sprzety", (string)null);
+                    b.ToTable("Sprzety");
                 });
 
             modelBuilder.Entity("Model.Uzytkownik", b =>
@@ -71,7 +71,7 @@ namespace DAL.Migrations
 
                     b.HasKey("UzytkownikId");
 
-                    b.ToTable("Uzytkownicy", (string)null);
+                    b.ToTable("Uzytkownicy");
                 });
 
             modelBuilder.Entity("Model.Wiadomosc", b =>
@@ -106,7 +106,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZlecenieId");
 
-                    b.ToTable("Wiadomosci", (string)null);
+                    b.ToTable("Wiadomosci");
                 });
 
             modelBuilder.Entity("Model.Zamowienie", b =>
@@ -127,7 +127,25 @@ namespace DAL.Migrations
 
                     b.HasIndex("UzytkownikId");
 
-                    b.ToTable("Zamowienia", (string)null);
+                    b.ToTable("Zamowienia");
+                });
+
+            modelBuilder.Entity("Model.ZamowienieZasob", b =>
+                {
+                    b.Property<int>("ZamowienieId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ZasobId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Ilosc")
+                        .HasColumnType("int");
+
+                    b.HasKey("ZamowienieId", "ZasobId");
+
+                    b.HasIndex("ZasobId");
+
+                    b.ToTable("ZamowienieZasob");
                 });
 
             modelBuilder.Entity("Model.Zasob", b =>
@@ -147,7 +165,7 @@ namespace DAL.Migrations
 
                     b.HasKey("ZasobId");
 
-                    b.ToTable("Zasoby", (string)null);
+                    b.ToTable("Zasoby");
                 });
 
             modelBuilder.Entity("Model.Zlecenie", b =>
@@ -179,22 +197,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("ZleceniodawcaId");
 
-                    b.ToTable("Zlecenia", (string)null);
-                });
-
-            modelBuilder.Entity("ZamowienieZasob", b =>
-                {
-                    b.Property<int>("ZamowieniaZamowienieId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ZasobyZasobId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ZamowieniaZamowienieId", "ZasobyZasobId");
-
-                    b.HasIndex("ZasobyZasobId");
-
-                    b.ToTable("ZamowienieZasob", (string)null);
+                    b.ToTable("Zlecenia");
                 });
 
             modelBuilder.Entity("Model.Sprzet", b =>
@@ -242,6 +245,25 @@ namespace DAL.Migrations
                         .HasForeignKey("UzytkownikId");
                 });
 
+            modelBuilder.Entity("Model.ZamowienieZasob", b =>
+                {
+                    b.HasOne("Model.Zamowienie", "Zamowienie")
+                        .WithMany("PowiazaneZasoby")
+                        .HasForeignKey("ZamowienieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Model.Zasob", "Zasob")
+                        .WithMany("PowiazaneZamowienia")
+                        .HasForeignKey("ZasobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Zamowienie");
+
+                    b.Navigation("Zasob");
+                });
+
             modelBuilder.Entity("Model.Zlecenie", b =>
                 {
                     b.HasOne("Model.Uzytkownik", "Wykonawca")
@@ -261,21 +283,6 @@ namespace DAL.Migrations
                     b.Navigation("Zleceniodawca");
                 });
 
-            modelBuilder.Entity("ZamowienieZasob", b =>
-                {
-                    b.HasOne("Model.Zamowienie", null)
-                        .WithMany()
-                        .HasForeignKey("ZamowieniaZamowienieId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Model.Zasob", null)
-                        .WithMany()
-                        .HasForeignKey("ZasobyZasobId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("Model.Uzytkownik", b =>
                 {
                     b.Navigation("Zamowienia");
@@ -283,6 +290,16 @@ namespace DAL.Migrations
                     b.Navigation("ZleceniaWykonawcy");
 
                     b.Navigation("ZleceniaZleceniodawcy");
+                });
+
+            modelBuilder.Entity("Model.Zamowienie", b =>
+                {
+                    b.Navigation("PowiazaneZasoby");
+                });
+
+            modelBuilder.Entity("Model.Zasob", b =>
+                {
+                    b.Navigation("PowiazaneZamowienia");
                 });
 
             modelBuilder.Entity("Model.Zlecenie", b =>

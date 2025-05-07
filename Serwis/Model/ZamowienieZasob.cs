@@ -9,7 +9,10 @@ namespace Model
     public class ZamowienieZasob
     {
         public int ZasobId { get; set; }
+        public Zasob Zasob { get; set; }
+
         public int ZamowienieId { get; set; }
-        int Ilosc {  get; set; }
+        public Zamowienie Zamowienie { get; set; }
+        public int Ilosc {  get; set; }
     }
 }

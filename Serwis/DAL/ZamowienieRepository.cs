@@ -15,10 +15,10 @@ namespace DAL
         public ZamowienieRepository(DbSerwis db) => this.db = db;
 
         public IQueryable<Zamowienie> PobierzWszystkie() => db.Zamowienia
-            .Include(z => z.Zasoby);
+            .Include(z => z.PowiazaneZasoby);
 
         public Zamowienie PobierzPoId(int id) => db.Zamowienia
-            .Include(z => z.Zasoby)
+            .Include(z => z.PowiazaneZasoby)
             .FirstOrDefault(z => z.ZamowienieId == id);
 
         public void Dodaj(Zamowienie zamowienie)
