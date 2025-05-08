@@ -21,6 +21,8 @@ namespace DAL
         }
 
 
+        public DbSerwis(DbContextOptions<DbSerwis> options) : base(options)
+        {}
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
