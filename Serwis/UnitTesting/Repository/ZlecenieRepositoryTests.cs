@@ -13,7 +13,7 @@ public class ZlecenieRepositoryTests : IDisposable
     public ZlecenieRepositoryTests()
     {
         _options = new DbContextOptionsBuilder<DbSerwis>()
-            .UseInMemoryDatabase(databaseName: "ZlecenieMockDbContext")
+            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
         _context = new DbSerwis(_options);
 
@@ -78,13 +78,14 @@ public class ZlecenieRepositoryTests : IDisposable
         _context.Zlecenia.AddRange(zlecenie1, zlecenie2);
         _context.SaveChanges();
     }
-
+    
     [Fact]
     public void ZleceniePobierzWszystkie_Test()
     {
         var repository = new ZlecenieRepository(_context);
         var result = repository.PobierzWszystkie();
 
+        result.Should().HaveCount(2);
         result.Should().NotBeNull();
     }
     
@@ -98,7 +99,7 @@ public class ZlecenieRepositoryTests : IDisposable
     }
 
     [Fact]
-    public void ZleceniePobierzPoIdNieMaTakiego_Test()
+    public void ZleceniePobierzPoId_ZlecenieNieIstnieje_Test()
     {
         var repository = new ZlecenieRepository(_context);
         var result = repository.PobierzPoId(999);
@@ -117,21 +118,18 @@ public class ZlecenieRepositoryTests : IDisposable
         result.Should().BeNull();
     }
 
-    // [Fact]
-    // public void ZlecenieAktualizuj_Test()
-    // {
-    //     var zlecenieNowe = new Zlecenie
-    //     {
-    //         ZlecenieId = 2,
-    //         Opis = "Opis1234",
-    //     };
-    //     
-    //     var repository = new ZlecenieRepository(_context);
-    //
-    //     repository.Aktualizuj(zlecenieNowe);
-    //     repository.Zapisz();
-    //     
-    //     var result = repository.PobierzPoId(2);
-    //     result.Opis.Should().Be("Opis1234");
-    // }
+    [Fact]
+    public void ZlecenieAktualizuj_Test()
+    {
+        var repository = new ZlecenieRepository(_context);
+        
+        var zlecenie = repository.PobierzPoId(2);
+        zlecenie.Opis = "Opis1234";
+        
+        repository.Aktualizuj(zlecenie);
+        repository.Zapisz();
+        
+        var result = repository.PobierzPoId(2);
+        result.Opis.Should().Be("Opis1234");
+    }
 }

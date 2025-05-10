@@ -14,17 +14,10 @@ namespace DAL
         public DbSet<Zamowienie> Zamowienia { get; set; }
         public DbSet<Zlecenie> Zlecenia { get; set; }
         public DbSet<Wiadomosc> Wiadomosci { get; set; }
+        public DbSerwis() : base() {}
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Talib;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False"); 
-        }
-
-
-        public DbSerwis(DbContextOptions<DbSerwis> options) : base(options)
-        {}
-
-
+        public DbSerwis(DbContextOptions<DbSerwis> options) : base(options) {}
+        
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Zlecenie>()
