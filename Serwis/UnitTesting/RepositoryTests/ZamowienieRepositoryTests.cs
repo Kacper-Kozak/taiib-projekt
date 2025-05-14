@@ -2,7 +2,7 @@ using DAL;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 
-namespace UnitTesting.Repository;
+namespace UnitTesting.RepositoryTests;
 
 public class ZamowienieRepositoryTests : IDisposable
 {

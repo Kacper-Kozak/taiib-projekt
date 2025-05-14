@@ -3,7 +3,7 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Model;
 
-namespace UnitTesting.Repository;
+namespace UnitTesting.RepositoryTests;
 
 public class ZasobRepositoryTests : IDisposable
 {

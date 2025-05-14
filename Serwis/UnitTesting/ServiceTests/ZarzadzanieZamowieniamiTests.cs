@@ -4,7 +4,7 @@ using System.Linq;
 using Xunit;
 using Model;
 
-namespace UnitTesting
+namespace UnitTesting.ServiceTests
 {
     public class Zamowienie
     {

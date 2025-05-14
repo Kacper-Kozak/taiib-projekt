@@ -4,7 +4,7 @@ using Moq;
 using Xunit;
 using Model;
 
-namespace UnitTesting
+namespace UnitTesting.ServiceTests
 {
     public interface ISprzetRepository
     {
