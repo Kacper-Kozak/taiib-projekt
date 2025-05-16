@@ -1,0 +1,120 @@
+﻿using API.Controllers;
+using IBLL;
+using Microsoft.AspNetCore.Mvc;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace UnitTesting.ControllerTests
+{
+
+    public class FakeZarzadzanieZleceniami : IZarzadzanieZleceniami
+    {
+        private readonly List<Zlecenie> zlecenia;
+
+        public FakeZarzadzanieZleceniami()
+        {
+            zlecenia = new List<Zlecenie>
+            {
+                new Zlecenie { ZlecenieId = 1, Opis = "A", Status = StatusZlecenia.Nowe, ZleceniodawcaId = 10, WykonawcaId = 20 },
+                new Zlecenie { ZlecenieId = 2, Opis = "B", Status = StatusZlecenia.Zakonczone, ZleceniodawcaId = 10, WykonawcaId = 30 },
+                new Zlecenie { ZlecenieId = 3, Opis = "C", Status = StatusZlecenia.Nowe, ZleceniodawcaId = 11, WykonawcaId = 20 },
+            };
+        }
+
+        public IEnumerable<Zlecenie> PobierzWszystkiePosortowane() => zlecenia.OrderByDescending(z => z.ZlecenieId);
+
+        public int PoliczZlecenia() => zlecenia.Count;
+
+        public IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status)
+            => zlecenia.Where(z => z.Status == status).OrderByDescending(z => z.ZlecenieId);
+
+        public IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
+        {
+            if (jakoZleceniodawca)
+                return zlecenia.Where(z => z.ZleceniodawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
+            else
+                return zlecenia.Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
+        }
+    }
+
+
+
+    public class ZleceniaControllerTests
+    {
+        [Fact]
+        public void Pobieranie_Wszystkich_Zlecen()
+        {
+            var svc = new FakeZarzadzanieZleceniami();
+            var ctrl = new ZleceniaController(svc);
+
+            var result = ctrl.GetWszystkie();
+            var ok = Assert.IsType<OkObjectResult>(result.Result);
+            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
+            Assert.Equal(3, list.Count());
+            Assert.Equal(3, list.First().ZlecenieId);
+        }
+
+        [Fact]
+        public void GetLiczbaZlecen_ReturnsCount()
+        {
+            var svc = new FakeZarzadzanieZleceniami();
+            var ctrl = new ZleceniaController(svc);
+
+            var result = ctrl.GetLiczbaZlecen();
+            var ok = Assert.IsType<OkObjectResult>(result.Result);
+            Assert.Equal(3, ok.Value);
+        }
+
+        [Fact]
+        public void GetZleceniaWgStatusu_FiltersByStatus()
+        {
+            var svc = new FakeZarzadzanieZleceniami();
+            var ctrl = new ZleceniaController(svc);
+
+            var result = ctrl.GetZleceniaWgStatusu(StatusZlecenia.Nowe);
+            var ok = Assert.IsType<OkObjectResult>(result.Result);
+            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
+
+            Assert.All(list, z => Assert.Equal(StatusZlecenia.Nowe, z.Status));
+            Assert.Equal(2, list.Count());
+            Assert.Equal(3, list.First().ZlecenieId); // sorted desc
+        }
+
+        [Fact]
+        public void GetZleceniaUzytkownika_AsZleceniodawca_FiltersCorrectly()
+        {
+            var svc = new FakeZarzadzanieZleceniami();
+            var ctrl = new ZleceniaController(svc);
+
+            var result = ctrl.GetZleceniaUzytkownika(10, true);
+            var ok = Assert.IsType<OkObjectResult>(result.Result);
+            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
+
+            Assert.All(list, z => Assert.Equal(10, z.ZleceniodawcaId));
+            Assert.Equal(2, list.Count());
+            Assert.Equal(2, list.First().ZlecenieId);
+        }
+
+        [Fact]
+        public void GetZleceniaUzytkownika_AsWykonawca_FiltersCorrectly()
+        {
+            var svc = new FakeZarzadzanieZleceniami();
+            var ctrl = new ZleceniaController(svc);
+
+            var result = ctrl.GetZleceniaUzytkownika(20, false);
+            var ok = Assert.IsType<OkObjectResult>(result.Result);
+            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
+
+            Assert.All(list, z => Assert.Equal(20, z.WykonawcaId));
+            Assert.Equal(2, list.Count());
+            Assert.Equal(3, list.First().ZlecenieId);
+        }
+
+
+
+    }
+}
