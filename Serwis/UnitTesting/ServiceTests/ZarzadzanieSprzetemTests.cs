@@ -3,40 +3,24 @@ using System.Linq;
 using Moq;
 using Xunit;
 using Model;
+using IDAL;
+using BLL;
 
 namespace UnitTesting.ServiceTests
 {
-    public interface ISprzetRepository
-    {
-        IEnumerable<Sprzet> PobierzWszystkieSprzety();
-    }
-
-    public class ZarzadzanieSprzetem
-    {
-        private readonly ISprzetRepository _repository;
-
-        public ZarzadzanieSprzetem(ISprzetRepository repository)
-        {
-            _repository = repository;
-        }
-
-        public IEnumerable<Sprzet> PobierzWszystkoPosortowane()
-        {
-            return _repository.PobierzWszystkieSprzety().OrderBy(s => s.Nazwa);
-        }
-
-        public int PoliczSprzety()
-        {
-            return _repository.PobierzWszystkieSprzety().Count();
-        }
-    }
     public class ZarzadzanieSprzetemTests
     {
+        private readonly Mock<ISprzetRepository> mockRepo;
+
+        public ZarzadzanieSprzetemTests(ISprzetRepository repository)
+        {
+            mockRepo = new Mock<ISprzetRepository>();
+        }
+
         [Fact]
         public void PobierzWszystkoPosortowane()
         {
-            var mockRepo = new Mock<ISprzetRepository>();
-            mockRepo.Setup(r => r.PobierzWszystkieSprzety()).Returns(new List<Sprzet>
+            mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Sprzet>) new List<Sprzet>
             {
                 new Sprzet { SprzetId = 1, Nazwa = "Monitor", Typ = "Elektronika", NrSeryjny = "MON123", ZlecenieId = 100 },
                 new Sprzet { SprzetId = 2, Nazwa = "Klawiatura", Typ = "Akcesoria", NrSeryjny = "KLA456", ZlecenieId = 101 },
@@ -55,8 +39,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PoliczSprzety()
         {
-            var mockRepo = new Mock<ISprzetRepository>();
-            mockRepo.Setup(r => r.PobierzWszystkieSprzety()).Returns(new List<Sprzet>
+            mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Sprzet>)new List<Sprzet>
             {
                 new Sprzet { SprzetId = 1, Nazwa = "Monitor", Typ = "Elektronika", NrSeryjny = "MON123", ZlecenieId = 100 },
                 new Sprzet { SprzetId = 2, Nazwa = "Klawiatura", Typ = "Akcesoria", NrSeryjny = "KLA456", ZlecenieId = 101 },

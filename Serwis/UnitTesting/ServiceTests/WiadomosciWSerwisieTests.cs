@@ -24,10 +24,11 @@ namespace UnitTesting.ServiceTests
         public void PobierzWszystkieWiadomosci()
         {
             var messages = new List<Wiadomosc>
-        {
-            new Wiadomosc { WiadomoscId = 1, DataWyslania = DateTime.Now.AddMinutes(-1) },
-            new Wiadomosc { WiadomoscId = 2, DataWyslania = DateTime.Now }
-        };
+            {
+                new Wiadomosc { WiadomoscId = 1, DataWyslania = DateTime.Now.AddMinutes(-1) },
+                new Wiadomosc { WiadomoscId = 2, DataWyslania = DateTime.Now }
+            };
+
             mockRepo.Setup(repo => repo.PobierzWszystkie()).Returns((IQueryable<Wiadomosc>)messages);
 
             var result = wiadomosciWSerwisie.PobierzWszystkieWiadomosci().ToList();
@@ -41,10 +42,11 @@ namespace UnitTesting.ServiceTests
         {
             int nadawcaId = 1;
             var messages = new List<Wiadomosc>
-        {
-            new Wiadomosc { WiadomoscId = 1, NadawcaId = nadawcaId, DataWyslania = DateTime.Now.AddHours(-2) },
-            new Wiadomosc { WiadomoscId = 2, NadawcaId = nadawcaId, DataWyslania = DateTime.Now }
-        };
+            {
+                new Wiadomosc { WiadomoscId = 1, NadawcaId = nadawcaId, DataWyslania = DateTime.Now.AddHours(-2) },
+                new Wiadomosc { WiadomoscId = 2, NadawcaId = nadawcaId, DataWyslania = DateTime.Now }
+            };
+
             mockRepo.Setup(r => r.PobierzWiadomosciPoNadawcy(nadawcaId)).Returns((IQueryable<Wiadomosc>)messages);
 
             var result = wiadomosciWSerwisie.PobierzWiadomosciPoNadawcy(nadawcaId).ToList();
