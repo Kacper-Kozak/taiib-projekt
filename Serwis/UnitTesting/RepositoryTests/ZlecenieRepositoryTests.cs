@@ -103,7 +103,7 @@ public class ZlecenieRepositoryTests : IDisposable
     public void ZleceniePobierzPoId_ZlecenieNieIstnieje_Test()
     {
         var repository = new ZlecenieRepository(_context);
-        var result = repository.PobierzPoId(999);
+        var result = repository.PobierzPoId(int.MinValue);
 
         result.Should().BeNull();
     }

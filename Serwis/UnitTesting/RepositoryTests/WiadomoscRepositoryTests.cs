@@ -33,9 +33,23 @@ namespace UnitTesting.RepositoryTests
 
         private void WygenerujDane()
         {
-            var nadawca = new Uzytkownik { UzytkownikId = 1, Nazwa = "Nadawca" };
-            var adresat = new Uzytkownik { UzytkownikId = 2, Nazwa = "Adresat" };
-            var zlecenie = new Zlecenie { ZlecenieId = 1, Opis = "Zlecenie 1" };
+            var nadawca = new Uzytkownik 
+            { 
+                UzytkownikId = 1, 
+                Nazwa = "Nadawca" 
+            };
+
+            var adresat = new Uzytkownik 
+            { 
+                UzytkownikId = 2, 
+                Nazwa = "Adresat" 
+            };
+
+            var zlecenie = new Zlecenie 
+            { 
+                ZlecenieId = 1,
+                Opis = "Zlecenie 1" 
+            };
 
             var wiadomosc1 = new Wiadomosc
             {

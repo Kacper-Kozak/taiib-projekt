@@ -68,10 +68,10 @@ public class ZasobRepositoryTests : IDisposable
     }
 
     [Fact]
-    public void ZasobPobierzPoId_ZlecenieNieIstnieje_Test()
+    public void ZasobPobierzPoId_ZasobNieIstnieje_Test()
     {
         var repository = new ZasobRepository(_context);
-        var result = repository.PobierzPoId(999);
+        var result = repository.PobierzPoId(int.MinValue);
 
         result.Should().BeNull();
     }

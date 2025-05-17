@@ -67,7 +67,7 @@ public class ZamowienieRepositoryTests : IDisposable
     public void ZamowieniePobierzPoId_ZamowienieNieIstnieje_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        var result = repository.PobierzPoId(999);
+        var result = repository.PobierzPoId(int.MinValue);
 
         result.Should().BeNull();
     }
