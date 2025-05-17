@@ -96,7 +96,18 @@ public class ZasobRepositoryTests : IDisposable
         result.Should().NotBeNull();
         result.Nazwa.Should().Be("Zasob 3");
     }
-    
+
+    [Fact]
+    public void ZasobDodaj_PustyZasob_Test()
+    {
+        var repository = new ZasobRepository(_context);
+
+        Action act = () =>
+            repository.Dodaj(null);
+
+        act.Should().Throw<ArgumentNullException>();
+    }
+
     [Fact]
     public void ZasobUsun_Test()
     {
@@ -107,7 +118,19 @@ public class ZasobRepositoryTests : IDisposable
         var result = repository.PobierzPoId(1);
         result.Should().BeNull();
     }
-    
+
+    [Fact]
+    public void ZasobUsun_PustyZasob_Test()
+    {
+        var repository = new ZasobRepository(_context);
+
+        Action act = () =>
+            repository.Usun(int.MinValue);
+
+        act.Should().NotThrow<ArgumentNullException>();
+        act.Target.Should().BeNull();
+    }
+
     [Fact]
     public void ZasobAktualizuj_Test()
     {
@@ -120,5 +143,16 @@ public class ZasobRepositoryTests : IDisposable
 
         var result = repository.PobierzPoId(2);
         result.Nazwa.Should().Be("Zasob 2 nowy");
+    }
+
+    [Fact]
+    public void ZasobAktualizuj_PustyZasob_Test()
+    {
+        var repository = new ZasobRepository(_context);
+
+        Action act = () =>
+            repository.Aktualizuj(null);
+
+        act.Should().Throw<ArgumentNullException>();
     }
 }

@@ -7,7 +7,6 @@ namespace DAL
 {
     public class DbSerwis : DbContext
     {
-
         public DbSet<Uzytkownik> Uzytkownicy { get; set; }
         public DbSet<Sprzet> Sprzety { get; set; }
         public DbSet<Zasob> Zasoby { get; set; }

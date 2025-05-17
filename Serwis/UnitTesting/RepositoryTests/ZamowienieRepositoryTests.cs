@@ -90,7 +90,18 @@ public class ZamowienieRepositoryTests : IDisposable
         result.Should().NotBeNull();
         result.Data.Should().Be(new DateTime(2024, 3, 1));
     }
-    
+
+    [Fact]
+    public void ZamowienieDodaj_PusteZamowienie_Test()
+    {
+        var repository = new ZamowienieRepository(_context);
+
+        Action act = () =>
+            repository.Dodaj(null);
+
+        act.Should().Throw<ArgumentNullException>();
+    }
+
     [Fact]
     public void ZamowienieUsun_Test()
     {
@@ -101,7 +112,19 @@ public class ZamowienieRepositoryTests : IDisposable
         var result = repository.PobierzPoId(1);
         result.Should().BeNull();
     }
-    
+
+    [Fact]
+    public void ZamowienieUsun_PusteZamowienie_Test()
+    {
+        var repository = new ZamowienieRepository(_context);
+
+        Action act = () =>
+            repository.Usun(int.MinValue);
+
+        act.Should().NotThrow<ArgumentNullException>();
+        act.Target.Should().BeNull();
+    }
+
     [Fact]
     public void ZamowienieAktualizuj_Test()
     {
@@ -114,5 +137,16 @@ public class ZamowienieRepositoryTests : IDisposable
 
         var result = repository.PobierzPoId(2);
         result.Data.Should().Be(new DateTime(2025, 1, 1));
+    }
+
+    [Fact]
+    public void ZamowienieAktualizuj_PusteZamowienie_Test()
+    {
+        var repository = new ZamowienieRepository(_context);
+
+        Action act = () =>
+            repository.Aktualizuj(null);
+
+        act.Should().Throw<ArgumentNullException>();
     }
 }

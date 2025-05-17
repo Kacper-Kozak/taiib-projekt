@@ -148,7 +148,8 @@ namespace UnitTesting.RepositoryTests
             Action act = () =>
                 repo.Usun(int.MinValue);
 
-            act.Should().NotThrow();
+            act.Should().NotThrow<ArgumentNullException>();
+            act.Target.Should().BeNull();
         }
 
         [Fact]

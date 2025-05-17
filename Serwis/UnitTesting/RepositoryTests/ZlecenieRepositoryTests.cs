@@ -96,6 +96,7 @@ public class ZlecenieRepositoryTests : IDisposable
         var result = repository.PobierzPoId(1);
 
         result.Should().NotBeNull();
+        result.Opis.Should().Be("Opis11");
     }
 
     [Fact]
@@ -106,7 +107,38 @@ public class ZlecenieRepositoryTests : IDisposable
 
         result.Should().BeNull();
     }
-    
+
+    [Fact]
+    public void ZlecenieDodaj_Test()
+    {
+        var repository = new ZlecenieRepository(_context);
+
+        var nowe = new Zlecenie
+        {
+            ZlecenieId = 3,
+            Opis = "Dodane zlecenie"
+        };
+
+        repository.Dodaj(nowe);
+        repository.Zapisz();
+
+        var result = repository.PobierzPoId(3);
+
+        result.Should().NotBeNull();
+        result.Opis.Should().Be("Dodane zlecenie");
+    }
+
+    [Fact]
+    public void ZlecenieDodaj_PusteZlecenie_Test()
+    {
+        var repository = new ZlecenieRepository(_context);
+
+        Action act = () =>
+            repository.Dodaj(null);
+
+        act.Should().Throw<ArgumentNullException>();
+    }
+
     [Fact]
     public void ZlecenieUsun_Test()
     {
@@ -116,6 +148,18 @@ public class ZlecenieRepositoryTests : IDisposable
         var result = repository.PobierzPoId(1);
 
         result.Should().BeNull();
+    }
+
+    [Fact]
+    public void ZlecenieUsun_PusteZlecenie_Test()
+    {
+        var repository = new ZlecenieRepository(_context);
+
+        Action act = () =>
+            repository.Usun(int.MinValue);
+
+        act.Should().NotThrow<ArgumentNullException>();
+        act.Target.Should().BeNull();
     }
 
     [Fact]
@@ -131,5 +175,16 @@ public class ZlecenieRepositoryTests : IDisposable
         
         var result = repository.PobierzPoId(2);
         result.Opis.Should().Be("Opis1234");
+    }
+
+    [Fact]
+    public void ZlecenieAktualizuj_PusteZlecenie_Test()
+    {
+        var repository = new ZlecenieRepository(_context);
+
+        Action act = () =>
+            repository.Aktualizuj(null);
+
+        act.Should().Throw<ArgumentNullException>();
     }
 }
