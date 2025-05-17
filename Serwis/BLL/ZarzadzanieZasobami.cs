@@ -21,7 +21,7 @@ namespace BLL
         public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy) =>
             repo.PobierzWszystkie().Where(z => z.Ilosc < minimalnyStanMagazynowy).OrderBy(z => z.Nazwa);
 
-        public Zasob PobierzZasobZeZamowieniami(int zasobId) => //zmienić na 'PobierzZasobPoId'?
+        public Zasob PobierzZasobPoId(int zasobId) =>
             repo.PobierzPoId(zasobId);
 
         public int PoliczZasoby() => repo.PobierzWszystkie().Count();

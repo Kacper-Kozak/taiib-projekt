@@ -11,7 +11,7 @@ namespace IBLL
     {
         IEnumerable<Zasob> PobierzWszystkiePosortowane();
         IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy);
-        Zasob PobierzZasobZeZamowieniami(int zasobId);
+        Zasob PobierzZasobPoId(int zasobId);
         int PoliczZasoby();
         int SumarycznaIloscZasobow();
     }

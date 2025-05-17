@@ -81,7 +81,7 @@ public class FakeWiadomosciWSerwisie : IWiadomosciWSerwisie
     }
 
     [Fact]
-    public void Pobierz_wiadomosc_po_I()
+    public void Pobierz_wiadomosc_po_Id()
     {
         var svc = new FakeWiadomosciWSerwisie();
         var ctrl = new WiadomosciController(svc);
