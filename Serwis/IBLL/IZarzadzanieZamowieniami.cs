@@ -10,7 +10,7 @@
         public interface IZarzadzanieZamowieniami
         {
 
-            IEnumerable<Zamowienie> PobierzWszystkiePosortowane();
+            IEnumerable<Zamowienie> PobierzPosortowaneZamowienia();
 
             IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data);
             IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data);

@@ -47,7 +47,7 @@ namespace UnitTesting.ServiceTests
                 new Wiadomosc { WiadomoscId = 2, NadawcaId = nadawcaId, DataWyslania = DateTime.Now }
             };
 
-            mockRepo.Setup(r => r.PobierzWiadomosciPoNadawcy(nadawcaId)).Returns((IQueryable<Wiadomosc>)messages);
+            mockRepo.Setup(r => r.PobierzPoNadawcy(nadawcaId)).Returns((IQueryable<Wiadomosc>)messages);
 
             var result = wiadomosciWSerwisie.PobierzWiadomosciPoNadawcy(nadawcaId).ToList();
 

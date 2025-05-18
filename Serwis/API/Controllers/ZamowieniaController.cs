@@ -20,7 +20,7 @@ namespace API.Controllers
         [HttpGet]
         public ActionResult<IEnumerable<Zamowienie>> GetWszystkie()
         {
-            var zamowienia = serwis.PobierzWszystkiePosortowane();
+            var zamowienia = serwis.PobierzPosortowaneZamowienia();
             return Ok(zamowienia);
         }
 

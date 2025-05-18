@@ -35,7 +35,7 @@ namespace UnitTesting.ServiceTests
             //W każdym teście repozytorium jest od nowa setupowane
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zasob>)zasoby);
 
-            var wynik = _zarzadzanie.PobierzWszystkiePosortowane().ToList();
+            var wynik = _zarzadzanie.PobierzPosortowaneZasoby().ToList();
 
             Assert.Equal(3, wynik.Count);
             Assert.Equal("A", wynik[0].Nazwa);

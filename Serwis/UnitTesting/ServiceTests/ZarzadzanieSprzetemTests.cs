@@ -28,7 +28,7 @@ namespace UnitTesting.ServiceTests
             });
 
             var zarzadzanieSprzetem = new ZarzadzanieSprzetem(mockRepo.Object);
-            var sortedEquipments = zarzadzanieSprzetem.PobierzWszystkoPosortowane().ToList();
+            var sortedEquipments = zarzadzanieSprzetem.PobierzPosortowaneSprzety().ToList();
 
             Assert.Equal(3, sortedEquipments.Count);
             Assert.Equal("Klawiatura", sortedEquipments[0].Nazwa);

@@ -17,7 +17,7 @@ public class FakeZarzadzanieZamowieniami : IZarzadzanieZamowieniami
             new Zamowienie { ZamowienieId = 2, Data = new DateTime(2024, 2, 1), PowiazaneZasoby = new List<ZamowienieZasob>()}
     };
 
-    public IEnumerable<Zamowienie> PobierzWszystkiePosortowane() =>
+    public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
         zamowienia.OrderByDescending(z => z.ZamowienieId);
 
     public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>

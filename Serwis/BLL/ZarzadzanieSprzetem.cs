@@ -12,7 +12,7 @@ namespace BLL
 
         public ZarzadzanieSprzetem(ISprzetRepository repo) => this.repo = repo;
 
-        public IEnumerable<Sprzet> PobierzWszystkoPosortowane() =>
+        public IEnumerable<Sprzet> PobierzPosortowaneSprzety() =>
             repo.PobierzWszystkie().OrderBy(s => s.Nazwa);
 
         public int PoliczSprzety() => repo.PobierzWszystkie().Count();

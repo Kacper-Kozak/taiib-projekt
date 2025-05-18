@@ -10,23 +10,23 @@ namespace DAL
 
         public UzytkownikRepository(DbSerwis db) => this.db = db;
 
-        public IQueryable<Uzytkownik> PobierzUzytkownikow() => db.Uzytkownicy;
+        public IQueryable<Uzytkownik> PobierzWszystkich() => db.Uzytkownicy;
 
-        public Uzytkownik PobierzUzytkownikaPoId(int id) => db.Uzytkownicy.Find(id);
+        public Uzytkownik PobierzPoId(int id) => db.Uzytkownicy.Find(id);
 
-        public void DodajUzytkownika(Uzytkownik uzytkownik)
+        public void Dodaj(Uzytkownik uzytkownik)
         {
             if (uzytkownik == null) throw new ArgumentNullException(nameof(uzytkownik));
             db.Uzytkownicy.Add(uzytkownik);
         }
 
-        public void UsunUzytkownika(int id)
+        public void Usun(int id)
         {
             var uzytkownik = db.Uzytkownicy.Find(id);
             if (uzytkownik != null) db.Uzytkownicy.Remove(uzytkownik);
         }
 
-        public void AktualizujUzytkownika(Uzytkownik uzytkownik)
+        public void Aktualizuj(Uzytkownik uzytkownik)
         {
             if (uzytkownik == null) throw new ArgumentNullException(nameof(uzytkownik));
             db.Entry(uzytkownik).State = EntityState.Modified;

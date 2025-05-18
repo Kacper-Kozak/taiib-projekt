@@ -11,8 +11,8 @@ namespace BLL
         public UzytkownicyWSerwisie(IUzytkownikRepository repo) => this.repo = repo;
 
         public IEnumerable<Uzytkownik> PobierzPosortowanychUzytkownikow() =>
-            repo.PobierzUzytkownikow().OrderBy(u => u.Nazwa);
+            repo.PobierzWszystkich().OrderBy(u => u.Nazwa);
 
-        public int PoliczUzytkownikow() => repo.PobierzUzytkownikow().Count();
+        public int PoliczUzytkownikow() => repo.PobierzWszystkich().Count();
     }
 }

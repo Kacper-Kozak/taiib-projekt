@@ -19,7 +19,7 @@ namespace UnitTesting.ControllerTests
             new Zasob { ZasobId = 2, Nazwa = "Klej", Ilosc = 2}
         };
 
-        public IEnumerable<Zasob> PobierzWszystkiePosortowane()
+        public IEnumerable<Zasob> PobierzPosortowaneZasoby()
         {
             return zasoby.OrderBy(z => z.Nazwa);
         }

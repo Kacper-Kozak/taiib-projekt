@@ -15,7 +15,7 @@ namespace BLL
 
         public ZarzadzanieZasobami(IZasobRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zasob> PobierzWszystkiePosortowane() =>
+        public IEnumerable<Zasob> PobierzPosortowaneZasoby() =>
             repo.PobierzWszystkie().OrderBy(z => z.Nazwa);
 
         public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy) =>

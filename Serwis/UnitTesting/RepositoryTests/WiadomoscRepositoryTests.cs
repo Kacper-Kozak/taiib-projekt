@@ -102,7 +102,7 @@ namespace UnitTesting.RepositoryTests
         }
 
         [Fact]
-        public void WiadomoscPobierzPoId_BrakWiadomosci_Test()
+        public void WiadomoscPobierzPoId_WiadomoscNieIstnieje_Test()
         {
             var repo = new WiadomoscRepository(_context);
             var result = repo.PobierzPoId(int.MinValue);
@@ -195,7 +195,7 @@ namespace UnitTesting.RepositoryTests
         public void WiadomoscPobierzPoNadawcy_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzWiadomosciPoNadawcy(1).ToList();
+            var result = repo.PobierzPoNadawcy(1).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(w => w.NadawcaId.Should().Be(1));
@@ -205,7 +205,7 @@ namespace UnitTesting.RepositoryTests
         public void WiadomoscPobierzPoAdresacie_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzWiadomosciPoAdresacie(2).ToList();
+            var result = repo.PobierzPoAdresacie(2).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(w => w.AdresatId.Should().Be(2));
@@ -215,7 +215,7 @@ namespace UnitTesting.RepositoryTests
         public void WiadomoscPobierzPoZleceniu_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzWiadomosciPoZleceniu(1).ToList();
+            var result = repo.PobierzPoZleceniu(1).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(w => w.ZlecenieId.Should().Be(1));

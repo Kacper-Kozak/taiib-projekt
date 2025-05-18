@@ -11,9 +11,9 @@ namespace IDAL
     {
         IQueryable<Wiadomosc> PobierzWszystkie();
         Wiadomosc PobierzPoId(int id);
-        IQueryable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId);
-        IQueryable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId);
-        IQueryable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId);
+        IQueryable<Wiadomosc> PobierzPoNadawcy(int nadawcaId);
+        IQueryable<Wiadomosc> PobierzPoAdresacie(int adresatId);
+        IQueryable<Wiadomosc> PobierzPoZleceniu(int zlecenieId);
         void Dodaj(Wiadomosc wiadomosc);
         void Usun(int id);
         void Aktualizuj(Wiadomosc wiadomosc);

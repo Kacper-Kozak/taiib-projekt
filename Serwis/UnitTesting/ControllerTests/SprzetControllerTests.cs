@@ -17,7 +17,7 @@ public class FakeZarzadzanieSprzetem : IZarzadzanieSprzetem
                 new Sprzet { Nazwa = "Myszka Logitech Vertical", NrSeryjny ="34092KD", SprzetId = 2, Typ="Mysz Komputerowa", ZlecenieId=2},
             };
 
-    public IEnumerable<Sprzet> PobierzWszystkoPosortowane()
+    public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
     {
         return sprzety.OrderBy(s => s.Nazwa);
     }

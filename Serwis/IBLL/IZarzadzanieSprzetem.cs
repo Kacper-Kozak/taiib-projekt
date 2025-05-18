@@ -9,7 +9,7 @@ namespace IBLL
 {
     public interface IZarzadzanieSprzetem
     {
-        IEnumerable<Sprzet> PobierzWszystkoPosortowane();
+        IEnumerable<Sprzet> PobierzPosortowaneSprzety();
         int PoliczSprzety();
     }
 }

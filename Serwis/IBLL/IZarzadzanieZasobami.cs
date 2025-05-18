@@ -9,7 +9,7 @@ namespace IBLL
 {
     public interface IZarzadzanieZasobami
     {
-        IEnumerable<Zasob> PobierzWszystkiePosortowane();
+        IEnumerable<Zasob> PobierzPosortowaneZasoby();
         IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy);
         Zasob PobierzZasobPoId(int zasobId);
         int PoliczZasoby();

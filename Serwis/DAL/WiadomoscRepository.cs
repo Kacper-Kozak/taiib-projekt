@@ -27,19 +27,19 @@ namespace DAL
             .Include(w => w.Nadawca)
             .FirstOrDefault(z => z.WiadomoscId == id);
 
-        public IQueryable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId) => db.Wiadomosci
+        public IQueryable<Wiadomosc> PobierzPoNadawcy(int nadawcaId) => db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
             .Where(z => z.NadawcaId == nadawcaId);
 
-        public IQueryable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId) => db.Wiadomosci
+        public IQueryable<Wiadomosc> PobierzPoAdresacie(int adresatId) => db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
             .Where(z => z.AdresatId == adresatId);
 
-        public IQueryable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId) => db.Wiadomosci
+        public IQueryable<Wiadomosc> PobierzPoZleceniu(int zlecenieId) => db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)

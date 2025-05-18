@@ -54,7 +54,7 @@ namespace UnitTesting.RepositoryTests
         public void UzytkownikPobierzWszystkich_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var result = repo.PobierzUzytkownikow().ToList();
+            var result = repo.PobierzWszystkich().ToList();
 
             result.Should().HaveCount(2);
             result.Select(u => u.Nazwa).Should().Contain(new[] { "JanKowalski2003", "Szef2137" });
@@ -64,7 +64,7 @@ namespace UnitTesting.RepositoryTests
         public void UzytkownikPobierzPoId_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var uzytkownik = repo.PobierzUzytkownikaPoId(1);
+            var uzytkownik = repo.PobierzPoId(1);
 
             uzytkownik.Should().NotBeNull();
             uzytkownik.Nazwa.Should().Be("JanKowalski2003");
@@ -72,10 +72,10 @@ namespace UnitTesting.RepositoryTests
         }
 
         [Fact]
-        public void UzytkownikPobierzPoId_NieistniejacyUzytkownik_Test()
+        public void UzytkownikPobierzPoId_UzytkownikNieIstnieje_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var uzytkownik = repo.PobierzUzytkownikaPoId(int.MinValue);
+            var uzytkownik = repo.PobierzPoId(int.MinValue);
 
             uzytkownik.Should().BeNull();
         }
@@ -91,13 +91,13 @@ namespace UnitTesting.RepositoryTests
                 Rola = RolaUzytkownika.Klient
             };
 
-            repo.DodajUzytkownika(nowy);
+            repo.Dodaj(nowy);
             repo.Zapisz();
 
-            var result = repo.PobierzUzytkownikaPoId(3);
+            var result = repo.PobierzPoId(3);
             result.Should().NotBeNull();
             result.Nazwa.Should().Be("Nowy użytkownik");
-            repo.PobierzUzytkownikow().Should().HaveCount(3);
+            repo.PobierzWszystkich().Should().HaveCount(3);
         }
 
         [Fact]
@@ -106,20 +106,20 @@ namespace UnitTesting.RepositoryTests
             var repo = new UzytkownikRepository(_context);
 
             Action act = () => 
-                repo.DodajUzytkownika(null);
+                repo.Dodaj(null);
 
             act.Should().Throw<ArgumentNullException>();
-            repo.PobierzUzytkownikow().Should().HaveCount(2);
+            repo.PobierzWszystkich().Should().HaveCount(2);
         }
 
         [Fact]
         public void UzytkownikUsun_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            repo.UsunUzytkownika(1);
+            repo.Usun(1);
             repo.Zapisz();
 
-            var result = repo.PobierzUzytkownikaPoId(1);
+            var result = repo.PobierzPoId(1);
 
             result.Should().BeNull();
         }
@@ -130,24 +130,24 @@ namespace UnitTesting.RepositoryTests
             var repo = new UzytkownikRepository(_context);
 
             Action act = () =>
-                repo.UsunUzytkownika(int.MinValue);
+                repo.Usun(int.MinValue);
 
             act.Should().Throw<ArgumentNullException>();
             act.Target.Should().BeNull();
-            repo.PobierzUzytkownikow().Should().HaveCount(2);
+            repo.PobierzWszystkich().Should().HaveCount(2);
         }
 
         [Fact]
         public void UzytkownikAktualizuj_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var uzytkownik = repo.PobierzUzytkownikaPoId(2);
+            var uzytkownik = repo.PobierzPoId(2);
             uzytkownik.Nazwa = "Zaktualizowany użytkownik";
 
-            repo.AktualizujUzytkownika(uzytkownik);
+            repo.Aktualizuj(uzytkownik);
             repo.Zapisz();
 
-            var result = repo.PobierzUzytkownikaPoId(2);
+            var result = repo.PobierzPoId(2);
             result.Nazwa.Should().Be("Zaktualizowany użytkownik");
         }
 
@@ -157,7 +157,7 @@ namespace UnitTesting.RepositoryTests
             var repo = new UzytkownikRepository(_context);
 
             Action act = () =>
-                repo.AktualizujUzytkownika(null);
+                repo.Aktualizuj(null);
 
             act.Should().Throw<ArgumentNullException>();
         }

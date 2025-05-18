@@ -29,7 +29,7 @@ namespace UnitTesting.ServiceTests
                 new Uzytkownik { UzytkownikId = 3, Nazwa = "Jan" }
             };
 
-            mockRepo.Setup(r => r.PobierzUzytkownikow()).Returns((IQueryable<Uzytkownik>)testUsers);
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns((IQueryable<Uzytkownik>)testUsers);
 
             var sortedUsers = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
 
@@ -42,7 +42,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PoliczUzytkownikow()
         {
-            mockRepo.Setup(r => r.PobierzUzytkownikow()).Returns((IQueryable<Uzytkownik>) new List<Uzytkownik>
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns((IQueryable<Uzytkownik>) new List<Uzytkownik>
             {
                 new Uzytkownik { UzytkownikId = 1, Nazwa = "Anna" },
                 new Uzytkownik { UzytkownikId = 2, Nazwa = "Jan" },

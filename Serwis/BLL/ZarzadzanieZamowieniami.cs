@@ -15,7 +15,7 @@ namespace BLL
 
         public ZarzadzanieZamowieniami(IZamowienieRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zamowienie> PobierzWszystkiePosortowane()
+        public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia()
         {
             return repo.PobierzWszystkie().OrderByDescending(z => z.ZamowienieId);
         }

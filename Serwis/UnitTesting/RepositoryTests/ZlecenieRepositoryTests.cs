@@ -126,6 +126,7 @@ public class ZlecenieRepositoryTests : IDisposable
 
         result.Should().NotBeNull();
         result.Opis.Should().Be("Dodane zlecenie");
+        repository.PobierzWszystkie().Should().HaveCount(3);
     }
 
     [Fact]
@@ -137,6 +138,7 @@ public class ZlecenieRepositoryTests : IDisposable
             repository.Dodaj(null);
 
         act.Should().Throw<ArgumentNullException>();
+        repository.PobierzWszystkie().Should().HaveCount(2);
     }
 
     [Fact]
@@ -148,6 +150,7 @@ public class ZlecenieRepositoryTests : IDisposable
         var result = repository.PobierzPoId(1);
 
         result.Should().BeNull();
+        repository.PobierzWszystkie().Should().HaveCount(1);
     }
 
     [Fact]
@@ -160,6 +163,7 @@ public class ZlecenieRepositoryTests : IDisposable
 
         act.Should().NotThrow<ArgumentNullException>();
         act.Target.Should().BeNull();
+        repository.PobierzWszystkie().Should().HaveCount(2);
     }
 
     [Fact]

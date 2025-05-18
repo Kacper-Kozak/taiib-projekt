@@ -19,13 +19,13 @@ namespace BLL
             repo.PobierzWszystkie().OrderByDescending(w => w.DataWyslania);
 
         public IEnumerable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId) =>
-            repo.PobierzWiadomosciPoNadawcy(nadawcaId).OrderByDescending(w => w.DataWyslania);
+            repo.PobierzPoNadawcy(nadawcaId).OrderByDescending(w => w.DataWyslania);
 
         public IEnumerable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId) =>
-            repo.PobierzWiadomosciPoAdresacie(adresatId).OrderByDescending(w => w.DataWyslania);
+            repo.PobierzPoAdresacie(adresatId).OrderByDescending(w => w.DataWyslania);
 
         public IEnumerable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId) =>
-            repo.PobierzWiadomosciPoZleceniu(zlecenieId).OrderByDescending(w => w.DataWyslania);
+            repo.PobierzPoZleceniu(zlecenieId).OrderByDescending(w => w.DataWyslania);
 
         public Wiadomosc PobierzWiadomoscPoId(int id) => repo.PobierzPoId(id);
 
