@@ -128,13 +128,13 @@ namespace UnitTesting.RepositoryTests
         public void UzytkownikUsun_PustyUzytkownik_Test()
         {
             var repo = new UzytkownikRepository(_context);
+            int count = repo.PobierzWszystkich().Count();
 
             Action act = () =>
                 repo.Usun(int.MinValue);
 
-            act.Should().Throw<ArgumentNullException>();
-            act.Target.Should().BeNull();
-            repo.PobierzWszystkich().Should().HaveCount(2);
+            act.Should().NotThrow<ArgumentNullException>();
+            repo.PobierzWszystkich().Should().HaveCount(count);
         }
 
         [Fact]

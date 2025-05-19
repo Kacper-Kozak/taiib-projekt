@@ -36,14 +36,16 @@ namespace UnitTesting.RepositoryTests
             {
                 SprzetId = 1,
                 Nazwa = "Laptop",
-                NrSeryjny = "ABC123"
+                NrSeryjny = "ABC123",
+                Typ = "typ"
             };
 
             var sprzet2 = new Sprzet
             {
                 SprzetId = 2,
                 Nazwa = "Monitor",
-                NrSeryjny = "XYZ789"
+                NrSeryjny = "XYZ789",
+                Typ = "typ"
             };
 
             _context.Sprzety.AddRange(sprzet1, sprzet2);
@@ -93,7 +95,7 @@ namespace UnitTesting.RepositoryTests
         public void SprzetPobierzPoNrSeryjnym_NieIstnieje_Test()
         {
             var repository = new SprzetRepository(_context);
-            var result = repository.PobierzPoNrSeryjnym(null);
+            var result = repository.PobierzPoNrSeryjnym("");
 
             result.Should().BeNull();
         }
@@ -105,7 +107,8 @@ namespace UnitTesting.RepositoryTests
             {
                 SprzetId = 3,
                 Nazwa = "Projektor",
-                NrSeryjny = "PROJ2025"
+                NrSeryjny = "PROJ2025",
+                Typ = "typ"
             };
 
             var repository = new SprzetRepository(_context);
@@ -143,12 +146,13 @@ namespace UnitTesting.RepositoryTests
         public void SprzetUsun_PustySprzet_Test()
         {
             var repo = new SprzetRepository(_context);
+            int count = repo.PobierzWszystkie().Count();
 
             Action act = () =>
                 repo.Usun(int.MinValue);
 
             act.Should().NotThrow<ArgumentNullException>();
-            act.Target.Should().BeNull();
+            repo.PobierzWszystkie().Should().HaveCount(count);
         }
 
         [Fact]

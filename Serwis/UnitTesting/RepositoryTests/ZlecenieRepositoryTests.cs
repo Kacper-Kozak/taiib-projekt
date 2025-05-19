@@ -116,7 +116,25 @@ public class ZlecenieRepositoryTests : IDisposable
         var nowe = new Zlecenie
         {
             ZlecenieId = 3,
-            Opis = "Dodane zlecenie"
+            Opis = "Dodane zlecenie",
+            Zleceniodawca = new Uzytkownik()
+            {
+                Nazwa = "Dodany u¿ytkownik 1"
+            },
+            Wykonawca = new Uzytkownik()
+            {
+                Nazwa = "Dodany u¿ytkownik 2"
+            },
+            Sprzety = new List<Sprzet>
+            {
+                new()
+                {
+                    SprzetId = 3,
+                    Nazwa = "Sprzet 3",
+                    NrSeryjny = "124563233",
+                    Typ = "Typ 77"
+                }
+            }
         };
 
         repository.Dodaj(nowe);
@@ -157,13 +175,13 @@ public class ZlecenieRepositoryTests : IDisposable
     public void ZlecenieUsun_PusteZlecenie_Test()
     {
         var repository = new ZlecenieRepository(_context);
+        int count = repository.PobierzWszystkie().Count();
 
         Action act = () =>
             repository.Usun(int.MinValue);
 
         act.Should().NotThrow<ArgumentNullException>();
-        act.Target.Should().BeNull();
-        repository.PobierzWszystkie().Should().HaveCount(2);
+        repository.PobierzWszystkie().Should().HaveCount(count);
     }
 
     [Fact]

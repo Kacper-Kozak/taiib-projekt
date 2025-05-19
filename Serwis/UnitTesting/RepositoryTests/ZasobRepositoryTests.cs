@@ -123,12 +123,13 @@ public class ZasobRepositoryTests : IDisposable
     public void ZasobUsun_PustyZasob_Test()
     {
         var repository = new ZasobRepository(_context);
+        int count = repository.PobierzWszystkie().Count();
 
         Action act = () =>
             repository.Usun(int.MinValue);
 
         act.Should().NotThrow<ArgumentNullException>();
-        act.Target.Should().BeNull();
+        repository.PobierzWszystkie().Should().HaveCount(count);
     }
 
     [Fact]

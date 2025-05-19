@@ -158,12 +158,13 @@ namespace UnitTesting.RepositoryTests
         public void WiadomoscUsun_PustaWiadomosc_Test()
         {
             var repo = new WiadomoscRepository(_context);
+            int count = repo.PobierzWszystkie().Count();
 
             Action act = () =>
                 repo.Usun(int.MinValue);
 
             act.Should().NotThrow<ArgumentNullException>();
-            act.Target.Should().BeNull();
+            repo.PobierzWszystkie().Should().HaveCount(count);
         }
 
         [Fact]

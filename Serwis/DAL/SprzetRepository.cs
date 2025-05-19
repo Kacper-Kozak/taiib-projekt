@@ -1,5 +1,6 @@
 ﻿using IDAL;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.SqlServer.Query.Internal;
 using Model;
 using System;
 using System.Collections.Generic;
@@ -19,8 +20,19 @@ namespace DAL
 
         public Sprzet PobierzPoId(int id) => db.Sprzety.Find(id);
 
-        public Sprzet PobierzPoNrSeryjnym(string nrSer) {
-            return db.Sprzety.First(s => s.NrSeryjny == nrSer);
+        public Sprzet PobierzPoNrSeryjnym(string nrSer) 
+        {
+            Sprzet temp;
+            try
+            {
+                temp = db.Sprzety.First(s => s.NrSeryjny == nrSer);
+            }
+            catch(InvalidOperationException e)
+            {
+                return null;
+            }
+
+            return temp;
         } 
 
         public void Dodaj(Sprzet sprzet)
