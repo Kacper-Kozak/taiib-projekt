@@ -29,7 +29,7 @@ namespace UnitTesting.ServiceTests
                 new Wiadomosc { WiadomoscId = 2, DataWyslania = DateTime.Now }
             };
 
-            mockRepo.Setup(repo => repo.PobierzWszystkie()).Returns((IQueryable<Wiadomosc>)messages);
+            mockRepo.Setup(repo => repo.PobierzWszystkie()).Returns(messages.AsQueryable());
 
             var result = wiadomosciWSerwisie.PobierzWszystkieWiadomosci().ToList();
 
@@ -47,7 +47,7 @@ namespace UnitTesting.ServiceTests
                 new Wiadomosc { WiadomoscId = 2, NadawcaId = nadawcaId, DataWyslania = DateTime.Now }
             };
 
-            mockRepo.Setup(r => r.PobierzPoNadawcy(nadawcaId)).Returns((IQueryable<Wiadomosc>)messages);
+            mockRepo.Setup(r => r.PobierzPoNadawcy(nadawcaId)).Returns(messages.AsQueryable());
 
             var result = wiadomosciWSerwisie.PobierzWiadomosciPoNadawcy(nadawcaId).ToList();
 
@@ -102,11 +102,46 @@ namespace UnitTesting.ServiceTests
         public void PoliczWiadomosci()
         {
             var messages = new List<Wiadomosc> { new Wiadomosc(), new Wiadomosc(), new Wiadomosc() };
-            mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Wiadomosc>)messages);
+            mockRepo.Setup(r => r.PobierzWszystkie()).Returns(messages.AsQueryable());
 
             int count = wiadomosciWSerwisie.PoliczWiadomosci();
 
             Assert.Equal(3, count);
         }
+
+        [Fact]
+        public void PobierzWszystkieWiadomosci_PustaLista_ZwracaPustaListe()
+        {
+            var pustaLista = new List<Wiadomosc>();
+            mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
+
+            var result = wiadomosciWSerwisie.PobierzWszystkieWiadomosci().ToList();
+
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void PobierzWiadomosciPoNadawcy_NieistniejacyNadawca_ZwracaPustaListe()
+        {
+            int nieistniejacyId = 999;
+            var messages = new List<Wiadomosc>();
+            mockRepo.Setup(r => r.PobierzPoNadawcy(nieistniejacyId)).Returns(messages.AsQueryable());
+
+            var result = wiadomosciWSerwisie.PobierzWiadomosciPoNadawcy(nieistniejacyId).ToList();
+
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void PobierzWiadomoscPoId_NieistniejaceId_ZwracaNull()
+        {
+            int nieistniejaceId = 999;
+            mockRepo.Setup(r => r.PobierzPoId(nieistniejaceId)).Returns((Wiadomosc)null);
+            var result = wiadomosciWSerwisie.PobierzWiadomoscPoId(nieistniejaceId);
+
+            Assert.Null(result);
+        }
+
+
     }
 }

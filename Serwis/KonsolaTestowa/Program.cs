@@ -47,7 +47,7 @@ namespace KonsolaTestowa
             var serwisZlecenie = new ZarzadzanieZleceniami(repoZlecenie);
 
             Console.WriteLine("Lista wszystkich zleceń:");
-            foreach (var z in serwisZlecenie.PobierzWszystkiePosortowane())
+            foreach (var z in serwisZlecenie.PobierzPosortowaneZlecenia())
             {
                 Console.WriteLine($"- Zlecenie #{z.ZlecenieId}: {(z.Opis?.Length > 0 ? z.Opis.Substring(0, Math.Min(50, z.Opis.Length)) + "..." : "(brak opisu)")} " +
                     $"[Status: {z.Status}]");

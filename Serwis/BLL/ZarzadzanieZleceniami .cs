@@ -15,7 +15,7 @@ namespace BLL
 
         public ZarzadzanieZleceniami(IZlecenieRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zlecenie> PobierzWszystkiePosortowane() =>
+        public IEnumerable<Zlecenie> PobierzPosortowaneZlecenia() =>
             repo.PobierzWszystkie().OrderByDescending(z => z.ZlecenieId);
 
         public IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status) =>

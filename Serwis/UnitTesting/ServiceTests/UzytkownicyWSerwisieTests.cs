@@ -29,7 +29,7 @@ namespace UnitTesting.ServiceTests
                 new Uzytkownik { UzytkownikId = 3, Nazwa = "Jan" }
             };
 
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns((IQueryable<Uzytkownik>)testUsers);
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(testUsers.AsQueryable());
 
             var sortedUsers = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
 
@@ -42,17 +42,47 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PoliczUzytkownikow()
         {
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns((IQueryable<Uzytkownik>) new List<Uzytkownik>
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(new List<Uzytkownik>
             {
                 new Uzytkownik { UzytkownikId = 1, Nazwa = "Anna" },
                 new Uzytkownik { UzytkownikId = 2, Nazwa = "Jan" },
                 new Uzytkownik { UzytkownikId = 3, Nazwa = "Zofia" }
-            });
+            }.AsQueryable());
 
-            var service = new UzytkownicyWSerwisie(mockRepo.Object);
-            int count = service.PoliczUzytkownikow();
+            int count = uzytkownicyWSerwisie.PoliczUzytkownikow();
 
             Assert.Equal(3, count);
-        }        
+
+        }
+
+        [Fact]
+        public void PobierzPosortowanychUzytkownikow_PustaLista_ZwracaPustaListe()
+        {
+            var pustaLista = new List<Uzytkownik>();
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(pustaLista.AsQueryable());
+            var wynik = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
+
+            
+            Assert.Empty(wynik);
+        }
+
+        [Fact]
+        public void PobierzPosortowanychUzytkownikow_DuplikatyNazw_ZachowujeKolejnosc()
+        {
+           
+            var testUsers = new List<Uzytkownik>
+            {
+                 new Uzytkownik { Nazwa = "Anna" },
+                 new Uzytkownik { Nazwa = "Anna" }
+            };
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(testUsers.AsQueryable());
+
+            
+            var wynik = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
+
+            Assert.Equal(2, wynik.Count);
+            Assert.Equal("Anna", wynik[0].Nazwa);
+            Assert.Equal("Anna", wynik[1].Nazwa);
+        }
     }
 }

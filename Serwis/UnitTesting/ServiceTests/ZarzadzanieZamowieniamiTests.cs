@@ -43,12 +43,12 @@ namespace UnitTesting.ServiceTests
             return repo.PobierzWszystkie().OrderByDescending(z => z.ZamowienieId);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data)
+        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal()
         {
             return repo.PobierzWszystkie().OrderByDescending(z => z.Data);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data)
+        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos()
         {
             return repo.PobierzWszystkie().OrderBy(z => z.Data);
         }
@@ -90,7 +90,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PobierzZamowieniaSortPoDacieMal()
         {
-            var result = zarzadzanie.PobierzZamowieniaSortPoDacieMal(DateTime.MinValue).ToList();
+            var result = zarzadzanie.PobierzZamowieniaSortPoDacieMal().ToList();
 
             Assert.Equal(4, result.Count);
             Assert.Equal(3, result[0].ZamowienieId);
@@ -102,7 +102,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PobierzZamowieniaSortPoDacieRos()
         {
-            var result = zarzadzanie.PobierzZamowieniaSortPoDacieRos(DateTime.MinValue).ToList();
+            var result = zarzadzanie.PobierzZamowieniaSortPoDacieRos().ToList();
 
             Assert.Equal(4, result.Count);
             Assert.Equal(1, result[0].ZamowienieId);

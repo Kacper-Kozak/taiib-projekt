@@ -25,7 +25,7 @@ namespace UnitTesting.ControllerTests
             };
         }
 
-        public IEnumerable<Zlecenie> PobierzWszystkiePosortowane() => zlecenia.OrderByDescending(z => z.ZlecenieId);
+        public IEnumerable<Zlecenie> PobierzPosortowaneZlecenia() => zlecenia.OrderByDescending(z => z.ZlecenieId);
 
         public int PoliczZlecenia() => zlecenia.Count;
 

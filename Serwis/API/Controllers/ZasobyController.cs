@@ -36,7 +36,7 @@ namespace API.Controllers
         [HttpGet("{id}")]
         public ActionResult<Zasob> GetZasob(int id)
         {
-            var zasob = serwis.PobierzZasobZeZamowieniami(id);
+            var zasob = serwis.PobierzZasobPoId(id);
             if (zasob == null)
                 return NotFound();
 

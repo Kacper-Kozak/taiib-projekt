@@ -33,9 +33,9 @@ namespace UnitTesting.ServiceTests
             };
 
             //W każdym teście repozytorium jest od nowa setupowane
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zlecenie>)zlecenia);
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzWszystkiePosortowane().ToList();
+            var wynik = _zarzadzanie.PobierzPosortowaneZlecenia().ToList();
 
             Assert.Equal(3, wynik.Count);
             Assert.Equal(3, wynik[0].ZlecenieId);
@@ -53,7 +53,7 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { Status = StatusZlecenia.Zakonczone }
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zlecenie>)zlecenia);
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
             var wynik = _zarzadzanie.PobierzZleceniaWgStatusu(StatusZlecenia.Nowe).ToList();
 
@@ -71,7 +71,7 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { ZleceniodawcaId = 11 }
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zlecenie>)zlecenia);
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
             var wynik = _zarzadzanie.PobierzZleceniaUzytkownika(10, true).ToList();
 
@@ -89,7 +89,7 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { WykonawcaId = 20 }
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zlecenie>)zlecenia);
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
             var wynik = _zarzadzanie.PobierzZleceniaUzytkownika(20, false).ToList();
 
@@ -107,11 +107,45 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie()
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zlecenie>)zlecenia);
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+
 
             var wynik = _zarzadzanie.PoliczZlecenia();
 
             Assert.Equal(3, wynik);
+        }
+
+        [Fact]
+        public void PobierzWszystkiePosortowane_PustaLista_ZwracaPustaListe()
+        {
+            var pustaLista = new List<Zlecenie>();
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
+
+            var wynik = _zarzadzanie.PobierzPosortowaneZlecenia().ToList();
+
+            Assert.Empty(wynik);
+        }
+
+        [Fact]
+        public void PobierzZleceniaWgStatusu_NieistniejacyStatus_ZwracaPustaListe()
+        {
+            var zlecenia = new List<Zlecenie> { new Zlecenie { Status = StatusZlecenia.Nowe } };
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+
+            var wynik = _zarzadzanie.PobierzZleceniaWgStatusu(StatusZlecenia.Zakonczone).ToList();
+
+            Assert.Empty(wynik);
+        }
+
+        [Fact]
+        public void PobierzZleceniaUzytkownika_NieistniejacyUzytkownik_ZwracaPustaListe()
+        {
+            var zlecenia = new List<Zlecenie> { new Zlecenie { ZleceniodawcaId = 10 } };
+            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+
+            var wynik = _zarzadzanie.PobierzZleceniaUzytkownika(999, true).ToList();
+
+            Assert.Empty(wynik);
         }
     }
 }

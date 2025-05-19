@@ -32,8 +32,7 @@ namespace UnitTesting.ServiceTests
                 new Zasob { Nazwa = "B" }
             };
 
-            //W każdym teście repozytorium jest od nowa setupowane
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zasob>)zasoby);
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
             var wynik = _zarzadzanie.PobierzPosortowaneZasoby().ToList();
 
@@ -53,7 +52,7 @@ namespace UnitTesting.ServiceTests
                 new Zasob { Nazwa = "Z", Ilosc = 10 }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zasob>)zasoby);
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
             var wynik = _zarzadzanie.PobierzZasobyPonizejStanu(6).ToList();
 
@@ -91,7 +90,7 @@ namespace UnitTesting.ServiceTests
                 new Zasob()
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zasob>)zasoby);
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable()); ;
 
             var liczba = _zarzadzanie.PoliczZasoby();
 
@@ -108,11 +107,43 @@ namespace UnitTesting.ServiceTests
                 new Zasob { Ilosc = 10 }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns((IQueryable<Zasob>)zasoby);
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
             var suma = _zarzadzanie.SumarycznaIloscZasobow();
 
             Assert.Equal(20, suma);
+        }
+
+        [Fact]
+        public void PobierzPosortowaneZasoby_PustaLista_ZwracaPustaListe()
+        {
+            
+            var pustaLista = new List<Zasob>();
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
+            var wynik = _zarzadzanie.PobierzPosortowaneZasoby().ToList();
+
+            Assert.Empty(wynik);
+        }
+
+        [Fact]
+        public void PobierzZasobPoId_NieistniejaceId_ZwracaNull()
+        {
+            _mockRepo.Setup(r => r.PobierzPoId(999)).Returns((Zasob)null);
+
+            var wynik = _zarzadzanie.PobierzZasobPoId(999);
+
+            Assert.Null(wynik);
+        }
+
+        [Fact]
+        public void PobierzZasobyPonizejStanu_UjemnyMin_ZwracaPustaListe()
+        {
+            var zasoby = new List<Zasob> { new Zasob { Ilosc = 5 } };
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
+
+            var wynik = _zarzadzanie.PobierzZasobyPonizejStanu(-1).ToList();
+
+            Assert.Empty(wynik);
         }
     }
 }

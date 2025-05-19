@@ -60,4 +60,6 @@ public class SprzetControllerTests
         Assert.Equal(2, count);
     }
 
+
+
 }

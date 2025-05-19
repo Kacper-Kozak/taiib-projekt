@@ -29,7 +29,7 @@ namespace UnitTesting.ControllerTests
             return zasoby.Where(z => z.Ilosc < minimalnyStan);
         }
 
-        public Zasob PobierzZasobZeZamowieniami(int id)
+        public Zasob PobierzZasobPoId(int id)
         {
             return zasoby.Where(z => z.ZasobId == id).FirstOrDefault();
         }
