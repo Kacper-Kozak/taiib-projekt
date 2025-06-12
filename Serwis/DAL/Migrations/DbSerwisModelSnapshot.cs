@@ -60,6 +60,11 @@ namespace DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UzytkownikId"));
 
+                    b.Property<string>("Haslo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("Nazwa")
                         .IsRequired()
                         .HasMaxLength(100)

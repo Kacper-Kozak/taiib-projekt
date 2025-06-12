@@ -23,7 +23,7 @@ namespace UnitTesting.RepositoryTests
             _context = new DbSerwis(_options);
 
             WygenerujDane();
-        }        
+        }
 
         public void Dispose()
         {
@@ -32,18 +32,20 @@ namespace UnitTesting.RepositoryTests
 
         private void WygenerujDane()
         {
-            var u1 = new Uzytkownik 
-            { 
-                UzytkownikId = 1, 
-                Nazwa = "JanKowalski2003", 
-                Rola = RolaUzytkownika.Klient 
+            var u1 = new Uzytkownik
+            {
+                UzytkownikId = 1,
+                Nazwa = "JanKowalski2003",
+                Haslo = "haslo123", // Dodane hasło
+                Rola = RolaUzytkownika.Klient
             };
 
-            var u2 = new Uzytkownik 
-            { 
+            var u2 = new Uzytkownik
+            {
                 UzytkownikId = 2,
-                Nazwa = "Szef2137", 
-                Rola = RolaUzytkownika.Pracownik 
+                Nazwa = "Szef2137",
+                Haslo = "haslo456", // Dodane hasło
+                Rola = RolaUzytkownika.Pracownik
             };
 
             _context.Uzytkownicy.AddRange(u1, u2);
@@ -88,6 +90,7 @@ namespace UnitTesting.RepositoryTests
             {
                 UzytkownikId = 3,
                 Nazwa = "Nowy użytkownik",
+                Haslo = "nowehaslo", // Dodane hasło
                 Rola = RolaUzytkownika.Klient
             };
 
@@ -105,7 +108,7 @@ namespace UnitTesting.RepositoryTests
         {
             var repo = new UzytkownikRepository(_context);
 
-            Action act = () => 
+            Action act = () =>
                 repo.Dodaj(null);
 
             act.Should().Throw<ArgumentNullException>();

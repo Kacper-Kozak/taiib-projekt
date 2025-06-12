@@ -33,22 +33,26 @@ namespace UnitTesting.RepositoryTests
 
         private void WygenerujDane()
         {
-            var nadawca = new Uzytkownik 
-            { 
-                UzytkownikId = 1, 
-                Nazwa = "Nadawca" 
+            var nadawca = new Uzytkownik
+            {
+                UzytkownikId = 1,
+                Nazwa = "Nadawca",
+                Haslo = "haslo123", // Dodane hasło
+                Rola = RolaUzytkownika.Klient // Dodana rola
             };
 
-            var adresat = new Uzytkownik 
-            { 
-                UzytkownikId = 2, 
-                Nazwa = "Adresat" 
+            var adresat = new Uzytkownik
+            {
+                UzytkownikId = 2,
+                Nazwa = "Adresat",
+                Haslo = "haslo456", // Dodane hasło
+                Rola = RolaUzytkownika.Klient // Dodana rola
             };
 
-            var zlecenie = new Zlecenie 
-            { 
+            var zlecenie = new Zlecenie
+            {
                 ZlecenieId = 1,
-                Opis = "Zlecenie 1" 
+                Opis = "Zlecenie 1"
             };
 
             var wiadomosc1 = new Wiadomosc
@@ -135,7 +139,7 @@ namespace UnitTesting.RepositoryTests
         [Fact]
         public void WiadomoscDodaj_PustaWiadomosc_Test()
         {
-            var repo = new WiadomoscRepository( _context);
+            var repo = new WiadomoscRepository(_context);
 
             Action act = () =>
                 repo.Dodaj(null);

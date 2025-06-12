@@ -19,12 +19,12 @@ public class ZlecenieRepositoryTests : IDisposable
 
         WygenerujDane();
     }
-    
+
     public void Dispose()
     {
         _context.Dispose();
     }
-    
+
     private void WygenerujDane()
     {
         var zlecenie1 = new Zlecenie()
@@ -33,18 +33,22 @@ public class ZlecenieRepositoryTests : IDisposable
             Opis = "Opis11",
             Zleceniodawca = new Uzytkownik()
             {
-                Nazwa = "User 1"
+                Nazwa = "User 1",
+                Haslo = "haslo1", // Dodane has這
+                Rola = RolaUzytkownika.Klient // Dodana rola
             },
             Wykonawca = new Uzytkownik()
             {
-                Nazwa = "User 2"
+                Nazwa = "User 2",
+                Haslo = "haslo2", // Dodane has這
+                Rola = RolaUzytkownika.Pracownik // Dodana rola
             },
             Sprzety = new List<Sprzet>
             {
                 new()
                 {
-                    SprzetId = 1, 
-                    Nazwa = "Sprzet 1", 
+                    SprzetId = 1,
+                    Nazwa = "Sprzet 1",
                     NrSeryjny = "123",
                     Typ = "Typ 1"
                 }
@@ -57,18 +61,22 @@ public class ZlecenieRepositoryTests : IDisposable
             Opis = "Opis22",
             Zleceniodawca = new Uzytkownik()
             {
-                Nazwa = "User 3"
+                Nazwa = "User 3",
+                Haslo = "haslo3", // Dodane has這
+                Rola = RolaUzytkownika.Klient // Dodana rola
             },
             Wykonawca = new Uzytkownik()
             {
-                Nazwa = "User 4"
+                Nazwa = "User 4",
+                Haslo = "haslo4", // Dodane has這
+                Rola = RolaUzytkownika.Pracownik // Dodana rola
             },
             Sprzety = new List<Sprzet>
             {
                 new()
                 {
-                    SprzetId = 2, 
-                    Nazwa = "Sprzet 2", 
+                    SprzetId = 2,
+                    Nazwa = "Sprzet 2",
                     NrSeryjny = "12456",
                     Typ = "Typ 2"
                 }
@@ -78,7 +86,7 @@ public class ZlecenieRepositoryTests : IDisposable
         _context.Zlecenia.AddRange(zlecenie1, zlecenie2);
         _context.SaveChanges();
     }
-    
+
     [Fact]
     public void ZleceniePobierzWszystkie_Test()
     {
@@ -88,7 +96,7 @@ public class ZlecenieRepositoryTests : IDisposable
         result.Should().HaveCount(2);
         result.Should().NotBeNull();
     }
-    
+
     [Fact]
     public void ZleceniePobierzPoId_Test()
     {
@@ -119,11 +127,15 @@ public class ZlecenieRepositoryTests : IDisposable
             Opis = "Dodane zlecenie",
             Zleceniodawca = new Uzytkownik()
             {
-                Nazwa = "Dodany u篡tkownik 1"
+                Nazwa = "Dodany u篡tkownik 1",
+                Haslo = "haslo5", // Dodane has這
+                Rola = RolaUzytkownika.Klient // Dodana rola
             },
             Wykonawca = new Uzytkownik()
             {
-                Nazwa = "Dodany u篡tkownik 2"
+                Nazwa = "Dodany u篡tkownik 2",
+                Haslo = "haslo6", // Dodane has這
+                Rola = RolaUzytkownika.Pracownik // Dodana rola
             },
             Sprzety = new List<Sprzet>
             {
@@ -188,13 +200,13 @@ public class ZlecenieRepositoryTests : IDisposable
     public void ZlecenieAktualizuj_Test()
     {
         var repository = new ZlecenieRepository(_context);
-        
+
         var zlecenie = repository.PobierzPoId(2);
         zlecenie.Opis = "Opis1234";
-        
+
         repository.Aktualizuj(zlecenie);
         repository.Zapisz();
-        
+
         var result = repository.PobierzPoId(2);
         result.Opis.Should().Be("Opis1234");
     }
