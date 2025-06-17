@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core'; //w przypadku błędów z importami wykonać npm install
+import { Component, OnInit } from '@angular/core'; //w przypadku błędów z importami wykonać npm install
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -8,15 +8,17 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {
+export class AppComponent implements OnInit{
   title = 'Frontend';
-  counter = 0;
+  czyKlient: boolean = false;
+  czyPracownik: boolean = false;
 
-  increment() {
-    this.counter++;
+
+ngOnInit(): void {
+    // Tymczasowe przypisanie ról, docelowo można pobierać z AuthService
+    this.czyKlient = true;     
+    this.czyPracownik = true; 
   }
-  decrement() {
-    this.counter--;
-  }
+
 }
 

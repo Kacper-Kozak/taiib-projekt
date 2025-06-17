@@ -1,8 +1,18 @@
-<div style="text-align:center; margin-top: 50px;">
-    <h1>{{title}}</h1>
-  
-    <p>Licznik: {{ counter }}</p>
-  
-    <button (click)="increment()">Zwiększ</button>
-    <button (click)="decrement()">Zmniejsz</button>
+<div class="container">
+  <h1>SERWIS KOMPUTEROWY</h1>
+
+  <!-- Sekcja dla klienta -->
+  <div *ngIf="czyKlient" class="sekcja-klient">
+    <h2>Dla klientów</h2>
+    <button class="btn">Zgłoś zlecenie</button>
+    <button class="btn">Moje zlecenia</button>
   </div>
+
+  <!-- Sekcja dla pracownika -->
+  <div *ngIf="czyPracownik" class="sekcja-pracownik">
+    <h2>Dla pracowników</h2>
+    <button class="btn">Zlecenia</button>
+    <button class="btn">Magazyn</button>
+    <button class="btn">Zamówienia</button>
+  </div>
+</div>
