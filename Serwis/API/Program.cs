@@ -25,6 +25,10 @@ builder.Services.AddScoped<IZarzadzanieZamowieniami, ZarzadzanieZamowieniami>();
 builder.Services.AddScoped<IZarzadzanieZasobami, ZarzadzanieZasobami>();
 builder.Services.AddScoped<IZarzadzanieZleceniami, ZarzadzanieZleceniami>();
 
+
+builder.Services.AddCors(corsBuilder => corsBuilder.AddPolicy("PolitykaCORS", policyBuilder =>
+                        policyBuilder.AllowAnyHeader().AllowAnyOrigin().AllowAnyMethod().Build()));
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -39,7 +43,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
+app.UseCors("PolitykaCORS");
 
 app.UseAuthorization();
 

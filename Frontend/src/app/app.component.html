@@ -1,5 +1,15 @@
+<div class="header">
+  <div class="brand">
+    <span>Nazwa Serwisu</span>
+  </div>
+  <div class="logowanie">
+    <button class="btn">Zaloguj</button>
+    <button class="btn">Zarejestruj</button>
+  </div>
+</div>
+
 <div class="container">
-  <h1>SERWIS KOMPUTEROWY</h1>
+  <h2>Witamy w serwisie komputerowym</h2>
 
   <!-- Sekcja dla klienta -->
   <div *ngIf="czyKlient" class="sekcja-klient">
@@ -16,3 +26,5 @@
     <button class="btn">Zamówienia</button>
   </div>
 </div>
+
+<router-outlet></router-outlet>

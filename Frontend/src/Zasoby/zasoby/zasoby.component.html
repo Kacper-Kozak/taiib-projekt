@@ -1,0 +1,40 @@
+<div class="zasoby-container">
+  <h2>Magazyn</h2>
+
+  <div class="stats">
+    <span *ngIf="liczbaTypow !== null">Liczba typów zasobów: {{ liczbaTypow }}</span>
+    <span *ngIf="sumaIlosci !== null" style="margin-left: 20px;">
+      Suma ilości zasobów: {{ sumaIlosci }}
+    </span>
+  </div>
+
+  <div class="filter">
+    <label for="minStan">Poniżej stanu:</label>
+    <input id="minStan" type="number" [(ngModel)]="minimalnyStanFilter">
+    <button class="btn" (click)="applyFilter()">Filtruj</button>
+    <button class="btn" (click)="loadAll()">Wyczyść filtr</button>
+  </div>
+
+  <div *ngIf="isLoading">Ładowanie...</div>
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <table *ngIf="!isLoading && zasoby.length" class="zasoby-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nazwa</th>
+        <th>Ilość</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let z of zasoby">
+        <td>{{ z.zasobId }}</td>
+        <td>{{ z.nazwa }}</td>
+        <td>{{ z.ilosc }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!isLoading && !zasoby.length" class="no-data">
+    Brak zasobów do wyświetlenia.
+  </div>
+</div>

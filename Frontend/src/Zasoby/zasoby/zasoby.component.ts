@@ -1,0 +1,71 @@
+import { Component, OnInit } from '@angular/core';
+import { Zasob } from '../../Model/zasob';
+import { ZasobyService } from '../zasoby.service';
+import { finalize } from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+@Component({
+  selector: 'app-zasoby',
+  imports: [FormsModule, CommonModule],
+  templateUrl: './zasoby.component.html',
+  styleUrl: './zasoby.component.css'
+})
+export class ZasobyComponent implements OnInit {
+ zasoby: Zasob[] = [];
+  isLoading = false;
+  minimalnyStanFilter: number | null = null;
+  liczbaTypow: number | null = null;
+  sumaIlosci: number | null = null;
+  errorMsg: string | null = null;
+
+  constructor(private zasobyService: ZasobyService) {}
+
+  ngOnInit(): void {
+    this.loadAll();
+    this.loadStats();
+  }
+
+  loadAll(): void {
+    this.isLoading = true;
+    this.errorMsg = null;
+    this.zasobyService.pobierzWszystkie()
+      .pipe(finalize(() => this.isLoading = false))
+      .subscribe({
+        next: data => this.zasoby = data,
+        error: err => {
+          console.error('Blad pobierania zasobow', err);
+          this.errorMsg = 'Nie udalo sie pobrac zasobow.';
+        }
+      });
+  }
+
+  applyFilter(): void {
+    if (this.minimalnyStanFilter == null) {
+      this.loadAll();
+    } else {
+      this.isLoading = true;
+      this.errorMsg = null;
+      this.zasobyService.pobierzPonizejStanu(this.minimalnyStanFilter)
+        .pipe(finalize(() => this.isLoading = false))
+        .subscribe({
+          next: data => this.zasoby = data,
+          error: err => {
+            console.error('Blad filtrowania zasobow', err);
+            this.errorMsg = 'Nie udalo sie pobrac zasobow ponizej zadanego stanu.';
+          }
+        });
+    }
+  }
+
+  loadStats(): void {
+    this.zasobyService.pobierzLiczbeTypow().subscribe({
+      next: n => this.liczbaTypow = n,
+      error: err => console.error('Blad pobierania liczby typow zasobow', err)
+    });
+    this.zasobyService.pobierzSumeIlosci().subscribe({
+      next: s => this.sumaIlosci = s,
+      error: err => console.error('Blad pobierania sumy ilosci zasobow', err)
+    });
+  }
+}
