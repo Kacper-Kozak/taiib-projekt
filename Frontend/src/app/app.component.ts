@@ -1,27 +1,45 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core'; //w przypadku błędów z importami wykonać npm install
-import { FormsModule } from '@angular/forms';
-import { BrowserModule } from '@angular/platform-browser';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, ElementRef, Renderer2 } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, RouterLink],
+  imports: [RouterOutlet, RouterLink, CommonModule, NgbCollapseModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit{
-  title = 'Frontend';
-  czyKlient: boolean = false;
-  czyPracownik: boolean = false;
+export class AppComponent {
+  isMenuCollapsed = true;
+  isSideBarCollapsed = true;
 
+  constructor(private renderer: Renderer2, private el: ElementRef, private router: Router) {}
 
-ngOnInit(): void {
-    // Tymczasowe przypisanie ról, docelowo można pobierać z AuthService
-    this.czyKlient = true;     
-    this.czyPracownik = true; 
+  clickListener = () => {};
+
+  toggleSidebar(): void {
+    this.isSideBarCollapsed = !this.isSideBarCollapsed;
+    this.toggleClickListener();
   }
 
+  toggleClickListener(): void {
+    this.clickListener = this.renderer.listen('document', 'click', (event: MouseEvent) => {
+      if (!this.isSideBarCollapsed) {
+        const sidebarElement = this.el.nativeElement.querySelector('#sidebar');
+        const togglerButton = this.el.nativeElement.querySelector('.navbar-toggler');
+  
+        if (!sidebarElement.contains(event.target) && !togglerButton.contains(event.target)) {
+          this.isSideBarCollapsed = true;
+        }
+      } else {
+        this.clickListener = () => {};
+      }
+    });
+  }
+
+  logout(): void {
+    // TODO: Logout user
+    this.router.navigate(['/login']);
+  }
 }
 

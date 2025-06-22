@@ -1,52 +1,32 @@
-
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px;
-  background-color: #f0f0f0;
-  border-bottom: 1px solid #ddd;
+#sidebar {
+  height: 100vh;
+  padding-top: 30px;
+  min-width: 265px;
+  transition: transform 0.3s ease;
 }
 
-.brand span {
-  font-size: 30px;
-  font-weight: bold;
-  color: #333;
-  font-family: Arial, sans-serif;
+@media (min-width: 992px) {
+  #sidebar {
+    transform: translateX(0);
+  }
 }
 
-.logowanie button {
-  margin-left: 10px;
-  padding: 6px 12px;
-  border: none;
-  background-color: #1976d2;
-  color: white;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.container {
-  padding: 20px;
-  font-family: Arial, sans-serif;
+@media (max-width: 991px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 50vw;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 9999;
+  }
+
+  #sidebar.show {
+    transform: translateX(0);
+  }
 }
 
-.sekcja-klient, .sekcja-pracownik {
-  margin-top: 20px;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-}
-
-.btn {
-  margin-right: 10px;
-  padding: 8px 16px;
-  border: none;
-  background-color: #1976d2;
-  color: white;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background-color: #1565c0;
+#sidebar .nav-link:hover {
+  background-color: #575757;
 }

@@ -1,0 +1,30 @@
+<div class="header">
+  <div class="brand">
+    <span>Nazwa Serwisu</span>
+  </div>
+  <div class="logowanie">
+    <button class="btn">Zaloguj</button>
+    <button class="btn">Zarejestruj</button>
+  </div>
+</div>
+
+<div class="container">
+  <h2>Witamy w serwisie komputerowym</h2>
+
+  <!-- Sekcja dla klienta -->
+  <div *ngIf="czyKlient" class="sekcja-klient">
+    <h2>Dla klientów</h2>
+    <button class="btn">Zgłoś zlecenie</button>
+    <button class="btn">Moje zlecenia</button>
+  </div>
+
+  <!-- Sekcja dla pracownika -->
+  <div *ngIf="czyPracownik" class="sekcja-pracownik">
+    <h2>Dla pracowników</h2>
+    <button class="btn">Zlecenia</button>
+    <button class="btn">Magazyn</button>
+    <button class="btn">Zamówienia</button>
+  </div>
+</div>
+
+<!-- <router-outlet></router-outlet> -->
