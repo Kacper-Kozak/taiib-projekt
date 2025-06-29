@@ -3,6 +3,7 @@ using Model;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using API.DTO;
+using DAL.DTOs;
 
 namespace API.Controllers
 {
@@ -19,33 +20,39 @@ namespace API.Controllers
 
         // GET: api/uzytkownicy
         [HttpGet]
-        public ActionResult<IEnumerable<Uzytkownik>> GetWszyscy()
+        public async Task<ActionResult<IEnumerable<Uzytkownik>>> GetWszyscy()
         {
-            var uzytkownicy = serwis.PobierzPosortowanychUzytkownikow();
+            var uzytkownicy = await serwis.PobierzPosortowanychUzytkownikow();
             return Ok(uzytkownicy);
         }
 
         // GET: api/uzytkownicy/liczba
         [HttpGet("liczba")]
-        public ActionResult<int> GetLiczbaUzytkownikow()
+        public async Task<ActionResult<int>> GetLiczbaUzytkownikow()
         {
-            int liczba = serwis.PoliczUzytkownikow();
+            int liczba = await serwis.PoliczUzytkownikow();
             return Ok(liczba);
         }
 
         // GET: api/uzytkownicy/wszyscy
         [HttpGet("wszyscy")]
-        public ActionResult<IEnumerable<Uzytkownik>> GetWszyscyBezSortowania()
+        public async Task<ActionResult<IEnumerable<Uzytkownik>>> GetWszyscyBezSortowania()
         {
-            var uzytkownicy = serwis.PobierzWszystkich();
+            var uzytkownicy = await serwis.PobierzWszystkich();
             return Ok(uzytkownicy);
+        }
+        
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginFormDTO form)
+        {
+            return Ok(await serwis.LoginAsync(form));
         }
 
         // GET: api/uzytkownicy/5
         [HttpGet("{id}")]
-        public ActionResult<Uzytkownik> GetPoId(int id)
+        public async Task<ActionResult<Uzytkownik>> GetPoId(int id)
         {
-            var uzytkownik = serwis.PobierzPoId(id);
+            var uzytkownik = await serwis.PobierzPoId(id);
             if (uzytkownik == null) return NotFound();
             return Ok(uzytkownik);
         }
@@ -68,9 +75,9 @@ namespace API.Controllers
 
         // PUT: api/uzytkownicy/5
         [HttpPut("{id}")]
-        public IActionResult Aktualizuj(int id, [FromBody] UzytkownikDto uzytkownikDto)
+        public async Task<IActionResult> Aktualizuj(int id, [FromBody] UzytkownikDto uzytkownikDto)
         {
-            var existingUser = serwis.PobierzPoId(id);
+            var existingUser = await serwis.PobierzPoId(id);
             if (existingUser == null)
             {
                 return NotFound("Użytkownik nie istnieje");
@@ -101,9 +108,9 @@ namespace API.Controllers
 
         // POST: api/uzytkownicy/sprawdzhaslo
         [HttpPost("sprawdzhaslo")]
-        public ActionResult<bool> SprawdzHaslo([FromBody] SprawdzHasloRequest request)
+        public async Task<ActionResult<bool>> SprawdzHaslo([FromBody] SprawdzHasloRequest request)
         {
-            var uzytkownik = serwis.PobierzPoId(request.Id);
+            var uzytkownik = await serwis.PobierzPoId(request.Id);
             if (uzytkownik == null) return NotFound("Użytkownik nie istnieje.");
 
             var wynik = uzytkownik.Haslo == request.Haslo;

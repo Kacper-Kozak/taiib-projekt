@@ -10,9 +10,12 @@ namespace DAL
 
         public UzytkownikRepository(DbSerwis db) => this.db = db;
 
-        public IQueryable<Uzytkownik> PobierzWszystkich() => db.Uzytkownicy;
+        public async Task<IEnumerable<Uzytkownik>> PobierzWszystkich() => await db.Uzytkownicy.ToListAsync();
 
-        public Uzytkownik PobierzPoId(int id) => db.Uzytkownicy.Find(id);
+        public async Task<Uzytkownik?> PobierzPoId(int id) => await db.Uzytkownicy.FindAsync(id);
+
+        public async Task<Uzytkownik?> PobierzPoNazwie(string nazwa) =>
+            await db.Uzytkownicy.FirstOrDefaultAsync(e => e.Nazwa == nazwa);
 
         public void Dodaj(Uzytkownik uzytkownik)
         {

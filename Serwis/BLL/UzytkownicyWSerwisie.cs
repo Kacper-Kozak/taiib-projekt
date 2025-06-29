@@ -1,25 +1,38 @@
 ﻿using IBLL;
 using IDAL;
 using Model;
-using System.Collections.Generic;
-using System.Linq;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using DAL.DTOs;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 
 namespace BLL
 {
     public class UzytkownicyWSerwisie : IUzytkownicyWSerwisie
     {
         private readonly IUzytkownikRepository repo;
+        private readonly IConfiguration configuration;
 
-        public UzytkownicyWSerwisie(IUzytkownikRepository repo) => this.repo = repo;
+        public UzytkownicyWSerwisie(IUzytkownikRepository repo, IConfiguration configuration)
+        {
+            this.repo = repo;
+            this.configuration = configuration;
+        }
 
-        public IEnumerable<Uzytkownik> PobierzPosortowanychUzytkownikow() =>
-            repo.PobierzWszystkich().OrderBy(u => u.Nazwa);
+        public async Task<IEnumerable<Uzytkownik>> PobierzPosortowanychUzytkownikow() =>
+            (await repo.PobierzWszystkich()).OrderBy(u => u.Nazwa);
 
-        public int PoliczUzytkownikow() => repo.PobierzWszystkich().Count();
+        public async Task<int> PoliczUzytkownikow() => (await repo.PobierzWszystkich()).Count();
 
-        public IEnumerable<Uzytkownik> PobierzWszystkich() => repo.PobierzWszystkich().ToList();
+        public async Task<IEnumerable<Uzytkownik>> PobierzWszystkich() => (await repo.PobierzWszystkich()).ToList();
 
-        public Uzytkownik PobierzPoId(int id) => repo.PobierzPoId(id);
+        public async Task<Uzytkownik?> PobierzPoId(int id)
+        {
+            var uzytkownik = await repo.PobierzPoId(id);
+            return uzytkownik;
+        }
 
         public void Dodaj(Uzytkownik uzytkownik)
         {
@@ -39,10 +52,49 @@ namespace BLL
             repo.Zapisz();
         }
 
-        public bool SprawdzHaslo(int id, string haslo)
+        public async Task<bool> SprawdzHaslo(int id, string haslo)
         {
-            var uzytkownik = repo.PobierzPoId(id);
+            var uzytkownik = await repo.PobierzPoId(id);
             return uzytkownik != null && uzytkownik.Haslo == haslo;
+        }
+        
+        public async Task<string> LoginAsync(LoginFormDTO loginFormDTO)
+        {
+            var username = loginFormDTO.Nazwa.Trim().ToLower();
+            var password = loginFormDTO.Haslo;
+            
+            var user = await repo.PobierzPoNazwie(username);
+            
+            if (user == null) throw new NullReferenceException("Uzytkownik nie istnieje");
+
+            if (user.Nazwa == username && user.Haslo == password)
+            {
+                var jwtSettings = configuration.GetSection("JWT");
+                var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]);
+
+                Claim[] claims = [
+                    new(ClaimTypes.Name, user.Nazwa),
+                    new(ClaimTypes.Role, user.Rola.ToString())
+                ];
+            
+                double tokenLifetime = double.Parse(jwtSettings["ExpiresInMinutes"]);
+
+                var tokenDescriptor = new SecurityTokenDescriptor()
+                {
+                    Subject = new ClaimsIdentity(claims),
+                    Expires = DateTime.UtcNow.AddMinutes(tokenLifetime),
+                    Issuer = jwtSettings["Issuer"],
+                    Audience = jwtSettings["Audience"],
+                    SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key),
+                        SecurityAlgorithms.HmacSha256Signature)
+                };
+
+                var tokenHandler = new JwtSecurityTokenHandler();
+                var token = tokenHandler.CreateToken(tokenDescriptor);
+                return tokenHandler.WriteToken(token);
+            }
+
+            throw new ApplicationException("Podano niepoprawny Login lub Hasło.");
         }
     }
 }

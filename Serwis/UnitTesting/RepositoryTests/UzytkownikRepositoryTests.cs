@@ -53,20 +53,20 @@ namespace UnitTesting.RepositoryTests
         }
 
         [Fact]
-        public void UzytkownikPobierzWszystkich_Test()
+        public async void UzytkownikPobierzWszystkich_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var result = repo.PobierzWszystkich().ToList();
+            var result = (await repo.PobierzWszystkich()).ToList();
 
             result.Should().HaveCount(2);
             result.Select(u => u.Nazwa).Should().Contain(new[] { "JanKowalski2003", "Szef2137" });
         }
 
         [Fact]
-        public void UzytkownikPobierzPoId_Test()
+        public async void UzytkownikPobierzPoId_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var uzytkownik = repo.PobierzPoId(1);
+            var uzytkownik = await repo.PobierzPoId(1);
 
             uzytkownik.Should().NotBeNull();
             uzytkownik.Nazwa.Should().Be("JanKowalski2003");
@@ -74,16 +74,16 @@ namespace UnitTesting.RepositoryTests
         }
 
         [Fact]
-        public void UzytkownikPobierzPoId_UzytkownikNieIstnieje_Test()
+        public async void UzytkownikPobierzPoId_UzytkownikNieIstnieje_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var uzytkownik = repo.PobierzPoId(int.MinValue);
+            var uzytkownik = await repo.PobierzPoId(int.MinValue);
 
             uzytkownik.Should().BeNull();
         }
 
         [Fact]
-        public void UzytkownikDodaj_Test()
+        public async void UzytkownikDodaj_Test()
         {
             var repo = new UzytkownikRepository(_context);
             var nowy = new Uzytkownik
@@ -97,14 +97,15 @@ namespace UnitTesting.RepositoryTests
             repo.Dodaj(nowy);
             repo.Zapisz();
 
-            var result = repo.PobierzPoId(3);
+            var result = await repo.PobierzPoId(3);
             result.Should().NotBeNull();
             result.Nazwa.Should().Be("Nowy użytkownik");
-            repo.PobierzWszystkich().Should().HaveCount(3);
+            var uzytkownicy = await repo.PobierzWszystkich();
+            uzytkownicy.Should().HaveCount(3);
         }
 
         [Fact]
-        public void UzytkownikDodaj_PustyUzytkownik_Test()
+        public async void UzytkownikDodaj_PustyUzytkownik_Test()
         {
             var repo = new UzytkownikRepository(_context);
 
@@ -112,45 +113,47 @@ namespace UnitTesting.RepositoryTests
                 repo.Dodaj(null);
 
             act.Should().Throw<ArgumentNullException>();
-            repo.PobierzWszystkich().Should().HaveCount(2);
+            var uzytkownicy = await repo.PobierzWszystkich();
+            uzytkownicy.Should().HaveCount(2);
         }
 
         [Fact]
-        public void UzytkownikUsun_Test()
+        public async void UzytkownikUsun_Test()
         {
             var repo = new UzytkownikRepository(_context);
             repo.Usun(1);
             repo.Zapisz();
 
-            var result = repo.PobierzPoId(1);
+            var result = await repo.PobierzPoId(1);
 
             result.Should().BeNull();
         }
 
         [Fact]
-        public void UzytkownikUsun_PustyUzytkownik_Test()
+        public async void UzytkownikUsun_PustyUzytkownik_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            int count = repo.PobierzWszystkich().Count();
+            int count = (await repo.PobierzWszystkich()).Count();
 
             Action act = () =>
                 repo.Usun(int.MinValue);
 
             act.Should().NotThrow<ArgumentNullException>();
-            repo.PobierzWszystkich().Should().HaveCount(count);
+            var uzytkownicy = await repo.PobierzWszystkich();
+            uzytkownicy.Should().HaveCount(count);
         }
 
         [Fact]
-        public void UzytkownikAktualizuj_Test()
+        public async void UzytkownikAktualizuj_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            var uzytkownik = repo.PobierzPoId(2);
+            var uzytkownik = await repo.PobierzPoId(2);
             uzytkownik.Nazwa = "Zaktualizowany użytkownik";
 
             repo.Aktualizuj(uzytkownik);
             repo.Zapisz();
 
-            var result = repo.PobierzPoId(2);
+            var result = await repo.PobierzPoId(2);
             result.Nazwa.Should().Be("Zaktualizowany użytkownik");
         }
 

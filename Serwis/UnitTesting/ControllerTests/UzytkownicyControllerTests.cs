@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Model;
 using Xunit;
 using API.DTO;
+using DAL.DTOs;
 
 namespace UnitTesting.ControllerTests
 {
@@ -37,9 +38,9 @@ namespace UnitTesting.ControllerTests
             uzytkownicy.Add(uzytkownik);
         }
 
-        public int PoliczUzytkownikow()
+        public Task<int> PoliczUzytkownikow()
         {
-            return uzytkownicy.Count;
+            return Task.FromResult(uzytkownicy.Count);
         }
 
         public void Usun(int id)
@@ -51,26 +52,31 @@ namespace UnitTesting.ControllerTests
             }
         }
 
-        public Uzytkownik PobierzPoId(int id)
+        public Task<Uzytkownik?> PobierzPoId(int id)
         {
-            return uzytkownicy.FirstOrDefault(u => u.UzytkownikId == id);
+            return Task.FromResult(uzytkownicy.FirstOrDefault(u => u.UzytkownikId == id));
         }
 
-        public IEnumerable<Uzytkownik> PobierzPosortowanychUzytkownikow()
+        public Task<IEnumerable<Uzytkownik>> PobierzPosortowanychUzytkownikow()
         {
-            return uzytkownicy.OrderBy(u => u.Nazwa).ToList();
+            return Task.FromResult<IEnumerable<Uzytkownik>>(uzytkownicy.OrderBy(u => u.Nazwa).ToList());
         }
 
-        public IEnumerable<Uzytkownik> PobierzWszystkich()
+        public Task<IEnumerable<Uzytkownik>> PobierzWszystkich()
         {
-            return uzytkownicy.ToList();
+            return Task.FromResult<IEnumerable<Uzytkownik>>(uzytkownicy.ToList());
         }
 
-        public bool SprawdzHaslo(int id, string haslo)
+        public Task<bool> SprawdzHaslo(int id, string haslo)
         {
             var user = uzytkownicy.FirstOrDefault(u => u.UzytkownikId == id);
-            if (user == null) return false;
-            return user.Haslo == haslo;
+            if (user == null) return Task.FromResult(false);
+            return Task.FromResult(user.Haslo == haslo);
+        }
+
+        public Task<string> LoginAsync(LoginFormDTO loginFormDTO)
+        {
+            throw new NotImplementedException();
         }
     }
 
@@ -86,9 +92,9 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void Pobieranie_wszystkich_uzytkownikow_posortowane()
+        public async void Pobieranie_wszystkich_uzytkownikow_posortowane()
         {
-            var result = controller.GetWszyscy();
+            var result = await controller.GetWszyscy();
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
             var uzytkownicy = Assert.IsAssignableFrom<IEnumerable<Uzytkownik>>(okResult.Value);
@@ -101,9 +107,9 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void Pobieranie_liczby_uzytkownikow()
+        public async void Pobieranie_liczby_uzytkownikow()
         {
-            var result = controller.GetLiczbaUzytkownikow();
+            var result = await controller.GetLiczbaUzytkownikow();
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
             var liczba = Assert.IsType<int>(okResult.Value);
@@ -112,9 +118,9 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void Pobieranie_uzytkownika_po_id_istniejacy()
+        public async void Pobieranie_uzytkownika_po_id_istniejacy()
         {
-            var result = controller.GetPoId(1);
+            var result = await controller.GetPoId(1);
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
             var uzytkownik = Assert.IsType<Uzytkownik>(okResult.Value);
@@ -124,15 +130,15 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void Pobieranie_uzytkownika_po_id_brak()
+        public async void Pobieranie_uzytkownika_po_id_brak()
         {
-            var result = controller.GetPoId(999);
+            var result = await controller.GetPoId(999);
 
             Assert.IsType<NotFoundResult>(result.Result);
         }
 
         [Fact]
-        public void Dodanie_uzytkownika_zwraca_CreatedAtAction()
+        public async void Dodanie_uzytkownika_zwraca_CreatedAtAction()
         {
             var nowy = new UzytkownikDto
             {
@@ -147,27 +153,27 @@ namespace UnitTesting.ControllerTests
             var zwrocony = Assert.IsType<Uzytkownik>(createdResult.Value);
 
             Assert.Equal("Nowy Uzytkownik", zwrocony.Nazwa);
-            Assert.Equal(4, fakeService.PoliczUzytkownikow());
+            Assert.Equal(4, await fakeService.PoliczUzytkownikow());
         }
 
         [Fact]
-        public void Usuniecie_uzytkownika_zwraca_NoContent()
+        public async void Usuniecie_uzytkownika_zwraca_NoContent()
         {
             var result = controller.Usun(1);
 
             Assert.IsType<NoContentResult>(result);
 
-            var poUsunieciu = controller.GetPoId(1);
+            var poUsunieciu = await controller.GetPoId(1);
             Assert.IsType<NotFoundResult>(poUsunieciu.Result);
-            Assert.Equal(2, fakeService.PoliczUzytkownikow());
+            Assert.Equal(2, await fakeService.PoliczUzytkownikow());
         }
 
         [Fact]
-        public void SprawdzHaslo_poprawne_zwraca_true()
+        public async void SprawdzHaslo_poprawne_zwraca_true()
         {
             var request = new SprawdzHasloRequest { Id = 1, Haslo = "haslo1" };
 
-            var result = controller.SprawdzHaslo(request);
+            var result = await controller.SprawdzHaslo(request);
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
             var wynik = Assert.IsType<bool>(okResult.Value);
@@ -175,11 +181,11 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void SprawdzHaslo_niepoprawne_zwraca_false()
+        public async void SprawdzHaslo_niepoprawne_zwraca_false()
         {
             var request = new SprawdzHasloRequest { Id = 1, Haslo = "zlehaslo" };
 
-            var result = controller.SprawdzHaslo(request);
+            var result = await controller.SprawdzHaslo(request);
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
             var wynik = Assert.IsType<bool>(okResult.Value);
@@ -187,17 +193,17 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void SprawdzHaslo_nieistniejacy_uzytkownik_zwraca_NotFound()
+        public async void SprawdzHaslo_nieistniejacy_uzytkownik_zwraca_NotFound()
         {
             var request = new SprawdzHasloRequest { Id = 999, Haslo = "cokolwiek" };
 
-            var result = controller.SprawdzHaslo(request);
+            var result = await controller.SprawdzHaslo(request);
 
             Assert.IsType<NotFoundObjectResult>(result.Result);
         }
 
         [Fact]
-        public void Aktualizacja_uzytkownika_istniejacego_zwraca_NoContent()
+        public async void Aktualizacja_uzytkownika_istniejacego_zwraca_NoContent()
         {
             var uzytkownikDto = new UzytkownikDto
             {
@@ -206,19 +212,19 @@ namespace UnitTesting.ControllerTests
                 Rola = RolaUzytkownika.Klient
             };
 
-            var result = controller.Aktualizuj(1, uzytkownikDto);
+            var result = await controller.Aktualizuj(1, uzytkownikDto);
 
             Assert.IsType<NoContentResult>(result);
 
-            var zaktualizowany = fakeService.PobierzPoId(1);
+            var zaktualizowany = await fakeService.PobierzPoId(1);
             Assert.Equal("ZmienionaNazwa", zaktualizowany.Nazwa);
             Assert.Equal(RolaUzytkownika.Klient, zaktualizowany.Rola);
         }
 
         [Fact]
-        public void Aktualizacja_uzytkownika_bez_hasla_nie_zmienia_hasla()
+        public async void Aktualizacja_uzytkownika_bez_hasla_nie_zmienia_hasla()
         {
-            var originalUser = fakeService.PobierzPoId(1);
+            var originalUser = await fakeService.PobierzPoId(1);
             var originalPassword = originalUser.Haslo;
 
             var uzytkownikDto = new UzytkownikDto
@@ -227,18 +233,18 @@ namespace UnitTesting.ControllerTests
                 Rola = RolaUzytkownika.Klient
             };
 
-            var result = controller.Aktualizuj(1, uzytkownikDto);
+            var result = await controller.Aktualizuj(1, uzytkownikDto);
 
             Assert.IsType<NoContentResult>(result);
 
-            var zaktualizowany = fakeService.PobierzPoId(1);
+            var zaktualizowany = await fakeService.PobierzPoId(1);
             Assert.Equal(originalPassword, zaktualizowany.Haslo);
         }
 
         [Fact]
-        public void GetWszyscyBezSortowania_zwraca_wszystkich_uzytkownikow()
+        public async void GetWszyscyBezSortowania_zwraca_wszystkich_uzytkownikow()
         {
-            var result = controller.GetWszyscyBezSortowania();
+            var result = await controller.GetWszyscyBezSortowania();
 
             var okResult = Assert.IsType<OkObjectResult>(result.Result);
             var uzytkownicy = Assert.IsAssignableFrom<IEnumerable<Uzytkownik>>(okResult.Value);

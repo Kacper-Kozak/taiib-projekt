@@ -4,6 +4,7 @@ using Model;
 using Moq;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Extensions.Configuration;
 using Xunit;
 
 namespace UnitTesting.ServiceTests
@@ -12,15 +13,17 @@ namespace UnitTesting.ServiceTests
     {
         private readonly Mock<IUzytkownikRepository> mockRepo;
         private readonly UzytkownicyWSerwisie uzytkownicyWSerwisie;
+        private readonly Mock<IConfiguration> mockConfig;
 
         public UzytkownicyWSerwisieTests()
         {
             mockRepo = new Mock<IUzytkownikRepository>();
-            uzytkownicyWSerwisie = new UzytkownicyWSerwisie(mockRepo.Object);
+            mockConfig = new Mock<IConfiguration>();
+            uzytkownicyWSerwisie = new UzytkownicyWSerwisie(mockRepo.Object, mockConfig.Object);
         }
 
         [Fact]
-        public void PobierzPosortowanychUzytkownikow()
+        public async void PobierzPosortowanychUzytkownikow()
         {
             var testUsers = new List<Uzytkownik>
             {
@@ -28,9 +31,9 @@ namespace UnitTesting.ServiceTests
                 new Uzytkownik { UzytkownikId = 2, Nazwa = "Anna" },
                 new Uzytkownik { UzytkownikId = 3, Nazwa = "Jan" }
             };
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(testUsers.AsQueryable());
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(Task.FromResult(testUsers.AsEnumerable()));
 
-            var sortedUsers = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
+            var sortedUsers = (await uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow()).ToList();
 
             Assert.Equal(3, sortedUsers.Count);
             Assert.Equal("Anna", sortedUsers[0].Nazwa);
@@ -39,46 +42,46 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PoliczUzytkownikow_ZwrociPoprawnaLiczbe()
+        public async void PoliczUzytkownikow_ZwrociPoprawnaLiczbe()
         {
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(new List<Uzytkownik>
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(Task.FromResult(new List<Uzytkownik>
             {
                 new Uzytkownik { UzytkownikId = 1 },
                 new Uzytkownik { UzytkownikId = 2 }
-            }.AsQueryable());
+            }.AsEnumerable()));
 
-            int count = uzytkownicyWSerwisie.PoliczUzytkownikow();
+            int count = await uzytkownicyWSerwisie.PoliczUzytkownikow();
 
             Assert.Equal(2, count);
         }
 
         [Fact]
-        public void PoliczUzytkownikow_PustaLista_ZwrociZero()
+        public async void PoliczUzytkownikow_PustaLista_ZwrociZero()
         {
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(new List<Uzytkownik>().AsQueryable());
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(Task.FromResult(new List<Uzytkownik>().AsEnumerable()));
 
-            int count = uzytkownicyWSerwisie.PoliczUzytkownikow();
+            int count = await uzytkownicyWSerwisie.PoliczUzytkownikow();
 
             Assert.Equal(0, count);
         }
 
         [Fact]
-        public void PobierzPoId_ZwracaPoprawnegoUzytkownika()
+        public async void PobierzPoId_ZwracaPoprawnegoUzytkownika()
         {
             var expected = new Uzytkownik { UzytkownikId = 1, Nazwa = "Anna" };
-            mockRepo.Setup(r => r.PobierzPoId(1)).Returns(expected);
+            mockRepo.Setup(r => r.PobierzPoId(1)).Returns(Task.FromResult(expected));
 
-            var result = uzytkownicyWSerwisie.PobierzPoId(1);
+            var result = await uzytkownicyWSerwisie.PobierzPoId(1);
 
             Assert.Equal("Anna", result.Nazwa);
         }
 
         [Fact]
-        public void PobierzPoId_ZlyId_ZwracaNull()
+        public async void PobierzPoId_ZlyId_ZwracaNull()
         {
-            mockRepo.Setup(r => r.PobierzPoId(999)).Returns((Uzytkownik)null);
+            mockRepo.Setup(r => r.PobierzPoId(999)).Returns(Task.FromResult((Uzytkownik)null));
 
-            var result = uzytkownicyWSerwisie.PobierzPoId(999);
+            var result = await uzytkownicyWSerwisie.PobierzPoId(999);
 
             Assert.Null(result);
         }
@@ -117,38 +120,38 @@ namespace UnitTesting.ServiceTests
         [Theory]
         [InlineData(1, "tajne123", true)]
         [InlineData(1, "bledneHaslo", false)]
-        public void SprawdzHaslo_PoprawneLubNie(int id, string haslo, bool expected)
+        public async void SprawdzHaslo_PoprawneLubNie(int id, string haslo, bool expected)
         {
             var u = new Uzytkownik { UzytkownikId = id, Haslo = "tajne123" };
-            mockRepo.Setup(r => r.PobierzPoId(id)).Returns(u);
+            mockRepo.Setup(r => r.PobierzPoId(id)).Returns(Task.FromResult(u));
 
-            var result = uzytkownicyWSerwisie.SprawdzHaslo(id, haslo);
+            var result = await uzytkownicyWSerwisie.SprawdzHaslo(id, haslo);
 
             Assert.Equal(expected, result);
         }
 
         [Fact]
-        public void SprawdzHaslo_UzytkownikNieIstnieje_ZwracaFalse()
+        public async void SprawdzHaslo_UzytkownikNieIstnieje_ZwracaFalse()
         {
-            mockRepo.Setup(r => r.PobierzPoId(999)).Returns((Uzytkownik)null);
+            mockRepo.Setup(r => r.PobierzPoId(999)).Returns(Task.FromResult((Uzytkownik)null));
 
-            var result = uzytkownicyWSerwisie.SprawdzHaslo(999, "cokolwiek");
+            var result = await uzytkownicyWSerwisie.SprawdzHaslo(999, "cokolwiek");
 
             Assert.False(result);
         }
 
         [Fact]
-        public void PobierzPosortowanychUzytkownikow_PustaLista_ZwracaPustaListe()
+        public async void PobierzPosortowanychUzytkownikow_PustaLista_ZwracaPustaListe()
         {
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(new List<Uzytkownik>().AsQueryable());
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(Task.FromResult(new List<Uzytkownik>().AsEnumerable()));
 
-            var wynik = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
+            var wynik = (await uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow()).ToList();
 
             Assert.Empty(wynik);
         }
 
         [Fact]
-        public void PobierzPosortowanychUzytkownikow_DuplikatyNazw()
+        public async void PobierzPosortowanychUzytkownikow_DuplikatyNazw()
         {
             var testUsers = new List<Uzytkownik>
             {
@@ -156,21 +159,21 @@ namespace UnitTesting.ServiceTests
                 new Uzytkownik { Nazwa = "Anna" }
             };
 
-            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(testUsers.AsQueryable());
+            mockRepo.Setup(r => r.PobierzWszystkich()).Returns(Task.FromResult(testUsers.AsEnumerable()));
 
-            var wynik = uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow().ToList();
+            var wynik = (await uzytkownicyWSerwisie.PobierzPosortowanychUzytkownikow()).ToList();
 
             Assert.Equal(2, wynik.Count);
             Assert.All(wynik, u => Assert.Equal("Anna", u.Nazwa));
         }
 
         [Fact]
-        public void SprawdzHaslo_HasloJestPuste_ZwrociFalse()
+        public async void SprawdzHaslo_HasloJestPuste_ZwrociFalse()
         {
             var u = new Uzytkownik { UzytkownikId = 1, Haslo = "" };
-            mockRepo.Setup(r => r.PobierzPoId(1)).Returns(u);
+            mockRepo.Setup(r => r.PobierzPoId(1)).Returns(Task.FromResult(u));
 
-            var result = uzytkownicyWSerwisie.SprawdzHaslo(1, "jakiekolwiek");
+            var result = await uzytkownicyWSerwisie.SprawdzHaslo(1, "jakiekolwiek");
 
             Assert.False(result);
         }

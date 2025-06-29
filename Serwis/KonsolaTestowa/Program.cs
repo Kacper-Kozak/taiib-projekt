@@ -1,19 +1,25 @@
 ﻿using BLL;
 using DAL;
+using Microsoft.Extensions.Configuration;
 using Model;
 namespace KonsolaTestowa
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static IConfiguration _configuration;
+        Program(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+        static async Task Main(string[] args)
         {
             using var db = new DbSerwis();
 
             var repoUzytkownik = new UzytkownikRepository(db);
-            var serwisUzytkownik = new UzytkownicyWSerwisie(repoUzytkownik);
+            var serwisUzytkownik = new UzytkownicyWSerwisie(repoUzytkownik, _configuration);
             Console.WriteLine("===== UŻYTKOWNICY =====");
             Console.WriteLine("Użytkownicy posortowani alfabetycznie:");
-            foreach (var u in serwisUzytkownik.PobierzPosortowanychUzytkownikow())
+            foreach (var u in (await serwisUzytkownik.PobierzPosortowanychUzytkownikow()))
             {
                 Console.WriteLine($"- {u.Nazwa} ({u.Rola})");
             }
@@ -80,9 +86,10 @@ namespace KonsolaTestowa
                 Console.WriteLine($"Brak zleceń o statusie '{statusDoFiltrowania}'");
             }
 
-            if (repoUzytkownik.PobierzWszystkich().Any())
+            var uzytkownicy = (await repoUzytkownik.PobierzWszystkich()).ToList();
+            if (uzytkownicy.Count() != 0)
             {
-                var przykladowyUzytkownik = repoUzytkownik.PobierzWszystkich().First();
+                var przykladowyUzytkownik = uzytkownicy.First();
                 Console.WriteLine($"\nZlecenia użytkownika '{przykladowyUzytkownik.Nazwa}' jako zleceniodawcy:");
 
                 var zleceniaUzytkownika = serwisZlecenie.PobierzZleceniaUzytkownika(
@@ -204,9 +211,9 @@ namespace KonsolaTestowa
 
             Console.WriteLine($"\nLiczba wiadomości: {serwisWiadomosc.PoliczWiadomosci()}");
 
-            if (repoUzytkownik.PobierzWszystkich().Any())
+            if (uzytkownicy.Count != 0)
             {
-                var przykladowyUzytkownik = repoUzytkownik.PobierzWszystkich().First();
+                var przykladowyUzytkownik = uzytkownicy.First();
                 Console.WriteLine($"\nWiadomości wysłane przez użytkownika '{przykladowyUzytkownik.Nazwa}':");
 
                 var wiadomosciWyslane = serwisWiadomosc.PobierzWiadomosciPoNadawcy(przykladowyUzytkownik.UzytkownikId).ToList();
@@ -259,10 +266,10 @@ namespace KonsolaTestowa
                 }
             }
 
-            if (repoUzytkownik.PobierzWszystkich().Count() >= 2 && repoZlecenie.PobierzWszystkie().Any())
+            if (uzytkownicy.Count >= 2 && repoZlecenie.PobierzWszystkie().Any())
             {
-                var nadawca = repoUzytkownik.PobierzWszystkich().First();
-                var adresat = repoUzytkownik.PobierzWszystkich().Skip(1).First();
+                var nadawca = uzytkownicy.First();
+                var adresat = uzytkownicy.Skip(1).First();
                 var zlecenie = repoZlecenie.PobierzWszystkie().First();
 
                 Console.WriteLine($"\nWysyłanie testowej wiadomości od {nadawca.Nazwa} do {adresat.Nazwa} dotyczącej zlecenia #{zlecenie.ZlecenieId}...");
