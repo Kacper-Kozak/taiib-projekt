@@ -45,7 +45,8 @@ namespace API.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginFormDTO form)
         {
-            return Ok(await serwis.LoginAsync(form));
+            var token = await serwis.LoginAsync(form);
+            return Ok(new { token });
         }
 
         // GET: api/uzytkownicy/5
