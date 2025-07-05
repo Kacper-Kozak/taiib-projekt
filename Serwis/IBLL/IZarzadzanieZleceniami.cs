@@ -12,6 +12,10 @@ namespace IBLL
         IEnumerable<Zlecenie> PobierzPosortowaneZlecenia();
         IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status);
         IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca);
+        Zlecenie PobierzZleceniePoId(int id);
         int PoliczZlecenia();
+        void Dodaj(Zlecenie zlecenie);
+        void Usun(int id);
+        void Aktualizuj(Zlecenie zlecenie);
     }
 }

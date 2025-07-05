@@ -35,9 +35,32 @@ namespace BLL
             return repo.PobierzWszystkie().Where(z => z.Data == data).OrderByDescending(z => z.ZamowienieId);
         }
 
+        public Zamowienie PobierzZamowieniePoId(int id)
+        {
+            return repo.PobierzPoId(id);
+        }
+
         public int PoliczZamowienia()
         {
             return repo.PobierzWszystkie().Count();
+        }
+
+        public void Dodaj(Zamowienie zamowienie)
+        {
+            repo.Dodaj(zamowienie);
+            repo.Zapisz();
+        }
+
+        public void Usun(int id)
+        {
+            repo.Usun(id);
+            repo.Zapisz();
+        }
+
+        public void Aktualizuj(Zamowienie zamowienie)
+        {
+            repo.Aktualizuj(zamowienie);
+            repo.Zapisz();
         }
     }
 }

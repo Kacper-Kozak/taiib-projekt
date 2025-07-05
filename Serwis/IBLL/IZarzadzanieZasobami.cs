@@ -14,5 +14,8 @@ namespace IBLL
         Zasob PobierzZasobPoId(int zasobId);
         int PoliczZasoby();
         int SumarycznaIloscZasobow();
+        void Dodaj(Zasob zasob);
+        void Usun(int id);
+        void Aktualizuj(Zasob zasob);
     }
 }

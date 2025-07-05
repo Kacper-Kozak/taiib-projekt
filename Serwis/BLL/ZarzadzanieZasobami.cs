@@ -27,5 +27,23 @@ namespace BLL
         public int PoliczZasoby() => repo.PobierzWszystkie().Count();
 
         public int SumarycznaIloscZasobow() => repo.PobierzWszystkie().Sum(z => z.Ilosc);
+
+        public void Dodaj(Zasob zasob)
+        {
+            repo.Dodaj(zasob);
+            repo.Zapisz();
+        }
+
+        public void Usun(int id)
+        {
+            repo.Usun(id);
+            repo.Zapisz();
+        }
+
+        public void Aktualizuj(Zasob zasob)
+        {
+            repo.Aktualizuj(zasob);
+            repo.Zapisz();
+        }
     }
 }

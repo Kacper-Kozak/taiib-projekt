@@ -55,5 +55,49 @@ namespace API.Controllers
             var zamowienia = serwis.PobierzZamowieniaWgDaty(data);
             return Ok(zamowienia);
         }
+
+        //POST: api/zamowienia
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public ActionResult<Zamowienie> DodajZamowienie([FromBody] Zamowienie zamowienie)
+        {
+            if (zamowienie == null)
+                return BadRequest("Zamówienie nie może być puste");
+
+            serwis.Dodaj(zamowienie);
+            return CreatedAtAction(nameof(GetWszystkie), new { id = zamowienie.ZamowienieId }, zamowienie);
+        }
+
+        //PUT: api/zamowienia/{id}
+        [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public IActionResult AktualizujZamowienie(int id, [FromBody] Zamowienie zamowienie)
+        {
+            var istniejacy = serwis.PobierzZamowieniePoId(id);
+            if (istniejacy == null)
+                return BadRequest("Zamówienie o takim id nie istnieje");
+
+            if (zamowienie == null || zamowienie.ZamowienieId != id)
+                return BadRequest("Nieprawidłowe dane");
+
+            serwis.Aktualizuj(zamowienie);
+            return NoContent();
+        }
+
+        //DELETE: api/zamowienia/{id}
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public IActionResult UsunZamowienie(int id)
+        {
+            var istniejacy = serwis.PobierzZamowieniePoId(id);
+            if (istniejacy == null)
+                return BadRequest("Zamówienie o takim id nie istnieje");
+
+            serwis.Usun(id);
+            return NoContent();
+        }
     }
 }

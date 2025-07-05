@@ -29,6 +29,27 @@ namespace BLL
                 return repo.PobierzWszystkie().Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
         }
 
+        public Zlecenie PobierzZleceniePoId(int id) =>
+            repo.PobierzPoId(id);
+
         public int PoliczZlecenia() => repo.PobierzWszystkie().Count();
+
+        public void Dodaj(Zlecenie zlecenie)
+        {
+            repo.Dodaj(zlecenie);
+            repo.Zapisz();
+        }
+
+        public void Usun(int id)
+        {
+            repo.Usun(id);
+            repo.Zapisz();
+        }
+
+        public void Aktualizuj(Zlecenie zlecenie)
+        {
+            repo.Aktualizuj(zlecenie);
+            repo.Zapisz();
+        }
     }
 }
