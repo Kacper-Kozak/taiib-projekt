@@ -3,7 +3,7 @@ using Model;
 
 namespace IBLL
 {
-    public interface IUzytkownicyWSerwisie
+    public interface IUzytkownicyService
     {
         Task<int> PoliczUzytkownikow();
         Task<IEnumerable<Uzytkownik>> PobierzPosortowanychUzytkownikow();

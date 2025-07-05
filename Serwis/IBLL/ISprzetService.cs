@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IBLL
 {
-    public interface IZarzadzanieSprzetem
+    public interface ISprzetService
     {
         IEnumerable<Sprzet> PobierzPosortowaneSprzety();
         Sprzet PobierzSprzetPoId(int id);

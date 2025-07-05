@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 namespace UnitTesting.ControllerTests;
 //Fake
-public class FakeWiadomosciWSerwisie : IWiadomosciWSerwisie
+public class FakeWiadomosciWSerwisie : IWiadomosciService
 {
     private readonly List<Wiadomosc> wiadomomosci = new List<Wiadomosc>
     {

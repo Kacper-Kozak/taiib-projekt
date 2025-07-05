@@ -11,9 +11,9 @@ namespace API.Controllers
     [ApiController]
     public class UzytkownicyController : ControllerBase
     {
-        private readonly IUzytkownicyWSerwisie serwis;
+        private readonly IUzytkownicyService serwis;
 
-        public UzytkownicyController(IUzytkownicyWSerwisie uzytkownicyWSerwisie)
+        public UzytkownicyController(IUzytkownicyService uzytkownicyWSerwisie)
         {
             serwis = uzytkownicyWSerwisie;
         }

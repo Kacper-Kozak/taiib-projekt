@@ -6,7 +6,7 @@ using Model;
 
 namespace UnitTesting.ServiceTests
 {
-    public class Zamowienie
+    public class DummyZamowienie
     {
         public int ZamowienieId { get; set; }
         public DateTime Data { get; set; }
@@ -14,46 +14,46 @@ namespace UnitTesting.ServiceTests
 
     public class DummyZamowienieRepository
     {
-        private List<Zamowienie> zamowienia;
+        private List<DummyZamowienie> zamowienia;
 
         public DummyZamowienieRepository()
         {
-            zamowienia = new List<Zamowienie>
+            zamowienia = new List<DummyZamowienie>
             {
-                new Zamowienie { ZamowienieId = 1, Data = new DateTime(2023, 1, 1) },
-                new Zamowienie { ZamowienieId = 2, Data = new DateTime(2023, 1, 2) },
-                new Zamowienie { ZamowienieId = 3, Data = new DateTime(2023, 1, 3) },
-                new Zamowienie { ZamowienieId = 4, Data = new DateTime(2023, 1, 1) }
+                new DummyZamowienie { ZamowienieId = 1, Data = new DateTime(2023, 1, 1) },
+                new DummyZamowienie { ZamowienieId = 2, Data = new DateTime(2023, 1, 2) },
+                new DummyZamowienie { ZamowienieId = 3, Data = new DateTime(2023, 1, 3) },
+                new DummyZamowienie { ZamowienieId = 4, Data = new DateTime(2023, 1, 1) }
             };
         }
 
-        public IEnumerable<Zamowienie> PobierzWszystkie()
+        public IEnumerable<DummyZamowienie> PobierzWszystkie()
         {
             return zamowienia;
         }
     }
-    public class ZarzadzanieZamowieniami
+    public class DummyZamowieniaService
     {
         private readonly DummyZamowienieRepository repo;
 
-        public ZarzadzanieZamowieniami(DummyZamowienieRepository repo) => this.repo = repo;
+        public DummyZamowieniaService(DummyZamowienieRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zamowienie> PobierzWszystkiePosortowane()
+        public IEnumerable<DummyZamowienie> PobierzWszystkiePosortowane()
         {
             return repo.PobierzWszystkie().OrderByDescending(z => z.ZamowienieId);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal()
+        public IEnumerable<DummyZamowienie> PobierzZamowieniaSortPoDacieMal()
         {
             return repo.PobierzWszystkie().OrderByDescending(z => z.Data);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos()
+        public IEnumerable<DummyZamowienie> PobierzZamowieniaSortPoDacieRos()
         {
             return repo.PobierzWszystkie().OrderBy(z => z.Data);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data)
+        public IEnumerable<DummyZamowienie> PobierzZamowieniaWgDaty(DateTime data)
         {
             return repo.PobierzWszystkie().Where(z => z.Data == data).OrderByDescending(z => z.ZamowienieId);
         }
@@ -64,21 +64,21 @@ namespace UnitTesting.ServiceTests
         }
     }
 
-    public class ZarzadzanieZamowieniamiTests
+    public class ZamowieniaServiceTests
     {
-        private readonly ZarzadzanieZamowieniami zarzadzanie;
+        private readonly DummyZamowieniaService dummyService;
         private readonly DummyZamowienieRepository dummyRepo;
 
-        public ZarzadzanieZamowieniamiTests()
+        public ZamowieniaServiceTests()
         {
             dummyRepo = new DummyZamowienieRepository();
-            zarzadzanie = new ZarzadzanieZamowieniami(dummyRepo);
+            dummyService = new DummyZamowieniaService(dummyRepo);
         }
 
         [Fact]
         public void PobierzWszystkiePosortowane()
         {
-            var result = zarzadzanie.PobierzWszystkiePosortowane().ToList();
+            var result = dummyService.PobierzWszystkiePosortowane().ToList();
 
             Assert.Equal(4, result.Count);
             Assert.Equal(4, result[0].ZamowienieId);
@@ -90,7 +90,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PobierzZamowieniaSortPoDacieMal()
         {
-            var result = zarzadzanie.PobierzZamowieniaSortPoDacieMal().ToList();
+            var result = dummyService.PobierzZamowieniaSortPoDacieMal().ToList();
 
             Assert.Equal(4, result.Count);
             Assert.Equal(3, result[0].ZamowienieId);
@@ -102,7 +102,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PobierzZamowieniaSortPoDacieRos()
         {
-            var result = zarzadzanie.PobierzZamowieniaSortPoDacieRos().ToList();
+            var result = dummyService.PobierzZamowieniaSortPoDacieRos().ToList();
 
             Assert.Equal(4, result.Count);
             Assert.Equal(1, result[0].ZamowienieId);
@@ -115,7 +115,7 @@ namespace UnitTesting.ServiceTests
         public void PobierzZamowieniaWgDaty()
         {
             var data = new DateTime(2023, 1, 1);
-            var result = zarzadzanie.PobierzZamowieniaWgDaty(data).ToList();
+            var result = dummyService.PobierzZamowieniaWgDaty(data).ToList();
 
             Assert.Equal(2, result.Count);
             Assert.All(result, z => Assert.Equal(data, z.Data));
@@ -126,7 +126,7 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void PoliczZamowienia()
         {
-            var count = zarzadzanie.PoliczZamowienia();
+            var count = dummyService.PoliczZamowienia();
 
             Assert.Equal(4, count);
         }

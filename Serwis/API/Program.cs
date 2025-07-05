@@ -18,12 +18,12 @@ builder.Services.AddScoped<IZamowienieRepository, ZamowienieRepository>();
 builder.Services.AddScoped<IZasobRepository, ZasobRepository>();
 builder.Services.AddScoped<IZlecenieRepository, ZlecenieRepository>();
 
-builder.Services.AddScoped<IUzytkownicyWSerwisie, UzytkownicyWSerwisie>();
-builder.Services.AddScoped<IWiadomosciWSerwisie, WiadomosciWSerwisie>();
-builder.Services.AddScoped<IZarzadzanieSprzetem, ZarzadzanieSprzetem>();
-builder.Services.AddScoped<IZarzadzanieZamowieniami, ZarzadzanieZamowieniami>();
-builder.Services.AddScoped<IZarzadzanieZasobami, ZarzadzanieZasobami>();
-builder.Services.AddScoped<IZarzadzanieZleceniami, ZarzadzanieZleceniami>();
+builder.Services.AddScoped<IUzytkownicyService, UzytkownicyService>();
+builder.Services.AddScoped<IWiadomosciService, WiadomosciService>();
+builder.Services.AddScoped<ISprzetService, SprzetService>();
+builder.Services.AddScoped<IZamowieniaService, ZamowieniaService>();
+builder.Services.AddScoped<IZasobyService, ZasobyService>();
+builder.Services.AddScoped<IZleceniaService, ZleceniaService>();
 
 
 builder.Services.AddCors(corsBuilder => corsBuilder.AddPolicy("PolitykaCORS", policyBuilder =>

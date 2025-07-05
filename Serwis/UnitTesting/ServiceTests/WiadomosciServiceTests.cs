@@ -9,15 +9,15 @@ using System.Linq;
 
 namespace UnitTesting.ServiceTests
 {
-    public class WiadomosciWSerwisieTests
+    public class WiadomosciServiceTests
     {
         private Mock<IWiadomoscRepository> mockRepo;
-        private WiadomosciWSerwisie wiadomosciWSerwisie;
+        private WiadomosciService wiadomosciService;
 
-        public WiadomosciWSerwisieTests()
+        public WiadomosciServiceTests()
         {
             mockRepo = new Mock<IWiadomoscRepository>();
-            wiadomosciWSerwisie = new WiadomosciWSerwisie(mockRepo.Object);
+            wiadomosciService = new WiadomosciService(mockRepo.Object);
         }
 
         [Fact]
@@ -31,7 +31,7 @@ namespace UnitTesting.ServiceTests
 
             mockRepo.Setup(repo => repo.PobierzWszystkie()).Returns(messages.AsQueryable());
 
-            var result = wiadomosciWSerwisie.PobierzWszystkieWiadomosci().ToList();
+            var result = wiadomosciService.PobierzWszystkieWiadomosci().ToList();
 
             Assert.Equal(2, result.Count);
             Assert.Equal(2, result[0].WiadomoscId);
@@ -49,7 +49,7 @@ namespace UnitTesting.ServiceTests
 
             mockRepo.Setup(r => r.PobierzPoNadawcy(nadawcaId)).Returns(messages.AsQueryable());
 
-            var result = wiadomosciWSerwisie.PobierzWiadomosciPoNadawcy(nadawcaId).ToList();
+            var result = wiadomosciService.PobierzWiadomosciPoNadawcy(nadawcaId).ToList();
 
             Assert.Equal(2, result.Count);
             Assert.Equal(2, result[0].WiadomoscId);
@@ -62,7 +62,7 @@ namespace UnitTesting.ServiceTests
             var message = new Wiadomosc { WiadomoscId = id };
             mockRepo.Setup(r => r.PobierzPoId(id)).Returns(message);
 
-            var result = wiadomosciWSerwisie.PobierzWiadomoscPoId(id);
+            var result = wiadomosciService.PobierzWiadomoscPoId(id);
 
             Assert.Equal(id, result.WiadomoscId);
         }
@@ -70,14 +70,14 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void DodajWiadomoscCzyWyrzucaWyjatek()
         {
-            Assert.Throws<ArgumentNullException>(() => wiadomosciWSerwisie.DodajWiadomosc(null));
+            Assert.Throws<ArgumentNullException>(() => wiadomosciService.DodajWiadomosc(null));
         }
 
         [Fact]
         public void DodajWiadomosc()
         {
             Wiadomosc message = new Wiadomosc { Tresc = "text" };
-            wiadomosciWSerwisie.DodajWiadomosc(message);
+            wiadomosciService.DodajWiadomosc(message);
             mockRepo.Verify(r => r.Dodaj(It.Is<Wiadomosc>(w => w.Tresc == "text" && w.DataWyslania <= DateTime.Now)), Times.Once);
             mockRepo.Verify(r => r.Zapisz(), Times.Once);
         }
@@ -86,7 +86,7 @@ namespace UnitTesting.ServiceTests
         public void UsunWiadomosc()
         {
             int id = 3;
-            wiadomosciWSerwisie.UsunWiadomosc(id);
+            wiadomosciService.UsunWiadomosc(id);
             mockRepo.Verify(r => r.Usun(id), Times.Once);
             mockRepo.Verify(r => r.Zapisz(), Times.Once);
         }
@@ -94,8 +94,8 @@ namespace UnitTesting.ServiceTests
         [Fact]
         public void WyslijWiadomoscCzyWyrzucaWyjatek()
         {
-            Assert.Throws<ArgumentException>(() => wiadomosciWSerwisie.WyslijWiadomosc(1, 2, 3, null));
-            Assert.Throws<ArgumentException>(() => wiadomosciWSerwisie.WyslijWiadomosc(1, 2, 3, ""));
+            Assert.Throws<ArgumentException>(() => wiadomosciService.WyslijWiadomosc(1, 2, 3, null));
+            Assert.Throws<ArgumentException>(() => wiadomosciService.WyslijWiadomosc(1, 2, 3, ""));
         }
 
         [Fact]
@@ -104,7 +104,7 @@ namespace UnitTesting.ServiceTests
             var messages = new List<Wiadomosc> { new Wiadomosc(), new Wiadomosc(), new Wiadomosc() };
             mockRepo.Setup(r => r.PobierzWszystkie()).Returns(messages.AsQueryable());
 
-            int count = wiadomosciWSerwisie.PoliczWiadomosci();
+            int count = wiadomosciService.PoliczWiadomosci();
 
             Assert.Equal(3, count);
         }
@@ -115,7 +115,7 @@ namespace UnitTesting.ServiceTests
             var pustaLista = new List<Wiadomosc>();
             mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
 
-            var result = wiadomosciWSerwisie.PobierzWszystkieWiadomosci().ToList();
+            var result = wiadomosciService.PobierzWszystkieWiadomosci().ToList();
 
             Assert.Empty(result);
         }
@@ -127,7 +127,7 @@ namespace UnitTesting.ServiceTests
             var messages = new List<Wiadomosc>();
             mockRepo.Setup(r => r.PobierzPoNadawcy(nieistniejacyId)).Returns(messages.AsQueryable());
 
-            var result = wiadomosciWSerwisie.PobierzWiadomosciPoNadawcy(nieistniejacyId).ToList();
+            var result = wiadomosciService.PobierzWiadomosciPoNadawcy(nieistniejacyId).ToList();
 
             Assert.Empty(result);
         }
@@ -137,7 +137,7 @@ namespace UnitTesting.ServiceTests
         {
             int nieistniejaceId = 999;
             mockRepo.Setup(r => r.PobierzPoId(nieistniejaceId)).Returns((Wiadomosc)null);
-            var result = wiadomosciWSerwisie.PobierzWiadomoscPoId(nieistniejaceId);
+            var result = wiadomosciService.PobierzWiadomoscPoId(nieistniejaceId);
 
             Assert.Null(result);
         }

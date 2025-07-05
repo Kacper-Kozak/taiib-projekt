@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 namespace UnitTesting.ControllerTests
 {
-    public class FakeZarzadzanieZasobami : IZarzadzanieZasobami
+    public class FakeZarzadzanieZasobami : IZasobyService
     {
         public List<Zasob> zasoby = new List<Zasob>
        {
@@ -38,7 +38,7 @@ namespace UnitTesting.ControllerTests
         }
     }
 
-    public class FakeZarzadzanieZasobamiEmptyList : IZarzadzanieZasobami
+    public class FakeZarzadzanieZasobamiEmptyList : IZasobyService
     {
         public List<Zasob> zasoby = new List<Zasob>();
 
@@ -64,7 +64,7 @@ namespace UnitTesting.ControllerTests
         }
     }
 
-    public class FakeZarzadzanieZasobamiSingleItem : IZarzadzanieZasobami
+    public class FakeZarzadzanieZasobamiSingleItem : IZasobyService
     {
         public List<Zasob> zasoby = new List<Zasob>
        {
@@ -93,7 +93,7 @@ namespace UnitTesting.ControllerTests
         }
     }
 
-    public class FakeZarzadzanieZasobamiZeroQuantity : IZarzadzanieZasobami
+    public class FakeZarzadzanieZasobamiZeroQuantity : IZasobyService
     {
         public List<Zasob> zasoby = new List<Zasob>
        {
@@ -123,7 +123,7 @@ namespace UnitTesting.ControllerTests
         }
     }
 
-    public class FakeZarzadzanieZasobamiNullValues : IZarzadzanieZasobami
+    public class FakeZarzadzanieZasobamiNullValues : IZasobyService
     {
         public List<Zasob> zasoby = new List<Zasob>
        {

@@ -8,7 +8,7 @@ using API.Controllers;
 using Microsoft.AspNetCore.Mvc;
 namespace UnitTesting.ControllerTests;
 
-public class FakeZarzadzanieZamowieniami : IZarzadzanieZamowieniami
+public class FakeZarzadzanieZamowieniami : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new()
    {
@@ -26,7 +26,7 @@ public class FakeZarzadzanieZamowieniami : IZarzadzanieZamowieniami
     public int PoliczZamowienia() => zamowienia.Count;
 }
 
-public class FakeZarzadzanieZamowieniamiEmptyList : IZarzadzanieZamowieniami
+public class FakeZarzadzanieZamowieniamiEmptyList : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new();
 
@@ -41,7 +41,7 @@ public class FakeZarzadzanieZamowieniamiEmptyList : IZarzadzanieZamowieniami
     public int PoliczZamowienia() => zamowienia.Count;
 }
 
-public class FakeZarzadzanieZamowieniamiSingleItem : IZarzadzanieZamowieniami
+public class FakeZarzadzanieZamowieniamiSingleItem : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new()
    {
@@ -59,7 +59,7 @@ public class FakeZarzadzanieZamowieniamiSingleItem : IZarzadzanieZamowieniami
     public int PoliczZamowienia() => zamowienia.Count;
 }
 
-public class FakeZarzadzanieZamowieniamiNullValues : IZarzadzanieZamowieniami
+public class FakeZarzadzanieZamowieniamiNullValues : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new()
    {

@@ -10,12 +10,12 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace BLL
 {
-    public class UzytkownicyWSerwisie : IUzytkownicyWSerwisie
+    public class UzytkownicyService : IUzytkownicyService
     {
         private readonly IUzytkownikRepository repo;
         private readonly IConfiguration configuration;
 
-        public UzytkownicyWSerwisie(IUzytkownikRepository repo, IConfiguration configuration)
+        public UzytkownicyService(IUzytkownikRepository repo, IConfiguration configuration)
         {
             this.repo = repo;
             this.configuration = configuration;

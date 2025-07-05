@@ -6,11 +6,11 @@ using System.Linq;
 
 namespace BLL
 {
-    public class ZarzadzanieSprzetem : IZarzadzanieSprzetem
+    public class SprzetService : ISprzetService
     {
         private readonly ISprzetRepository repo;
 
-        public ZarzadzanieSprzetem(ISprzetRepository repo) => this.repo = repo;
+        public SprzetService(ISprzetRepository repo) => this.repo = repo;
 
         public IEnumerable<Sprzet> PobierzPosortowaneSprzety() =>
             repo.PobierzWszystkie().OrderBy(s => s.Nazwa);

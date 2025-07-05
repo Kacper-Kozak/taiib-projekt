@@ -8,11 +8,11 @@ using BLL;
 
 namespace UnitTesting.ServiceTests
 {
-    public class ZarzadzanieSprzetemTests
+    public class SprzetServiceTests
     {
         private readonly Mock<ISprzetRepository> mockRepo;
 
-        public ZarzadzanieSprzetemTests()
+        public SprzetServiceTests()
         {
             mockRepo = new Mock<ISprzetRepository>();
         }
@@ -30,7 +30,7 @@ namespace UnitTesting.ServiceTests
             mockRepo.Setup(r => r.PobierzWszystkie())
         .Returns(testSprzety.AsQueryable());
 
-            var zarzadzanieSprzetem = new ZarzadzanieSprzetem(mockRepo.Object);
+            var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
             var sortedEquipments = zarzadzanieSprzetem.PobierzPosortowaneSprzety().ToList();
 
             Assert.Equal(3, sortedEquipments.Count);
@@ -65,7 +65,7 @@ namespace UnitTesting.ServiceTests
                 .Returns(testSprzety.AsQueryable());
 
 
-            var zarzadzanieSprzetem = new ZarzadzanieSprzetem(mockRepo.Object);
+            var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
             int count = zarzadzanieSprzetem.PoliczSprzety();
             Assert.Equal(3, count);
 
@@ -78,7 +78,7 @@ namespace UnitTesting.ServiceTests
             mockRepo.Setup(r => r.PobierzWszystkie())
                 .Returns(new List<Sprzet>().AsQueryable());
 
-            var zarzadzanieSprzetem = new ZarzadzanieSprzetem(mockRepo.Object);
+            var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
             var sortedEquipments = zarzadzanieSprzetem.PobierzPosortowaneSprzety().ToList();
 
             Assert.Empty(sortedEquipments);
@@ -90,7 +90,7 @@ namespace UnitTesting.ServiceTests
             mockRepo.Setup(r => r.PobierzWszystkie())
                 .Returns(new List<Sprzet>().AsQueryable());
 
-            var zarzadzanieSprzetem = new ZarzadzanieSprzetem(mockRepo.Object);
+            var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
             int count = zarzadzanieSprzetem.PoliczSprzety();
 
             Assert.Equal(0, count);

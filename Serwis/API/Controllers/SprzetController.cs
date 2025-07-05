@@ -10,9 +10,9 @@ namespace API.Controllers
     public class SprzetController : ControllerBase
     {
 
-        private readonly IZarzadzanieSprzetem serwis;
+        private readonly ISprzetService serwis;
 
-        public SprzetController(IZarzadzanieSprzetem zarzadzanieSprzetem)
+        public SprzetController(ISprzetService zarzadzanieSprzetem)
         {
             serwis = zarzadzanieSprzetem;
         }

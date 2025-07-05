@@ -9,9 +9,9 @@ namespace API.Controllers
     [ApiController]
     public class ZasobyController : ControllerBase
     {
-        private readonly IZarzadzanieZasobami serwis;
+        private readonly IZasobyService serwis;
 
-        public ZasobyController(IZarzadzanieZasobami zarzadzanieZasobami)
+        public ZasobyController(IZasobyService zarzadzanieZasobami)
         {
             serwis = zarzadzanieZasobami;
         }

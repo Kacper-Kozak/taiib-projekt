@@ -12,7 +12,7 @@ using DAL.DTOs;
 
 namespace UnitTesting.ControllerTests
 {
-    public class FakeUzytkownicyWSerwisieFull : IUzytkownicyWSerwisie
+    public class FakeUzytkownicyWSerwisieFull : IUzytkownicyService
     {
         private List<Uzytkownik> uzytkownicy = new List<Uzytkownik>
         {

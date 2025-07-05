@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IBLL
 {
-    public interface IZarzadzanieZleceniami
+    public interface IZleceniaService
     {
         IEnumerable<Zlecenie> PobierzPosortowaneZlecenia();
         IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status);

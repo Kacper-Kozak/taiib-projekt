@@ -16,7 +16,7 @@ namespace KonsolaTestowa
             using var db = new DbSerwis();
 
             var repoUzytkownik = new UzytkownikRepository(db);
-            var serwisUzytkownik = new UzytkownicyWSerwisie(repoUzytkownik, _configuration);
+            var serwisUzytkownik = new UzytkownicyService(repoUzytkownik, _configuration);
             Console.WriteLine("===== UŻYTKOWNICY =====");
             Console.WriteLine("Użytkownicy posortowani alfabetycznie:");
             foreach (var u in (await serwisUzytkownik.PobierzPosortowanychUzytkownikow()))
@@ -27,7 +27,7 @@ namespace KonsolaTestowa
 
             Console.WriteLine("===== SPRZĘT =====");
             var repoSprzet = new SprzetRepository(db);
-            var serwisSprzet = new ZarzadzanieSprzetem(repoSprzet);
+            var serwisSprzet = new SprzetService(repoSprzet);
             Console.WriteLine("Lista sprzętów:");
             foreach (var s in repoSprzet.PobierzWszystkie())
             {
@@ -50,7 +50,7 @@ namespace KonsolaTestowa
 
             Console.WriteLine("===== ZLECENIA =====");
             var repoZlecenie = new ZlecenieRepository(db);
-            var serwisZlecenie = new ZarzadzanieZleceniami(repoZlecenie);
+            var serwisZlecenie = new ZleceniaService(repoZlecenie);
 
             Console.WriteLine("Lista wszystkich zleceń:");
             foreach (var z in serwisZlecenie.PobierzPosortowaneZlecenia())
@@ -126,7 +126,7 @@ namespace KonsolaTestowa
 
             Console.WriteLine("\n===== ZASOBY =====");
             var repoZasob = new ZasobRepository(db);
-            var serwisZasob = new ZarzadzanieZasobami(repoZasob);
+            var serwisZasob = new ZasobyService(repoZasob);
 
             Console.WriteLine("Lista wszystkich zasobów:");
             foreach (var z in serwisZasob.PobierzPosortowaneZasoby())
@@ -154,7 +154,7 @@ namespace KonsolaTestowa
 
             Console.WriteLine("\n===== ZAMÓWIENIA =====");
             var repoZamowienie = new ZamowienieRepository(db);
-            var serwisZamowienie = new ZarzadzanieZamowieniami(repoZamowienie);
+            var serwisZamowienie = new ZamowieniaService(repoZamowienie);
 
             Console.WriteLine("Lista wszystkich zamówień:");
             foreach (var z in serwisZamowienie.PobierzPosortowaneZamowienia())
@@ -198,7 +198,7 @@ namespace KonsolaTestowa
             
             Console.WriteLine("\n===== WIADOMOŚCI =====");
             var repoWiadomosc = new WiadomoscRepository(db);
-            var serwisWiadomosc = new WiadomosciWSerwisie(repoWiadomosc);
+            var serwisWiadomosc = new WiadomosciService(repoWiadomosc);
 
             Console.WriteLine("Lista wszystkich wiadomości:");
             foreach (var w in serwisWiadomosc.PobierzWszystkieWiadomosci())

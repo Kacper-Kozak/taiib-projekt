@@ -10,15 +10,15 @@ using System.Threading.Tasks;
 
 namespace UnitTesting.ServiceTests
 {
-    public class ZarzadzanieZasobamiTests
+    public class ZasobyServiceTests
     {
         private readonly Mock<IZasobRepository> _mockRepo;
-        private readonly ZarzadzanieZasobami _zarzadzanie;
+        private readonly ZasobyService _service;
 
-        public ZarzadzanieZasobamiTests()
+        public ZasobyServiceTests()
         {
             _mockRepo = new Mock<IZasobRepository>();
-            _zarzadzanie = new ZarzadzanieZasobami(_mockRepo.Object);
+            _service = new ZasobyService(_mockRepo.Object);
         }
 
         [Fact]
@@ -34,7 +34,7 @@ namespace UnitTesting.ServiceTests
 
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzPosortowaneZasoby().ToList();
+            var wynik = _service.PobierzPosortowaneZasoby().ToList();
 
             Assert.Equal(3, wynik.Count);
             Assert.Equal("A", wynik[0].Nazwa);
@@ -54,7 +54,7 @@ namespace UnitTesting.ServiceTests
 
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZasobyPonizejStanu(6).ToList();
+            var wynik = _service.PobierzZasobyPonizejStanu(6).ToList();
 
             Assert.Equal(2, wynik.Count);
             Assert.Contains(wynik, z => z.Nazwa == "X");
@@ -73,7 +73,7 @@ namespace UnitTesting.ServiceTests
 
             _mockRepo.Setup(r => r.PobierzPoId(123)).Returns(zasob);
 
-            var wynik = _zarzadzanie.PobierzZasobPoId(123);
+            var wynik = _service.PobierzZasobPoId(123);
 
             Assert.NotNull(wynik);
             Assert.Equal(123, wynik.ZasobId);
@@ -92,7 +92,7 @@ namespace UnitTesting.ServiceTests
 
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable()); ;
 
-            var liczba = _zarzadzanie.PoliczZasoby();
+            var liczba = _service.PoliczZasoby();
 
             Assert.Equal(3, liczba);
         }
@@ -109,7 +109,7 @@ namespace UnitTesting.ServiceTests
 
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
-            var suma = _zarzadzanie.SumarycznaIloscZasobow();
+            var suma = _service.SumarycznaIloscZasobow();
 
             Assert.Equal(20, suma);
         }
@@ -120,7 +120,7 @@ namespace UnitTesting.ServiceTests
             
             var pustaLista = new List<Zasob>();
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
-            var wynik = _zarzadzanie.PobierzPosortowaneZasoby().ToList();
+            var wynik = _service.PobierzPosortowaneZasoby().ToList();
 
             Assert.Empty(wynik);
         }
@@ -130,7 +130,7 @@ namespace UnitTesting.ServiceTests
         {
             _mockRepo.Setup(r => r.PobierzPoId(999)).Returns((Zasob)null);
 
-            var wynik = _zarzadzanie.PobierzZasobPoId(999);
+            var wynik = _service.PobierzZasobPoId(999);
 
             Assert.Null(wynik);
         }
@@ -141,7 +141,7 @@ namespace UnitTesting.ServiceTests
             var zasoby = new List<Zasob> { new Zasob { Ilosc = 5 } };
             _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZasobyPonizejStanu(-1).ToList();
+            var wynik = _service.PobierzZasobyPonizejStanu(-1).ToList();
 
             Assert.Empty(wynik);
         }

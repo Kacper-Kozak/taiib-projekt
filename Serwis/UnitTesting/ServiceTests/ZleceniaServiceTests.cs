@@ -10,15 +10,15 @@ using System.Threading.Tasks;
 
 namespace UnitTesting.ServiceTests
 {
-    public class ZarzadzanieZleceniamiTests
+    public class ZleceniaServiceTests
     {
-        private readonly Mock<IZlecenieRepository> _repoMock;
-        private readonly ZarzadzanieZleceniami _zarzadzanie;
+        private readonly Mock<IZlecenieRepository> _mockRepo;
+        private readonly ZleceniaService _service;
 
-        public ZarzadzanieZleceniamiTests()
+        public ZleceniaServiceTests()
         {
-            _repoMock = new Mock<IZlecenieRepository>();
-            _zarzadzanie = new ZarzadzanieZleceniami(_repoMock.Object);
+            _mockRepo = new Mock<IZlecenieRepository>();
+            _service = new ZleceniaService(_mockRepo.Object);
         }
 
         [Fact]
@@ -33,9 +33,9 @@ namespace UnitTesting.ServiceTests
             };
 
             //W każdym teście repozytorium jest od nowa setupowane
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzPosortowaneZlecenia().ToList();
+            var wynik = _service.PobierzPosortowaneZlecenia().ToList();
 
             Assert.Equal(3, wynik.Count);
             Assert.Equal(3, wynik[0].ZlecenieId);
@@ -53,9 +53,9 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { Status = StatusZlecenia.Zakonczone }
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZleceniaWgStatusu(StatusZlecenia.Nowe).ToList();
+            var wynik = _service.PobierzZleceniaWgStatusu(StatusZlecenia.Nowe).ToList();
 
             Assert.Single(wynik);
             Assert.Equal(StatusZlecenia.Nowe, wynik[0].Status);
@@ -71,9 +71,9 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { ZleceniodawcaId = 11 }
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZleceniaUzytkownika(10, true).ToList();
+            var wynik = _service.PobierzZleceniaUzytkownika(10, true).ToList();
 
             Assert.Equal(2, wynik.Count);
             Assert.All(wynik, z => Assert.Equal(10, z.ZleceniodawcaId));
@@ -89,9 +89,9 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { WykonawcaId = 20 }
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZleceniaUzytkownika(20, false).ToList();
+            var wynik = _service.PobierzZleceniaUzytkownika(20, false).ToList();
 
             Assert.Equal(2, wynik.Count);
             Assert.All(wynik, z => Assert.Equal(20, z.WykonawcaId));
@@ -107,10 +107,10 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie()
             };
 
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
 
-            var wynik = _zarzadzanie.PoliczZlecenia();
+            var wynik = _service.PoliczZlecenia();
 
             Assert.Equal(3, wynik);
         }
@@ -119,9 +119,9 @@ namespace UnitTesting.ServiceTests
         public void PobierzWszystkiePosortowane_PustaLista_ZwracaPustaListe()
         {
             var pustaLista = new List<Zlecenie>();
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzPosortowaneZlecenia().ToList();
+            var wynik = _service.PobierzPosortowaneZlecenia().ToList();
 
             Assert.Empty(wynik);
         }
@@ -130,9 +130,9 @@ namespace UnitTesting.ServiceTests
         public void PobierzZleceniaWgStatusu_NieistniejacyStatus_ZwracaPustaListe()
         {
             var zlecenia = new List<Zlecenie> { new Zlecenie { Status = StatusZlecenia.Nowe } };
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZleceniaWgStatusu(StatusZlecenia.Zakonczone).ToList();
+            var wynik = _service.PobierzZleceniaWgStatusu(StatusZlecenia.Zakonczone).ToList();
 
             Assert.Empty(wynik);
         }
@@ -141,9 +141,9 @@ namespace UnitTesting.ServiceTests
         public void PobierzZleceniaUzytkownika_NieistniejacyUzytkownik_ZwracaPustaListe()
         {
             var zlecenia = new List<Zlecenie> { new Zlecenie { ZleceniodawcaId = 10 } };
-            _repoMock.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
 
-            var wynik = _zarzadzanie.PobierzZleceniaUzytkownika(999, true).ToList();
+            var wynik = _service.PobierzZleceniaUzytkownika(999, true).ToList();
 
             Assert.Empty(wynik);
         }

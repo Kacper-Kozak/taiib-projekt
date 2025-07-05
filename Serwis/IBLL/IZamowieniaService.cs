@@ -7,7 +7,7 @@
 
     namespace IBLL
     {
-        public interface IZarzadzanieZamowieniami
+        public interface IZamowieniaService
         {
             IEnumerable<Zamowienie> PobierzPosortowaneZamowienia();
             IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data);

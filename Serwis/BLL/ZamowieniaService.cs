@@ -9,11 +9,11 @@ using Model;
 
 namespace BLL
 {
-    public class ZarzadzanieZamowieniami : IZarzadzanieZamowieniami
+    public class ZamowieniaService : IZamowieniaService
     {
         private readonly IZamowienieRepository repo;
 
-        public ZarzadzanieZamowieniami(IZamowienieRepository repo) => this.repo = repo;
+        public ZamowieniaService(IZamowienieRepository repo) => this.repo = repo;
 
         public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia()
         {

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IBLL
 {
-    public interface IWiadomosciWSerwisie
+    public interface IWiadomosciService
     {
         IEnumerable<Wiadomosc> PobierzWszystkieWiadomosci();
         IEnumerable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId);

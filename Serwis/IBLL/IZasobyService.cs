@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IBLL
 {
-    public interface IZarzadzanieZasobami
+    public interface IZasobyService
     {
         IEnumerable<Zasob> PobierzPosortowaneZasoby();
         IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy);

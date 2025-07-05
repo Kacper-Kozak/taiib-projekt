@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace UnitTesting.ControllerTests
 {
 
-    public class FakeZarzadzanieZleceniami : IZarzadzanieZleceniami
+    public class FakeZarzadzanieZleceniami : IZleceniaService
     {
         private readonly List<Zlecenie> zlecenia;
 

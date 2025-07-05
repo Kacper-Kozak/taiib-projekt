@@ -9,9 +9,9 @@ namespace API.Controllers
     [ApiController]
     public class ZleceniaController : ControllerBase
     {
-        private readonly IZarzadzanieZleceniami serwis;
+        private readonly IZleceniaService serwis;
 
-        public ZleceniaController(IZarzadzanieZleceniami zarzadzanieZleceniami)
+        public ZleceniaController(IZleceniaService zarzadzanieZleceniami)
         {
             serwis = zarzadzanieZleceniami;
         }

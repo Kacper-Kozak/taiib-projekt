@@ -8,7 +8,7 @@ using API.Controllers;
 using Microsoft.AspNetCore.Mvc;
 namespace UnitTesting.ControllerTests;
 
-public class FakeZarzadzanieSprzetem : IZarzadzanieSprzetem
+public class FakeZarzadzanieSprzetem : ISprzetService
 {
     private readonly List<Sprzet> sprzety = new()
            {
@@ -25,7 +25,7 @@ public class FakeZarzadzanieSprzetem : IZarzadzanieSprzetem
     }
 }
 
-public class FakeZarzadzanieSprzetEmptyList : IZarzadzanieSprzetem
+public class FakeZarzadzanieSprzetEmptyList : ISprzetService
 {
     private readonly List<Sprzet> sprzety = new();
 
@@ -39,7 +39,7 @@ public class FakeZarzadzanieSprzetEmptyList : IZarzadzanieSprzetem
     }
 }
 
-public class FakeZarzadzanieSprzetSingleItem : IZarzadzanieSprzetem
+public class FakeZarzadzanieSprzetSingleItem : ISprzetService
 {
     private readonly List<Sprzet> sprzety = new()
    {
@@ -56,7 +56,7 @@ public class FakeZarzadzanieSprzetSingleItem : IZarzadzanieSprzetem
     }
 }
 
-public class FakeZarzadzanieSprzetNullValues : IZarzadzanieSprzetem
+public class FakeZarzadzanieSprzetNullValues : ISprzetService
 {
     private readonly List<Sprzet> sprzety = new()
    {

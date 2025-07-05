@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
-    public class WiadomosciWSerwisie : IWiadomosciWSerwisie
+    public class WiadomosciService : IWiadomosciService
     {
         private readonly IWiadomoscRepository repo;
 
-        public WiadomosciWSerwisie(IWiadomoscRepository repo) => this.repo = repo;
+        public WiadomosciService(IWiadomoscRepository repo) => this.repo = repo;
 
         public IEnumerable<Wiadomosc> PobierzWszystkieWiadomosci() =>
             repo.PobierzWszystkie().OrderByDescending(w => w.DataWyslania);

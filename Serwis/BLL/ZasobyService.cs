@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
-    public class ZarzadzanieZasobami : IZarzadzanieZasobami
+    public class ZasobyService : IZasobyService
     {
         private readonly IZasobRepository repo;
 
-        public ZarzadzanieZasobami(IZasobRepository repo) => this.repo = repo;
+        public ZasobyService(IZasobRepository repo) => this.repo = repo;
 
         public IEnumerable<Zasob> PobierzPosortowaneZasoby() =>
             repo.PobierzWszystkie().OrderBy(z => z.Nazwa);

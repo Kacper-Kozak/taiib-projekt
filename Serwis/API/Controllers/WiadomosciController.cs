@@ -10,9 +10,9 @@ namespace API.Controllers
     public class WiadomosciController : ControllerBase
     {
 
-        private readonly IWiadomosciWSerwisie serwis;
+        private readonly IWiadomosciService serwis;
 
-        public WiadomosciController(IWiadomosciWSerwisie wiadomosciWSerwisie)
+        public WiadomosciController(IWiadomosciService wiadomosciWSerwisie)
         {
             this.serwis = wiadomosciWSerwisie;
         }
