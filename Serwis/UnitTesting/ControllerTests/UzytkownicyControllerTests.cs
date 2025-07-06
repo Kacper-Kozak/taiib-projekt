@@ -140,7 +140,7 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public async void Dodanie_uzytkownika_zwraca_CreatedAtAction()
         {
-            var nowy = new UzytkownikDto
+            var nowy = new UzytkownikDTO
             {
                 Nazwa = "Nowy Uzytkownik",
                 Rola = RolaUzytkownika.Klient,
@@ -205,7 +205,7 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public async void Aktualizacja_uzytkownika_istniejacego_zwraca_NoContent()
         {
-            var uzytkownikDto = new UzytkownikDto
+            var uzytkownikDto = new UzytkownikDTO
             {
                 Nazwa = "ZmienionaNazwa",
                 Haslo = "tajne1",
@@ -227,7 +227,7 @@ namespace UnitTesting.ControllerTests
             var originalUser = await fakeService.PobierzPoId(1);
             var originalPassword = originalUser.Haslo;
 
-            var uzytkownikDto = new UzytkownikDto
+            var uzytkownikDto = new UzytkownikDTO
             {
                 Nazwa = "ZmienionaNazwa",
                 Rola = RolaUzytkownika.Klient

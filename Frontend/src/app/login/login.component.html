@@ -1,8 +1,8 @@
 <main class="w-100 d-flex flex-column vh-100 align-items-center">
   <form class="d-flex flex-column bg-white p-4" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
     <h2 class="mb-3">Zaloguj się</h2>
-    <input class="form-control mb-3" type="text" formControlName="nazwa" placeholder="Nazwa">
-    <input class="form-control mb-3" type="password" formControlName="haslo" placeholder="Hasło">
+    <input class="form-control mb-3" type="email" formControlName="email" placeholder="E-mail">
+    <input class="form-control mb-3" type="password" formControlName="password" placeholder="Hasło">
     <button class="btn btn-primary" type="submit" [disabled]="loginForm.invalid || isLoading">
       @if (isLoading) {
       <div class="spinner-border" role="status">

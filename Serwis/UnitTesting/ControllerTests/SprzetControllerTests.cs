@@ -15,13 +15,35 @@ public class FakeZarzadzanieSprzetem : ISprzetService
                new Sprzet { Nazwa = "Drukarka HP Elipson", NrSeryjny ="EF53452", SprzetId = 1, Typ="Drukarka", ZlecenieId=1},
                new Sprzet { Nazwa = "Myszka Logitech Vertical", NrSeryjny ="34092KD", SprzetId = 2, Typ="Mysz Komputerowa", ZlecenieId=2},
            };
+
+    public void Aktualizuj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Dodaj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
     {
         return sprzety.OrderBy(s => s.Nazwa);
     }
+
+    public Sprzet PobierzSprzetPoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public int PoliczSprzety()
     {
         return sprzety.Count;
+    }
+
+    public void Usun(int id)
+    {
+        throw new NotImplementedException();
     }
 }
 
@@ -29,13 +51,34 @@ public class FakeZarzadzanieSprzetEmptyList : ISprzetService
 {
     private readonly List<Sprzet> sprzety = new();
 
+    public void Aktualizuj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Dodaj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
     {
         return sprzety.OrderBy(s => s.Nazwa);
     }
+
+    public Sprzet PobierzSprzetPoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public int PoliczSprzety()
     {
         return sprzety.Count;
+    }
+
+    public void Usun(int id)
+    {
+        throw new NotImplementedException();
     }
 }
 
@@ -46,13 +89,34 @@ public class FakeZarzadzanieSprzetSingleItem : ISprzetService
        new Sprzet { Nazwa = "Jedyny Sprzet", NrSeryjny ="SINGLE001", SprzetId = 1, Typ="Test", ZlecenieId=1}
    };
 
+    public void Aktualizuj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Dodaj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
     {
         return sprzety.OrderBy(s => s.Nazwa);
     }
+
+    public Sprzet PobierzSprzetPoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public int PoliczSprzety()
     {
         return sprzety.Count;
+    }
+
+    public void Usun(int id)
+    {
+        throw new NotImplementedException();
     }
 }
 
@@ -64,13 +128,34 @@ public class FakeZarzadzanieSprzetNullValues : ISprzetService
        new Sprzet { Nazwa = "", NrSeryjny = "", SprzetId = 2, Typ = "", ZlecenieId = 2}
    };
 
+    public void Aktualizuj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Dodaj(Sprzet sprzet)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
     {
         return sprzety.OrderBy(s => s.Nazwa);
     }
+
+    public Sprzet PobierzSprzetPoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
     public int PoliczSprzety()
     {
         return sprzety.Count;
+    }
+
+    public void Usun(int id)
+    {
+        throw new NotImplementedException();
     }
 }
 
