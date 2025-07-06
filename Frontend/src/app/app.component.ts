@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Renderer2 } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+import { TokenService } from '../Serwisy/token.service';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +14,7 @@ export class AppComponent {
   isMenuCollapsed = true;
   isSideBarCollapsed = true;
 
-  constructor(private renderer: Renderer2, private el: ElementRef, private router: Router) {}
+  constructor(private renderer: Renderer2, private el: ElementRef, private router: Router, private tokenService: TokenService) {}
 
   clickListener = () => {};
 
@@ -38,7 +39,7 @@ export class AppComponent {
   }
 
   logout(): void {
-    // TODO: Logout user
+    this.tokenService.setToken(null);
     this.router.navigate(['/login']);
   }
 }

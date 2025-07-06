@@ -61,7 +61,7 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<Uzytkownik> Dodaj([FromBody] UzytkownikDTO uzytkownikDto)
+        public ActionResult<Uzytkownik> Dodaj([FromBody] UzytkownikDto uzytkownikDto)
         {
             var uzytkownik = new Uzytkownik
             {
@@ -76,7 +76,7 @@ namespace API.Controllers
 
         // PUT: api/uzytkownicy/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Aktualizuj(int id, [FromBody] UzytkownikDTO uzytkownikDto)
+        public async Task<IActionResult> Aktualizuj(int id, [FromBody] UzytkownikDto uzytkownikDto)
         {
             var existingUser = await serwis.PobierzPoId(id);
             if (existingUser == null)

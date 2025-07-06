@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { UzytkownikService } from '../../Serwisy/uzytkownik.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -14,17 +16,35 @@ export class LoginComponent {
 
   constructor(
     private fb: FormBuilder, 
+    private uzytkownikSerwis: UzytkownikService,
+    private router: Router
   ) {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      nazwa: ['', [Validators.required]],
+      haslo: ['', [Validators.required, Validators.minLength(2)]]
     });
   }
 
   onSubmit(): void {
     if (this.loginForm.valid) {
       this.isLoading = true;
-      // TODO: Actual login
+      this.uzytkownikSerwis.login(this.loginForm.get("nazwa")?.value, this.loginForm.get("haslo")?.value)
+      .subscribe({
+        next: () => {
+          this.router.navigateByUrl('/');
+        },
+        error: (res: HttpErrorResponse) => {
+          console.error(res);
+          this.isLoading = false;
+        
+          let errorMsg = '';
+          if (res.status == 0) {
+            errorMsg = 'Nie udało się połączyć z serwerem';
+          } else {
+            errorMsg = res.statusText;
+          }
+        }
+      });
     }
   }
 }

@@ -15,17 +15,6 @@ public class FakeZarzadzanieZamowieniami : IZamowieniaService
            new Zamowienie { ZamowienieId = 1, Data = new DateTime(2024, 1, 1), PowiazaneZasoby = new List<ZamowienieZasob>()},
            new Zamowienie { ZamowienieId = 2, Data = new DateTime(2024, 2, 1), PowiazaneZasoby = new List<ZamowienieZasob>()}
    };
-
-    public void Aktualizuj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Dodaj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
     public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
         zamowienia.OrderByDescending(z => z.ZamowienieId);
     public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
@@ -34,34 +23,13 @@ public class FakeZarzadzanieZamowieniami : IZamowieniaService
         zamowienia.OrderBy(z => z.Data);
     public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
         zamowienia.Where(z => z.Data.Date == data.Date);
-
-    public Zamowienie PobierzZamowieniePoId(int id)
-    {
-        throw new NotImplementedException();
-    }
-
     public int PoliczZamowienia() => zamowienia.Count;
-
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 public class FakeZarzadzanieZamowieniamiEmptyList : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new();
 
-    public void Aktualizuj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Dodaj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
     public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
         zamowienia.OrderByDescending(z => z.ZamowienieId);
     public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
@@ -70,18 +38,7 @@ public class FakeZarzadzanieZamowieniamiEmptyList : IZamowieniaService
         zamowienia.OrderBy(z => z.Data);
     public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
         zamowienia.Where(z => z.Data.Date == data.Date);
-
-    public Zamowienie PobierzZamowieniePoId(int id)
-    {
-        throw new NotImplementedException();
-    }
-
     public int PoliczZamowienia() => zamowienia.Count;
-
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 public class FakeZarzadzanieZamowieniamiSingleItem : IZamowieniaService
@@ -91,16 +48,6 @@ public class FakeZarzadzanieZamowieniamiSingleItem : IZamowieniaService
        new Zamowienie { ZamowienieId = 1, Data = new DateTime(2024, 3, 15), PowiazaneZasoby = new List<ZamowienieZasob>()}
    };
 
-    public void Aktualizuj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Dodaj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
     public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
         zamowienia.OrderByDescending(z => z.ZamowienieId);
     public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
@@ -109,18 +56,7 @@ public class FakeZarzadzanieZamowieniamiSingleItem : IZamowieniaService
         zamowienia.OrderBy(z => z.Data);
     public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
         zamowienia.Where(z => z.Data.Date == data.Date);
-
-    public Zamowienie PobierzZamowieniePoId(int id)
-    {
-        throw new NotImplementedException();
-    }
-
     public int PoliczZamowienia() => zamowienia.Count;
-
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 public class FakeZarzadzanieZamowieniamiNullValues : IZamowieniaService
@@ -131,16 +67,6 @@ public class FakeZarzadzanieZamowieniamiNullValues : IZamowieniaService
        new Zamowienie { ZamowienieId = 2, Data = DateTime.MaxValue, PowiazaneZasoby = new List<ZamowienieZasob>()}
    };
 
-    public void Aktualizuj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Dodaj(Zamowienie zamowienie)
-    {
-        throw new NotImplementedException();
-    }
-
     public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
         zamowienia.OrderByDescending(z => z.ZamowienieId);
     public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
@@ -149,18 +75,7 @@ public class FakeZarzadzanieZamowieniamiNullValues : IZamowieniaService
         zamowienia.OrderBy(z => z.Data);
     public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
         zamowienia.Where(z => z.Data.Date == data.Date);
-
-    public Zamowienie PobierzZamowieniePoId(int id)
-    {
-        throw new NotImplementedException();
-    }
-
     public int PoliczZamowienia() => zamowienia.Count;
-
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 public class ZamowieniaControllerTests

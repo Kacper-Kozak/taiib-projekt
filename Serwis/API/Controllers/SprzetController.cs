@@ -1,5 +1,4 @@
-﻿using API.DTO;
-using IBLL;
+﻿using IBLL;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -11,19 +10,18 @@ namespace API.Controllers
     public class SprzetController : ControllerBase
     {
 
-        private readonly ISprzetService sprzetSerwis;
-        private readonly IZleceniaService zleceniaService;
+        private readonly ISprzetService serwis;
 
         public SprzetController(ISprzetService zarzadzanieSprzetem)
         {
-            sprzetSerwis = zarzadzanieSprzetem;
+            serwis = zarzadzanieSprzetem;
         }
 
         //GET: api/sprzet
         [HttpGet]
         public ActionResult<IEnumerable<Sprzet>> GetWszystko()
         {
-            var sprzety = sprzetSerwis.PobierzPosortowaneSprzety();
+            var sprzety = serwis.PobierzPosortowaneSprzety();
             return Ok(sprzety);
         }
 
@@ -31,7 +29,7 @@ namespace API.Controllers
         [HttpGet("liczba")]
         public ActionResult<int> GetLiczbaSprzetow()
         {
-            var liczba = sprzetSerwis.PoliczSprzety();
+            var liczba = serwis.PoliczSprzety();
             return Ok(liczba);
         }
 
@@ -39,25 +37,12 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<Sprzet> DodajSprzet([FromBody] SprzetDTO sprzetDTO)
+        public ActionResult<Sprzet> DodajSprzet([FromBody] Sprzet sprzet)
         {
-            if (sprzetDTO == null)
+            if (sprzet == null)
                 return BadRequest("Sprzęt nie może być pusty");
 
-            //var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
-            //if (zlecenie == null)
-            //    return NotFound("Zlecenie o takim id nie istnieje");
-
-            var sprzet = new Sprzet
-            {
-                Nazwa = sprzetDTO.Nazwa,
-                Typ = sprzetDTO.Typ,
-                NrSeryjny = sprzetDTO.NrSeryjny,
-                ZlecenieId = sprzetDTO.ZlecenieId,
-            };            
-
-            sprzetSerwis.Dodaj(sprzet);
+            serwis.Dodaj(sprzet);
             return CreatedAtAction(nameof(GetWszystko), new { id = sprzet.SprzetId }, sprzet);
         }
 
@@ -65,40 +50,30 @@ namespace API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult AktualizujSprzet(int id, [FromBody] SprzetDTO sprzetDTO)
+        public IActionResult AktualizujSprzet(int id, [FromBody] Sprzet sprzet)
         {
-            if (sprzetDTO == null)
-                return BadRequest("Sprzęt nie może być pusty");
-
-            var istniejacy = sprzetSerwis.PobierzSprzetPoId(id);
+            var istniejacy = serwis.PobierzSprzetPoId(id);
             if (istniejacy == null)
-                return NotFound("Sprzęt o takim id nie istnieje");
+                return BadRequest("Sprzęt o takim id nie istnieje");
 
-            //var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
-            //if (zlecenie == null)
-            //    return NotFound("Zlecenie o takim id nie istnieje");
+            if (sprzet == null || sprzet.SprzetId != id)
+                return BadRequest("Nieprawidłowe dane");
 
-            istniejacy.Nazwa = sprzetDTO.Nazwa;
-            istniejacy.Typ = sprzetDTO.Typ;
-            istniejacy.NrSeryjny = sprzetDTO.NrSeryjny;
-            istniejacy.ZlecenieId = sprzetDTO.ZlecenieId;
-
-            sprzetSerwis.Aktualizuj(istniejacy);
+            serwis.Aktualizuj(sprzet);
             return NoContent();
         }
 
         //DELETE: api/sprzet/{id}
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult UsunSprzet(int id)
         {
-            var istniejacy = sprzetSerwis.PobierzSprzetPoId(id);
+            var istniejacy = serwis.PobierzSprzetPoId(id);
             if (istniejacy == null)
-                return NotFound("Sprzęt o takim id nie istnieje");
+                return BadRequest("Sprzęt o takim id nie istnieje");
 
-            sprzetSerwis.Usun(id);
+            serwis.Usun(id);
             return NoContent();
         }
     }

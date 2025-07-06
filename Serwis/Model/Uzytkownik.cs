@@ -1,8 +1,7 @@
 ﻿    using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
 
-namespace Model
+    namespace Model
     {
         public class Uzytkownik
         {
@@ -18,10 +17,7 @@ namespace Model
             public RolaUzytkownika Rola { get; set; }
 
             public ICollection<Zamowienie> Zamowienia { get; set; }
-
-            [JsonIgnore]
             public ICollection<Zlecenie> ZleceniaZleceniodawcy { get; set; }
-            [JsonIgnore]
             public ICollection<Zlecenie> ZleceniaWykonawcy { get; set; }
         }
     }

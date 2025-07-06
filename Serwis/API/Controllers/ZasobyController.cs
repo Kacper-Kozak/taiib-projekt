@@ -1,5 +1,5 @@
-﻿using API.DTO;
-using IBLL;
+﻿using IBLL;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -8,6 +8,7 @@ namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ZasobyController : ControllerBase
     {
         private readonly IZasobyService serwis;
@@ -64,16 +65,10 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<Zasob> DodajZasob([FromBody] ZasobDTO zasobDTO)
+        public ActionResult<Zasob> DodajZasob([FromBody] Zasob zasob)
         {
-            if (zasobDTO == null)
+            if (zasob == null)
                 return BadRequest("Zasób nie może być pusty");
-
-            var zasob = new Zasob
-            {
-                Nazwa = zasobDTO.Nazwa,
-                Ilosc = zasobDTO.Ilosc,
-            };
 
             serwis.Dodaj(zasob);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zasob.ZasobId }, zasob);
@@ -82,29 +77,29 @@ namespace API.Controllers
         //PUT: api/zasoby/{id}
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult AktualizujZasob(int id, [FromBody] ZasobDTO zasobDTO)
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public IActionResult AktualizujZasob(int id, [FromBody] Zasob zasob)
         {
             var istniejacy = serwis.PobierzZasobPoId(id);
             if (istniejacy == null)
-                return NotFound("Sprzęt o takim id nie istnieje");
+                return BadRequest("Sprzęt o takim id nie istnieje");
 
-            istniejacy.Nazwa = zasobDTO.Nazwa;
-            istniejacy.Ilosc = zasobDTO.Ilosc;
+            if (zasob == null || zasob.ZasobId != id)
+                return BadRequest("Nieprawidłowe dane");
 
-            serwis.Aktualizuj(istniejacy);
+            serwis.Aktualizuj(zasob);
             return NoContent();
         }
 
         //DELETE: api/zasoby/{id}
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult UsunZasob(int id)
         {
             var istniejacy = serwis.PobierzZasobPoId(id);
             if (istniejacy == null)
-                return NotFound("Zasób o takim id nie istnieje");
+                return BadRequest("Zasób o takim id nie istnieje");
 
             serwis.Usun(id);
             return NoContent();

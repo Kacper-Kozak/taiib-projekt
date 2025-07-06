@@ -5,6 +5,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using DAL.DTOs;
+using DAL.Exceptions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
@@ -65,7 +66,7 @@ namespace BLL
             
             var user = await repo.PobierzPoNazwie(username);
             
-            if (user == null) throw new NullReferenceException("Uzytkownik nie istnieje");
+            if (user == null) throw new NotFoundException("Uzytkownik nie istnieje");
 
             if (user.Nazwa == username && user.Haslo == password)
             {
@@ -94,7 +95,7 @@ namespace BLL
                 return tokenHandler.WriteToken(token);
             }
 
-            throw new ApplicationException("Podano niepoprawny Login lub Hasło.");
+            throw new BadRequestException("Podano niepoprawny Login lub Hasło.");
         }
     }
 }

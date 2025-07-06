@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace API.DTO
 {
-    public class UzytkownikDTO
+    public class UzytkownikDto
     {
         [Required]
         [MaxLength(100)]
