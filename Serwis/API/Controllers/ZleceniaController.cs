@@ -1,4 +1,5 @@
-﻿using IBLL;
+﻿using API.DTO;
+using IBLL;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -54,10 +55,18 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<Zlecenie> DodajZlecenie([FromBody] Zlecenie zlecenie)
+        public ActionResult<Zlecenie> DodajZlecenie([FromBody] ZlecenieDTO zlecenieDTO)
         {
-            if (zlecenie == null)
+            if (zlecenieDTO == null)
                 return BadRequest("Zlecenie nie może być puste");
+
+            var zlecenie = new Zlecenie
+            {
+                Opis = zlecenieDTO.Opis,
+                Status = zlecenieDTO.Status,
+                ZleceniodawcaId = zlecenieDTO.ZleceniodawcaId,
+                WykonawcaId = zlecenieDTO.WykonawcaId,
+            };
 
             serwis.Dodaj(zlecenie);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zlecenie.ZlecenieId }, zlecenie);
@@ -66,29 +75,31 @@ namespace API.Controllers
         //PUT: api/zlecenia/{id}
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult AktualizujZlecenie(int id, [FromBody] Zlecenie zlecenie)
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult AktualizujZlecenie(int id, [FromBody] ZlecenieDTO zlecenieDTO)
         {
             var istniejacy = serwis.PobierzZleceniePoId(id);
             if (istniejacy == null)
-                return BadRequest("Zlecenie o takim id nie istnieje");
+                return NotFound("Zlecenie o takim id nie istnieje");
 
-            if (zlecenie == null || zlecenie.ZlecenieId != id)
-                return BadRequest("Nieprawidłowe dane");
+            istniejacy.Opis = zlecenieDTO.Opis;
+            istniejacy.Status = zlecenieDTO.Status;
+            istniejacy.ZleceniodawcaId = zlecenieDTO.ZleceniodawcaId;
+            istniejacy.WykonawcaId = zlecenieDTO.WykonawcaId;
 
-            serwis.Aktualizuj(zlecenie);
+            serwis.Aktualizuj(istniejacy);
             return NoContent();
         }
 
         //DELETE: api/zlecenia/{id}
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UsunZlecenie(int id)
         {
             var istniejacy = serwis.PobierzZleceniePoId(id);
             if (istniejacy == null)
-                return BadRequest("Zlecenie o takim id nie istnieje");
+                return NotFound("Zlecenie o takim id nie istnieje");
 
             serwis.Usun(id);
             return NoContent();

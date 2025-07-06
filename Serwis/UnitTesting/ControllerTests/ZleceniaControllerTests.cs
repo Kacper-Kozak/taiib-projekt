@@ -39,6 +39,26 @@ namespace UnitTesting.ControllerTests
             else
                 return zlecenia.Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
         }
+
+        public Zlecenie PobierzZleceniePoId(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Dodaj(Zlecenie zlecenie)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Aktualizuj(Zlecenie zlecenie)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 

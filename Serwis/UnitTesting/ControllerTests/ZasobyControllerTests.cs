@@ -36,6 +36,21 @@ namespace UnitTesting.ControllerTests
         {
             return zasoby.Sum(z => z.Ilosc);
         }
+
+        public void Dodaj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Aktualizuj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public class FakeZarzadzanieZasobamiEmptyList : IZasobyService
@@ -61,6 +76,21 @@ namespace UnitTesting.ControllerTests
         public int SumarycznaIloscZasobow()
         {
             return zasoby.Sum(z => z.Ilosc);
+        }
+
+        public void Dodaj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Aktualizuj(Zasob zasob)
+        {
+            throw new NotImplementedException();
         }
     }
 
@@ -90,6 +120,21 @@ namespace UnitTesting.ControllerTests
         public int SumarycznaIloscZasobow()
         {
             return zasoby.Sum(z => z.Ilosc);
+        }
+
+        public void Dodaj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Aktualizuj(Zasob zasob)
+        {
+            throw new NotImplementedException();
         }
     }
 
@@ -121,6 +166,21 @@ namespace UnitTesting.ControllerTests
         {
             return zasoby.Sum(z => z.Ilosc);
         }
+
+        public void Dodaj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Aktualizuj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public class FakeZarzadzanieZasobamiNullValues : IZasobyService
@@ -150,6 +210,21 @@ namespace UnitTesting.ControllerTests
         public int SumarycznaIloscZasobow()
         {
             return zasoby.Sum(z => z.Ilosc);
+        }
+
+        public void Dodaj(Zasob zasob)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Aktualizuj(Zasob zasob)
+        {
+            throw new NotImplementedException();
         }
     }
 
