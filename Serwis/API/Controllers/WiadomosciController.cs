@@ -15,9 +15,9 @@ namespace API.Controllers
         private readonly IUzytkownicyService uzytkownicyService;
         private readonly IZleceniaService zleceniaService;
 
-        public WiadomosciController(IWiadomosciService wiadomosciWSerwisie, IUzytkownicyService uzytkownicyService, IZleceniaService zleceniaService)
+        public WiadomosciController(IWiadomosciService wiadomosciService, IUzytkownicyService uzytkownicyService, IZleceniaService zleceniaService)
         {
-            this.wiadomosciService = wiadomosciWSerwisie;
+            this.wiadomosciService = wiadomosciService;
             this.uzytkownicyService = uzytkownicyService;
             this.zleceniaService = zleceniaService;
         }
