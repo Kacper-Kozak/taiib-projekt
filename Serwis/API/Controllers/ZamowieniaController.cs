@@ -69,6 +69,12 @@ namespace API.Controllers
             if (zamowienieDTO == null)
                 return BadRequest("Zamówienie nie może być puste");
 
+            if (zamowienieDTO.ZasobyId == null || zamowienieDTO.ZasobyId.Length == 0)
+                return BadRequest("Lista zasobów nie może być pusta");
+
+            if (zamowienieDTO.ZasobyId.Distinct().Count() != zamowienieDTO.ZasobyId.Length)
+                return BadRequest("Lista zasobów zawiera duplikaty");
+
             ICollection<ZamowienieZasob> powiazaneZasoby = [];
 
             foreach(var id in zamowienieDTO.ZasobyId)
@@ -106,11 +112,35 @@ namespace API.Controllers
             if(zamowienieDTO == null)
                 return BadRequest("Zamówienie nie może być puste");
 
+            if (zamowienieDTO.ZasobyId == null || zamowienieDTO.ZasobyId.Length == 0)
+                return BadRequest("Lista zasobów nie może być pusta");
+
+            if (zamowienieDTO.ZasobyId.Distinct().Count() != zamowienieDTO.ZasobyId.Length)
+                return BadRequest("Lista zasobów zawiera duplikaty");
+
+            ICollection<ZamowienieZasob> powiazaneZasoby = [];
+
+            foreach (var zasobId in zamowienieDTO.ZasobyId)
+            {
+                var istniejacyZasob = zasobyService.PobierzZasobPoId(zasobId);
+                if (istniejacyZasob == null)
+                    return NotFound("Jeden z powiązanych zasobów nie istnieje");
+
+                var zamowienieZasob = new ZamowienieZasob
+                {
+                    ZasobId = istniejacyZasob.ZasobId,
+                    Ilosc = istniejacyZasob.Ilosc,
+                };
+
+                powiazaneZasoby.Add(zamowienieZasob);
+            }
+
             var istniejacy = zamowieniaService.PobierzZamowieniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zamówienie o takim id nie istnieje");
 
             istniejacy.Data = zamowienieDTO.Data;
+            istniejacy.PowiazaneZasoby = powiazaneZasoby;
 
             zamowieniaService.Aktualizuj(istniejacy);
             return NoContent();
