@@ -1,5 +1,6 @@
 ﻿using API.DTO;
 using IBLL;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -8,6 +9,7 @@ namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+	[Authorize]
     public class ZasobyController : ControllerBase
     {
         private readonly IZasobyService serwis;
