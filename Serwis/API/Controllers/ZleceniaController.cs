@@ -10,18 +10,20 @@ namespace API.Controllers
     [ApiController]
     public class ZleceniaController : ControllerBase
     {
-        private readonly IZleceniaService serwis;
+        private readonly IZleceniaService zleceniaService;
+        private readonly IUzytkownicyService uzytkownicyService;
 
-        public ZleceniaController(IZleceniaService zarzadzanieZleceniami)
+        public ZleceniaController(IZleceniaService zleceniaService, IUzytkownicyService uzytkownicyService)
         {
-            serwis = zarzadzanieZleceniami;
+            this.zleceniaService = zleceniaService;
+            this.uzytkownicyService = uzytkownicyService;
         }
 
         // GET: api/zlecenia
         [HttpGet]
         public ActionResult<IEnumerable<Zlecenie>> GetWszystkie()
         {
-            var zlecenia = serwis.PobierzPosortowaneZlecenia();
+            var zlecenia = zleceniaService.PobierzPosortowaneZlecenia();
             return Ok(zlecenia);
         }
 
@@ -29,7 +31,7 @@ namespace API.Controllers
         [HttpGet("liczba")]
         public ActionResult<int> GetLiczbaZlecen()
         {
-            var liczba = serwis.PoliczZlecenia();
+            var liczba = zleceniaService.PoliczZlecenia();
             return Ok(liczba);
         }
 
@@ -37,7 +39,7 @@ namespace API.Controllers
         [HttpGet("status")]
         public ActionResult<IEnumerable<Zlecenie>> GetZleceniaWgStatusu([FromQuery] StatusZlecenia status)
         {
-            var zlecenia = serwis.PobierzZleceniaWgStatusu(status);
+            var zlecenia = zleceniaService.PobierzZleceniaWgStatusu(status);
             return Ok(zlecenia);
         }
 
@@ -47,7 +49,7 @@ namespace API.Controllers
             [FromQuery] int uzytkownikId,
             [FromQuery] bool jakoZleceniodawca)
         {
-            var zlecenia = serwis.PobierzZleceniaUzytkownika(uzytkownikId, jakoZleceniodawca);
+            var zlecenia = zleceniaService.PobierzZleceniaUzytkownika(uzytkownikId, jakoZleceniodawca);
             return Ok(zlecenia);
         }
 
@@ -55,10 +57,19 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<Zlecenie> DodajZlecenie([FromBody] ZlecenieDTO zlecenieDTO)
         {
             if (zlecenieDTO == null)
                 return BadRequest("Zlecenie nie może być puste");
+
+            var wykonawca = uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
+            if (wykonawca == null)
+                return NotFound("Wykonawca o takim id nie istnieje");
+
+            var zleceniodawca = uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
+            if (zleceniodawca == null)
+                return NotFound("Zleceniodawca o takim id nie istnieje");
 
             var zlecenie = new Zlecenie
             {
@@ -68,7 +79,7 @@ namespace API.Controllers
                 WykonawcaId = zlecenieDTO.WykonawcaId,
             };
 
-            serwis.Dodaj(zlecenie);
+            zleceniaService.Dodaj(zlecenie);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zlecenie.ZlecenieId }, zlecenie);
         }
 
@@ -76,18 +87,30 @@ namespace API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult AktualizujZlecenie(int id, [FromBody] ZlecenieDTO zlecenieDTO)
         {
-            var istniejacy = serwis.PobierzZleceniePoId(id);
+            if(zlecenieDTO == null)
+                return BadRequest("Zlecenie nie może być puste");
+
+            var istniejacy = zleceniaService.PobierzZleceniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
+
+            var wykonawca = uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
+            if (wykonawca == null)
+                return NotFound("Wykonawca o takim id nie istnieje");
+
+            var zleceniodawca = uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
+            if (zleceniodawca == null)
+                return NotFound("Zleceniodawca o takim id nie istnieje");
 
             istniejacy.Opis = zlecenieDTO.Opis;
             istniejacy.Status = zlecenieDTO.Status;
             istniejacy.ZleceniodawcaId = zlecenieDTO.ZleceniodawcaId;
             istniejacy.WykonawcaId = zlecenieDTO.WykonawcaId;
 
-            serwis.Aktualizuj(istniejacy);
+            zleceniaService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -97,11 +120,11 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UsunZlecenie(int id)
         {
-            var istniejacy = serwis.PobierzZleceniePoId(id);
+            var istniejacy = zleceniaService.PobierzZleceniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
-            serwis.Usun(id);
+            zleceniaService.Usun(id);
             return NoContent();
         }
     }

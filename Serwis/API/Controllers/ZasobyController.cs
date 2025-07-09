@@ -9,21 +9,20 @@ namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-	[Authorize]
     public class ZasobyController : ControllerBase
     {
-        private readonly IZasobyService serwis;
+        private readonly IZasobyService zasobyService;
 
-        public ZasobyController(IZasobyService zarzadzanieZasobami)
+        public ZasobyController(IZasobyService zasobyService)
         {
-            serwis = zarzadzanieZasobami;
+            this.zasobyService = zasobyService;
         }
 
         // GET: api/zasoby
         [HttpGet]
         public ActionResult<IEnumerable<Zasob>> GetWszystkie()
         {
-            var zasoby = serwis.PobierzPosortowaneZasoby();
+            var zasoby = zasobyService.PobierzPosortowaneZasoby();
             return Ok(zasoby);
         }
 
@@ -31,7 +30,7 @@ namespace API.Controllers
         [HttpGet("ponizej-stanu/{minimalnyStan}")]
         public ActionResult<IEnumerable<Zasob>> GetPonizejStanu(int minimalnyStan)
         {
-            var zasoby = serwis.PobierzZasobyPonizejStanu(minimalnyStan);
+            var zasoby = zasobyService.PobierzZasobyPonizejStanu(minimalnyStan);
             return Ok(zasoby);
         }
 
@@ -39,7 +38,7 @@ namespace API.Controllers
         [HttpGet("{id}")]
         public ActionResult<Zasob> GetZasob(int id)
         {
-            var zasob = serwis.PobierzZasobPoId(id);
+            var zasob = zasobyService.PobierzZasobPoId(id);
             if (zasob == null)
                 return NotFound();
 
@@ -50,7 +49,7 @@ namespace API.Controllers
         [HttpGet("ileTypow")]
         public ActionResult<int> GetLiczbaZasobow()
         {
-            int liczba = serwis.PoliczZasoby();
+            int liczba = zasobyService.PoliczZasoby();
             return Ok(liczba);
         }
 
@@ -58,7 +57,7 @@ namespace API.Controllers
         [HttpGet("suma")]
         public ActionResult<int> GetSumarycznaIlosc()
         {
-            int suma = serwis.SumarycznaIloscZasobow();
+            int suma = zasobyService.SumarycznaIloscZasobow();
             return Ok(suma);
         }
 
@@ -77,7 +76,7 @@ namespace API.Controllers
                 Ilosc = zasobDTO.Ilosc,
             };
 
-            serwis.Dodaj(zasob);
+            zasobyService.Dodaj(zasob);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zasob.ZasobId }, zasob);
         }
 
@@ -85,16 +84,20 @@ namespace API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult AktualizujZasob(int id, [FromBody] ZasobDTO zasobDTO)
         {
-            var istniejacy = serwis.PobierzZasobPoId(id);
+            if (zasobDTO == null)
+                return BadRequest("Zasób nie może być pusty");
+
+            var istniejacy = zasobyService.PobierzZasobPoId(id);
             if (istniejacy == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
 
             istniejacy.Nazwa = zasobDTO.Nazwa;
             istniejacy.Ilosc = zasobDTO.Ilosc;
 
-            serwis.Aktualizuj(istniejacy);
+            zasobyService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -104,11 +107,11 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UsunZasob(int id)
         {
-            var istniejacy = serwis.PobierzZasobPoId(id);
+            var istniejacy = zasobyService.PobierzZasobPoId(id);
             if (istniejacy == null)
                 return NotFound("Zasób o takim id nie istnieje");
 
-            serwis.Usun(id);
+            zasobyService.Usun(id);
             return NoContent();
         }
     }

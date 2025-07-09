@@ -10,18 +10,20 @@ namespace API.Controllers
     [ApiController]
     public class ZamowieniaController : ControllerBase
     {
-        private readonly IZamowieniaService serwis;
+        private readonly IZamowieniaService zamowieniaService;
+        private readonly IZasobyService zasobyService;
 
-        public ZamowieniaController(IZamowieniaService zarzadzanieZamowieniami)
+        public ZamowieniaController(IZamowieniaService zamowieniaService, IZasobyService zasobyService)
         {
-            serwis = zarzadzanieZamowieniami;
+            this.zamowieniaService = zamowieniaService;
+            this.zasobyService = zasobyService;
         }
 
         // GET: api/zamowienia
         [HttpGet]
         public ActionResult<IEnumerable<Zamowienie>> GetWszystkie()
         {
-            var zamowienia = serwis.PobierzPosortowaneZamowienia();
+            var zamowienia = zamowieniaService.PobierzPosortowaneZamowienia();
             return Ok(zamowienia);
         }
 
@@ -29,7 +31,7 @@ namespace API.Controllers
         [HttpGet("ile")]
         public ActionResult<int> GetLiczbaZamowien()
         {
-            var liczba = serwis.PoliczZamowienia();
+            var liczba = zamowieniaService.PoliczZamowienia();
             return Ok(liczba);
         }
 
@@ -37,7 +39,7 @@ namespace API.Controllers
         [HttpGet("data/malejaco")]
         public ActionResult<IEnumerable<Zamowienie>> GetSortPoDacieMalejaco(DateTime data) //ToDo: naprawić działanie DateTime - Zamienić na Date albo przedział czasu
         {
-            var zamowienia = serwis.PobierzZamowieniaSortPoDacieMal(data);
+            var zamowienia = zamowieniaService.PobierzZamowieniaSortPoDacieMal(data);
             return Ok(zamowienia);
         }
 
@@ -45,7 +47,7 @@ namespace API.Controllers
         [HttpGet("data/rosnaco")]
         public ActionResult<IEnumerable<Zamowienie>> GetSortPoDacieRosnaco(DateTime data)
         {
-            var zamowienia = serwis.PobierzZamowieniaSortPoDacieRos(data);
+            var zamowienia = zamowieniaService.PobierzZamowieniaSortPoDacieRos(data);
             return Ok(zamowienia);
         }
 
@@ -53,7 +55,7 @@ namespace API.Controllers
         [HttpGet("data")]
         public ActionResult<IEnumerable<Zamowienie>> GetWgDaty(DateTime data)
         {
-            var zamowienia = serwis.PobierzZamowieniaWgDaty(data);
+            var zamowienia = zamowieniaService.PobierzZamowieniaWgDaty(data);
             return Ok(zamowienia);
         }
 
@@ -61,17 +63,36 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<Zamowienie> DodajZamowienie([FromBody] ZamowienieDTO zamowienieDTO)
         {
             if (zamowienieDTO == null)
                 return BadRequest("Zamówienie nie może być puste");
 
+            ICollection<ZamowienieZasob> powiazaneZasoby = [];
+
+            foreach(var id in zamowienieDTO.ZasobyId)
+            {
+                var istniejacy = zasobyService.PobierzZasobPoId(id);
+                if(istniejacy == null)
+                    return NotFound("Jeden z powiązanych zasobów nie istnieje");
+
+                var zamowienieZasob = new ZamowienieZasob
+                {
+                    ZasobId = istniejacy.ZasobId,
+                    Ilosc = istniejacy.Ilosc,
+                };
+
+                powiazaneZasoby.Add(zamowienieZasob);
+            }
+
             var zamowienie = new Zamowienie
             {
                 Data = zamowienieDTO.Data,
+                PowiazaneZasoby = powiazaneZasoby,
             };
 
-            serwis.Dodaj(zamowienie);
+            zamowieniaService.Dodaj(zamowienie);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zamowienie.ZamowienieId }, zamowienie);
         }
 
@@ -79,15 +100,19 @@ namespace API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult AktualizujZamowienie(int id, [FromBody] ZamowienieDTO zamowienieDTO)
         {
-            var istniejacy = serwis.PobierzZamowieniePoId(id);
+            if(zamowienieDTO == null)
+                return BadRequest("Zamówienie nie może być puste");
+
+            var istniejacy = zamowieniaService.PobierzZamowieniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zamówienie o takim id nie istnieje");
 
             istniejacy.Data = zamowienieDTO.Data;
 
-            serwis.Aktualizuj(istniejacy);
+            zamowieniaService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -97,11 +122,11 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UsunZamowienie(int id)
         {
-            var istniejacy = serwis.PobierzZamowieniePoId(id);
+            var istniejacy = zamowieniaService.PobierzZamowieniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zamówienie o takim id nie istnieje");
 
-            serwis.Usun(id);
+            zamowieniaService.Usun(id);
             return NoContent();
         }
     }

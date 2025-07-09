@@ -11,19 +11,20 @@ namespace API.Controllers
     public class SprzetController : ControllerBase
     {
 
-        private readonly ISprzetService sprzetSerwis;
+        private readonly ISprzetService sprzetService;
         private readonly IZleceniaService zleceniaService;
 
-        public SprzetController(ISprzetService zarzadzanieSprzetem)
+        public SprzetController(ISprzetService sprzetService, IZleceniaService zleceniaService)
         {
-            sprzetSerwis = zarzadzanieSprzetem;
+            this.sprzetService = sprzetService;
+            this.zleceniaService = zleceniaService;
         }
 
         //GET: api/sprzet
         [HttpGet]
         public ActionResult<IEnumerable<Sprzet>> GetWszystko()
         {
-            var sprzety = sprzetSerwis.PobierzPosortowaneSprzety();
+            var sprzety = sprzetService.PobierzPosortowaneSprzety();
             return Ok(sprzety);
         }
 
@@ -31,7 +32,7 @@ namespace API.Controllers
         [HttpGet("liczba")]
         public ActionResult<int> GetLiczbaSprzetow()
         {
-            var liczba = sprzetSerwis.PoliczSprzety();
+            var liczba = sprzetService.PoliczSprzety();
             return Ok(liczba);
         }
 
@@ -45,9 +46,9 @@ namespace API.Controllers
             if (sprzetDTO == null)
                 return BadRequest("Sprzęt nie może być pusty");
 
-            //var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
-            //if (zlecenie == null)
-            //    return NotFound("Zlecenie o takim id nie istnieje");
+            var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
+            if (zlecenie == null)
+                return NotFound("Zlecenie o takim id nie istnieje");
 
             var sprzet = new Sprzet
             {
@@ -57,7 +58,7 @@ namespace API.Controllers
                 ZlecenieId = sprzetDTO.ZlecenieId,
             };            
 
-            sprzetSerwis.Dodaj(sprzet);
+            sprzetService.Dodaj(sprzet);
             return CreatedAtAction(nameof(GetWszystko), new { id = sprzet.SprzetId }, sprzet);
         }
 
@@ -71,20 +72,20 @@ namespace API.Controllers
             if (sprzetDTO == null)
                 return BadRequest("Sprzęt nie może być pusty");
 
-            var istniejacy = sprzetSerwis.PobierzSprzetPoId(id);
+            var istniejacy = sprzetService.PobierzSprzetPoId(id);
             if (istniejacy == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
 
-            //var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
-            //if (zlecenie == null)
-            //    return NotFound("Zlecenie o takim id nie istnieje");
+            var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
+            if (zlecenie == null)
+                return NotFound("Zlecenie o takim id nie istnieje");
 
             istniejacy.Nazwa = sprzetDTO.Nazwa;
             istniejacy.Typ = sprzetDTO.Typ;
             istniejacy.NrSeryjny = sprzetDTO.NrSeryjny;
             istniejacy.ZlecenieId = sprzetDTO.ZlecenieId;
 
-            sprzetSerwis.Aktualizuj(istniejacy);
+            sprzetService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -94,11 +95,11 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UsunSprzet(int id)
         {
-            var istniejacy = sprzetSerwis.PobierzSprzetPoId(id);
+            var istniejacy = sprzetService.PobierzSprzetPoId(id);
             if (istniejacy == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
 
-            sprzetSerwis.Usun(id);
+            sprzetService.Usun(id);
             return NoContent();
         }
     }

@@ -11,18 +11,18 @@ namespace API.Controllers
     [ApiController]
     public class UzytkownicyController : ControllerBase
     {
-        private readonly IUzytkownicyService serwis;
+        private readonly IUzytkownicyService uzytkownicyService;
 
-        public UzytkownicyController(IUzytkownicyService uzytkownicyWSerwisie)
+        public UzytkownicyController(IUzytkownicyService uzytkownicyService)
         {
-            serwis = uzytkownicyWSerwisie;
+            this.uzytkownicyService = uzytkownicyService;
         }
 
         // GET: api/uzytkownicy
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Uzytkownik>>> GetWszyscy()
         {
-            var uzytkownicy = await serwis.PobierzPosortowanychUzytkownikow();
+            var uzytkownicy = await uzytkownicyService.PobierzPosortowanychUzytkownikow();
             return Ok(uzytkownicy);
         }
 
@@ -30,7 +30,7 @@ namespace API.Controllers
         [HttpGet("liczba")]
         public async Task<ActionResult<int>> GetLiczbaUzytkownikow()
         {
-            int liczba = await serwis.PoliczUzytkownikow();
+            int liczba = await uzytkownicyService.PoliczUzytkownikow();
             return Ok(liczba);
         }
 
@@ -38,14 +38,14 @@ namespace API.Controllers
         [HttpGet("wszyscy")]
         public async Task<ActionResult<IEnumerable<Uzytkownik>>> GetWszyscyBezSortowania()
         {
-            var uzytkownicy = await serwis.PobierzWszystkich();
+            var uzytkownicy = await uzytkownicyService.PobierzWszystkich();
             return Ok(uzytkownicy);
         }
         
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginFormDTO form)
         {
-            var token = await serwis.LoginAsync(form);
+            var token = await uzytkownicyService.LoginAsync(form);
             return Ok(new { token });
         }
 
@@ -53,7 +53,7 @@ namespace API.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Uzytkownik>> GetPoId(int id)
         {
-            var uzytkownik = await serwis.PobierzPoId(id);
+            var uzytkownik = await uzytkownicyService.PobierzPoId(id);
             if (uzytkownik == null) return NotFound();
             return Ok(uzytkownik);
         }
@@ -70,7 +70,7 @@ namespace API.Controllers
                 Rola = uzytkownikDto.Rola
             };
 
-            serwis.Dodaj(uzytkownik);
+            uzytkownicyService.Dodaj(uzytkownik);
             return CreatedAtAction(nameof(GetPoId), new { id = uzytkownik.UzytkownikId }, uzytkownik);
         }
 
@@ -78,7 +78,7 @@ namespace API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Aktualizuj(int id, [FromBody] UzytkownikDTO uzytkownikDto)
         {
-            var existingUser = await serwis.PobierzPoId(id);
+            var existingUser = await uzytkownicyService.PobierzPoId(id);
             if (existingUser == null)
             {
                 return NotFound("Użytkownik nie istnieje");
@@ -94,7 +94,7 @@ namespace API.Controllers
                 existingUser.Haslo = uzytkownikDto.Haslo;
             }
 
-            serwis.Aktualizuj(existingUser);
+            uzytkownicyService.Aktualizuj(existingUser);
             return NoContent();
         }
 
@@ -103,7 +103,7 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         public IActionResult Usun(int id)
         {
-            serwis.Usun(id);
+            uzytkownicyService.Usun(id);
             return NoContent();
         }
 
@@ -111,7 +111,7 @@ namespace API.Controllers
         [HttpPost("sprawdzhaslo")]
         public async Task<ActionResult<bool>> SprawdzHaslo([FromBody] SprawdzHasloRequest request)
         {
-            var uzytkownik = await serwis.PobierzPoId(request.Id);
+            var uzytkownik = await uzytkownicyService.PobierzPoId(request.Id);
             if (uzytkownik == null) return NotFound("Użytkownik nie istnieje.");
 
             var wynik = uzytkownik.Haslo == request.Haslo;
