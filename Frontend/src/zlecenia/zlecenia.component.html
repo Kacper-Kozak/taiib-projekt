@@ -1,6 +1,7 @@
 <div class="zlecenia-container">
   <h2>Twoje zlecenia</h2>
-
+  <button (click)="router.navigate(['/zleceniaForm'])">Dodaj zlecenie</button>
+  <br><br>
   <div *ngIf="zlecenia.length === 0">
     <p>Brak zleceń.</p>
   </div>

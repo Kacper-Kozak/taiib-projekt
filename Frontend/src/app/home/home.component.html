@@ -14,8 +14,8 @@
   <!-- Sekcja dla klienta -->
   <div *ngIf="czyKlient" class="sekcja-klient">
     <h2>Dla klientów</h2>
-    <button class="btn">Zgłoś zlecenie</button>
-    <button class="btn">Moje zlecenia</button>
+    <button class="btn" [routerLink]="['/zleceniaForm']">Zgłoś zlecenie</button>
+    <button class="btn" [routerLink]="['/zlecenia']">Moje zlecenia</button>
   </div>
 
   <!-- Sekcja dla pracownika -->

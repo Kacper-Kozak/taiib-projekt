@@ -19,4 +19,8 @@ export class ZleceniaService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
+  dodajZlecenie(zlecenie: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}`, zlecenie);
+  }
+
 }

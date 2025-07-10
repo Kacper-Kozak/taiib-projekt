@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Zlecenie } from '../Model/zlecenie';
 import { ZleceniaService } from '../Serwisy/zlecenia.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-zlecenia',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './zlecenia.component.html',
   styleUrl: './zlecenia.component.css'
 })
@@ -15,8 +15,8 @@ export class ZleceniaComponent implements OnInit {
   uzytkownikId = 1; // Na sztywno, do zmiany po wdrożeniu autoryzacji
   jakoZleceniodawca = true;
 
-  constructor(private zleceniaService: ZleceniaService, private router: Router) {}
-
+  constructor(private zleceniaService: ZleceniaService) {}
+  public router = inject(Router)
   ngOnInit(): void {
     this.pobierzZlecenia();
   }

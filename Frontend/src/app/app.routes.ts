@@ -3,6 +3,7 @@ import { ZasobyComponent } from '../Zasoby/zasoby/zasoby.component';
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
 import { ZleceniaComponent } from '../zlecenia/zlecenia.component';
+import { ZleceniaFormularzComponent } from '../zlecenia-formularz/zlecenia-formularz.component';
 
 export const routes: Routes = [
   { 
@@ -17,6 +18,10 @@ export const routes: Routes = [
     {
     path: 'zlecenia',
     component: ZleceniaComponent
+  },
+      {
+    path: 'zleceniaForm',
+    component: ZleceniaFormularzComponent
   },
   {
     path: 'login',

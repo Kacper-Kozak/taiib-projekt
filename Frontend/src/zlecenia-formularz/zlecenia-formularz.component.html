@@ -1,0 +1,15 @@
+<div class="formularz-container">
+  <h2>Nowe zlecenie</h2>
+
+  <div *ngIf="komunikat" class="komunikat">
+    {{ komunikat }}
+  </div>
+
+  <form (ngSubmit)="dodajZlecenie()">
+    <label for="opis">Opis:</label><br>
+    <textarea id="opis" [(ngModel)]="opis" name="opis" rows="5" required></textarea><br><br>
+
+    <button type="submit">Dodaj zlecenie</button>
+    <button type="button" (click)="router.navigate(['/zlecenia'])">Anuluj</button>
+  </form>
+</div>
