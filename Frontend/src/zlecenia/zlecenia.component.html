@@ -1,0 +1,16 @@
+<div class="zlecenia-container">
+  <h2>Twoje zlecenia</h2>
+
+  <div *ngIf="zlecenia.length === 0">
+    <p>Brak zleceń.</p>
+  </div>
+
+  <div *ngFor="let z of zlecenia" class="zlecenie-box">
+    <p><strong>ID:</strong> {{ z.zlecenieId }}</p>
+    <p><strong>Opis:</strong> {{ z.opis }}</p>
+    <p><strong>Status:</strong> {{ z.status }}</p>
+
+    <button (click)="przejdzDoChatu(z.zlecenieId)">Chat</button>
+    <button (click)="usunZlecenie(z.zlecenieId)">Usuń</button>
+  </div>
+</div>
