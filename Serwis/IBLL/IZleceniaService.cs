@@ -9,13 +9,13 @@ namespace IBLL
 {
     public interface IZleceniaService
     {
-        IEnumerable<Zlecenie> PobierzPosortowaneZlecenia();
-        IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status);
-        IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca);
-        Zlecenie PobierzZleceniePoId(int id);
-        int PoliczZlecenia();
-        void Dodaj(Zlecenie zlecenie);
-        void Usun(int id);
-        void Aktualizuj(Zlecenie zlecenie);
+        Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia();
+        Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status);
+        Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca);
+        Task<Zlecenie> PobierzZleceniePoId(int id);
+        Task<int> PoliczZlecenia();
+        Task Dodaj(Zlecenie zlecenie);
+        Task Usun(int id);
+        Task Aktualizuj(Zlecenie zlecenie);
     }
 }

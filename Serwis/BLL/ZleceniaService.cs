@@ -15,41 +15,56 @@ namespace BLL
 
         public ZleceniaService(IZlecenieRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zlecenie> PobierzPosortowaneZlecenia() =>
-            repo.PobierzWszystkie().OrderByDescending(z => z.ZlecenieId);
-
-        public IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status) =>
-            repo.PobierzWszystkie().Where(z => z.Status == status).OrderByDescending(z => z.ZlecenieId);
-
-        public IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
+        public async Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia()
         {
-            if (jakoZleceniodawca)
-                return repo.PobierzWszystkie().Where(z => z.ZleceniodawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
-            else
-                return repo.PobierzWszystkie().Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
+            var zlecenia = await repo.PobierzWszystkie();
+            return zlecenia.OrderByDescending(z => z.ZlecenieId);
         }
 
-        public Zlecenie PobierzZleceniePoId(int id) =>
-            repo.PobierzPoId(id);
+        public async Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status)
+        {
+            var zlecenia = await repo.PobierzWszystkie();
+            return zlecenia.Where(z => z.Status == status).OrderByDescending(z => z.ZlecenieId);
+        }
 
-        public int PoliczZlecenia() => repo.PobierzWszystkie().Count();
+        public async Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
+        {
+            var zlecenia = await repo.PobierzWszystkie();
+            
+            if (jakoZleceniodawca)
+                return zlecenia.Where(z => z.ZleceniodawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
 
-        public void Dodaj(Zlecenie zlecenie)
+            return zlecenia.Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
+        }
+
+        public async Task<Zlecenie> PobierzZleceniePoId(int id) =>
+            await repo.PobierzPoId(id);
+
+        public async Task<int> PoliczZlecenia()
+        {
+            var zlecenia = await repo.PobierzWszystkie();
+            return zlecenia.Count();
+        }
+
+        public Task Dodaj(Zlecenie zlecenie)
         {
             repo.Dodaj(zlecenie);
             repo.Zapisz();
+            return Task.CompletedTask;
         }
 
-        public void Usun(int id)
+        public Task Usun(int id)
         {
             repo.Usun(id);
             repo.Zapisz();
+            return Task.CompletedTask;
         }
 
-        public void Aktualizuj(Zlecenie zlecenie)
+        public Task Aktualizuj(Zlecenie zlecenie)
         {
             repo.Aktualizuj(zlecenie);
             repo.Zapisz();
+            return Task.CompletedTask;
         }
     }
 }

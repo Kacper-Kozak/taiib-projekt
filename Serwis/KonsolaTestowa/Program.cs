@@ -53,7 +53,7 @@ namespace KonsolaTestowa
             var serwisZlecenie = new ZleceniaService(repoZlecenie);
 
             Console.WriteLine("Lista wszystkich zleceń:");
-            foreach (var z in serwisZlecenie.PobierzPosortowaneZlecenia())
+            foreach (var z in (await serwisZlecenie.PobierzPosortowaneZlecenia()))
             {
                 Console.WriteLine($"- Zlecenie #{z.ZlecenieId}: {(z.Opis?.Length > 0 ? z.Opis.Substring(0, Math.Min(50, z.Opis.Length)) + "..." : "(brak opisu)")} " +
                     $"[Status: {z.Status}]");
@@ -73,7 +73,7 @@ namespace KonsolaTestowa
 
             StatusZlecenia statusDoFiltrowania = StatusZlecenia.WTrakcie;
             Console.WriteLine($"Zlecenia o statusie '{statusDoFiltrowania}':");
-            var zleceniaWgStatusu = serwisZlecenie.PobierzZleceniaWgStatusu(statusDoFiltrowania).ToList();
+            var zleceniaWgStatusu = (await serwisZlecenie.PobierzZleceniaWgStatusu(statusDoFiltrowania)).ToList();
             if (zleceniaWgStatusu.Any())
             {
                 foreach (var z in zleceniaWgStatusu)
@@ -92,8 +92,8 @@ namespace KonsolaTestowa
                 var przykladowyUzytkownik = uzytkownicy.First();
                 Console.WriteLine($"\nZlecenia użytkownika '{przykladowyUzytkownik.Nazwa}' jako zleceniodawcy:");
 
-                var zleceniaUzytkownika = serwisZlecenie.PobierzZleceniaUzytkownika(
-                    przykladowyUzytkownik.UzytkownikId, true).ToList();
+                var zleceniaUzytkownika = (await serwisZlecenie.PobierzZleceniaUzytkownika(
+                    przykladowyUzytkownik.UzytkownikId, true)).ToList();
 
                 if (zleceniaUzytkownika.Any())
                 {
@@ -108,8 +108,8 @@ namespace KonsolaTestowa
                 }
 
                 Console.WriteLine($"\nZlecenia użytkownika '{przykladowyUzytkownik.Nazwa}' jako wykonawcy:");
-                zleceniaUzytkownika = serwisZlecenie.PobierzZleceniaUzytkownika(
-                    przykladowyUzytkownik.UzytkownikId, false).ToList();
+                zleceniaUzytkownika = (await serwisZlecenie.PobierzZleceniaUzytkownika(
+                    przykladowyUzytkownik.UzytkownikId, false)).ToList();
 
                 if (zleceniaUzytkownika.Any())
                 {
@@ -246,9 +246,9 @@ namespace KonsolaTestowa
                 }
             }
 
-            if (repoZlecenie.PobierzWszystkie().Any())
+            if ((await repoZlecenie.PobierzWszystkie()).Any())
             {
-                var przykladoweZlecenie = repoZlecenie.PobierzWszystkie().First();
+                var przykladoweZlecenie = (await repoZlecenie.PobierzWszystkie()).First();
                 Console.WriteLine($"\nWiadomości dotyczące zlecenia #{przykladoweZlecenie.ZlecenieId}:");
 
                 var wiadomosciZlecenia = serwisWiadomosc.PobierzWiadomosciPoZleceniu(przykladoweZlecenie.ZlecenieId).ToList();
@@ -266,11 +266,11 @@ namespace KonsolaTestowa
                 }
             }
 
-            if (uzytkownicy.Count >= 2 && repoZlecenie.PobierzWszystkie().Any())
+            if (uzytkownicy.Count >= 2 && (await repoZlecenie.PobierzWszystkie()).Any())
             {
                 var nadawca = uzytkownicy.First();
                 var adresat = uzytkownicy.Skip(1).First();
-                var zlecenie = repoZlecenie.PobierzWszystkie().First();
+                var zlecenie = (await repoZlecenie.PobierzWszystkie()).First();
 
                 Console.WriteLine($"\nWysyłanie testowej wiadomości od {nadawca.Nazwa} do {adresat.Nazwa} dotyczącej zlecenia #{zlecenie.ZlecenieId}...");
                 

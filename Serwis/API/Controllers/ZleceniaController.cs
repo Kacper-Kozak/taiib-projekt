@@ -21,35 +21,35 @@ namespace API.Controllers
 
         // GET: api/zlecenia
         [HttpGet]
-        public ActionResult<IEnumerable<Zlecenie>> GetWszystkie()
+        public async Task<ActionResult<IEnumerable<Zlecenie>>> GetWszystkie()
         {
-            var zlecenia = zleceniaService.PobierzPosortowaneZlecenia();
+            var zlecenia = await zleceniaService.PobierzPosortowaneZlecenia();
             return Ok(zlecenia);
         }
 
         // GET: api/zlecenia/liczba
         [HttpGet("liczba")]
-        public ActionResult<int> GetLiczbaZlecen()
+        public async Task<ActionResult<int>> GetLiczbaZlecen()
         {
-            var liczba = zleceniaService.PoliczZlecenia();
+            var liczba = await zleceniaService.PoliczZlecenia();
             return Ok(liczba);
         }
 
         // GET: api/zlecenia/status?status=Nowe
         [HttpGet("status")]
-        public ActionResult<IEnumerable<Zlecenie>> GetZleceniaWgStatusu([FromQuery] StatusZlecenia status)
+        public async Task<ActionResult<IEnumerable<Zlecenie>>> GetZleceniaWgStatusu([FromQuery] StatusZlecenia status)
         {
-            var zlecenia = zleceniaService.PobierzZleceniaWgStatusu(status);
+            var zlecenia = await zleceniaService.PobierzZleceniaWgStatusu(status);
             return Ok(zlecenia);
         }
 
         // GET: api/zlecenia/uzytkownik?uzytkownikId=5&jakoZleceniodawca=true
         [HttpGet("uzytkownik")]
-        public ActionResult<IEnumerable<Zlecenie>> GetZleceniaUzytkownika(
+        public async Task<ActionResult<IEnumerable<Zlecenie>>> GetZleceniaUzytkownika(
             [FromQuery] int uzytkownikId,
             [FromQuery] bool jakoZleceniodawca)
         {
-            var zlecenia = zleceniaService.PobierzZleceniaUzytkownika(uzytkownikId, jakoZleceniodawca);
+            var zlecenia = await zleceniaService.PobierzZleceniaUzytkownika(uzytkownikId, jakoZleceniodawca);
             return Ok(zlecenia);
         }
 
@@ -58,16 +58,16 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<Zlecenie> DodajZlecenie([FromBody] ZlecenieDTO zlecenieDTO)
+        public async Task<ActionResult<Zlecenie>> DodajZlecenie([FromBody] ZlecenieDTO zlecenieDTO)
         {
             if (zlecenieDTO == null)
                 return BadRequest("Zlecenie nie może być puste");
 
-            var wykonawca = uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
+            var wykonawca = await uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
             if (wykonawca == null)
                 return NotFound("Wykonawca o takim id nie istnieje");
 
-            var zleceniodawca = uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
+            var zleceniodawca = await uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
             if (zleceniodawca == null)
                 return NotFound("Zleceniodawca o takim id nie istnieje");
 
@@ -79,7 +79,7 @@ namespace API.Controllers
                 WykonawcaId = zlecenieDTO.WykonawcaId,
             };
 
-            zleceniaService.Dodaj(zlecenie);
+            await zleceniaService.Dodaj(zlecenie);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zlecenie.ZlecenieId }, zlecenie);
         }
 
@@ -88,20 +88,20 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult AktualizujZlecenie(int id, [FromBody] ZlecenieDTO zlecenieDTO)
+        public async Task<IActionResult> AktualizujZlecenie(int id, [FromBody] ZlecenieDTO zlecenieDTO)
         {
             if(zlecenieDTO == null)
                 return BadRequest("Zlecenie nie może być puste");
 
-            var istniejacy = zleceniaService.PobierzZleceniePoId(id);
+            var istniejacy = await zleceniaService.PobierzZleceniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
-            var wykonawca = uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
+            var wykonawca = await uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
             if (wykonawca == null)
                 return NotFound("Wykonawca o takim id nie istnieje");
 
-            var zleceniodawca = uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
+            var zleceniodawca = await uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
             if (zleceniodawca == null)
                 return NotFound("Zleceniodawca o takim id nie istnieje");
 
@@ -110,7 +110,7 @@ namespace API.Controllers
             istniejacy.ZleceniodawcaId = zlecenieDTO.ZleceniodawcaId;
             istniejacy.WykonawcaId = zlecenieDTO.WykonawcaId;
 
-            zleceniaService.Aktualizuj(istniejacy);
+            await zleceniaService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -118,13 +118,13 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult UsunZlecenie(int id)
+        public async Task<IActionResult> UsunZlecenie(int id)
         {
-            var istniejacy = zleceniaService.PobierzZleceniePoId(id);
+            var istniejacy = await zleceniaService.PobierzZleceniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
-            zleceniaService.Usun(id);
+            await zleceniaService.Usun(id);
             return NoContent();
         }
     }

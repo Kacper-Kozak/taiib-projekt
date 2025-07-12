@@ -15,37 +15,41 @@ namespace DAL
 
         public ZlecenieRepository(DbSerwis db) => this.db = db;
 
-        public IQueryable<Zlecenie> PobierzWszystkie() => db.Zlecenia
-            .Include(z => z.Zleceniodawca)
-            .Include(z => z.Wykonawca)
-            .Include(z => z.Sprzety);
+        public async Task<IEnumerable<Zlecenie>> PobierzWszystkie() =>
+            await db.Zlecenia
+                .Include(z => z.Zleceniodawca)
+                .Include(z => z.Wykonawca)
+                .Include(z => z.Sprzety)
+                .ToListAsync();
 
-        public Zlecenie PobierzPoId(int id) => db.Zlecenia
-            .Include(z => z.Zleceniodawca)
-            .Include(z => z.Wykonawca)
-            .Include(z => z.Sprzety)
-            .Include(z => z.Wiadomosci)
-            .FirstOrDefault(z => z.ZlecenieId == id);
+        public async Task<Zlecenie> PobierzPoId(int id) =>
+            await db.Zlecenia
+                .Include(z => z.Zleceniodawca)
+                .Include(z => z.Wykonawca)
+                .Include(z => z.Sprzety)
+                .Include(z => z.Wiadomosci)
+                .FirstOrDefaultAsync(z => z.ZlecenieId == id);
 
-        public void Dodaj(Zlecenie zlecenie)
+        public async Task Dodaj(Zlecenie zlecenie)
         {
             if (zlecenie == null) throw new ArgumentNullException(nameof(zlecenie));
-            db.Zlecenia.Add(zlecenie);
+            await db.Zlecenia.AddAsync(zlecenie);
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            var zlecenie = db.Zlecenia.Find(id);
+            var zlecenie = await db.Zlecenia.FindAsync(id);
             if (zlecenie != null) db.Zlecenia.Remove(zlecenie);
         }
 
-        public void Aktualizuj(Zlecenie zlecenie)
+        public Task Aktualizuj(Zlecenie zlecenie)
         {
             if (zlecenie == null) throw new ArgumentNullException(nameof(zlecenie));
             db.Entry(zlecenie).State = EntityState.Modified;
+            return Task.CompletedTask;
         }
 
-        public void Zapisz() => db.SaveChanges();
+        public async Task Zapisz() => await db.SaveChangesAsync();
 
         public void Dispose() => db.Dispose();
     }
