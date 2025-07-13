@@ -20,7 +20,7 @@ namespace Model
         public StatusZlecenia Status { get; set; }
 
         public int ZleceniodawcaId { get; set; }
-        public int WykonawcaId { get; set; }
+        public int? WykonawcaId { get; set; }
 
         public Uzytkownik Zleceniodawca { get; set; }
         public Uzytkownik Wykonawca { get; set; }

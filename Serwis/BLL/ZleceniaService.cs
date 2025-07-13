@@ -53,11 +53,10 @@ namespace BLL
             return Task.CompletedTask;
         }
 
-        public Task Usun(int id)
+        public async Task Usun(int id)
         {
-            repo.Usun(id);
-            repo.Zapisz();
-            return Task.CompletedTask;
+            await repo.Usun(id);
+            await repo.Zapisz();
         }
 
         public Task Aktualizuj(Zlecenie zlecenie)

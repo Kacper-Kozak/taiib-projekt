@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace API.DTO
 {
-    public class ZlecenieDTO
+    public class ZleceniePutDTO
     {
         [Required]
         [MaxLength(1000)]

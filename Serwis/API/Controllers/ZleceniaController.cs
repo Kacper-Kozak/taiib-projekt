@@ -58,25 +58,21 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<Zlecenie>> DodajZlecenie([FromBody] ZlecenieDTO zlecenieDTO)
+        public async Task<ActionResult<Zlecenie>> DodajZlecenie([FromBody] ZleceniePostDTO zleceniePostDTO)
         {
-            if (zlecenieDTO == null)
+            if (zleceniePostDTO == null)
                 return BadRequest("Zlecenie nie może być puste");
 
-            var wykonawca = await uzytkownicyService.PobierzPoId(zlecenieDTO.WykonawcaId);
-            if (wykonawca == null)
-                return NotFound("Wykonawca o takim id nie istnieje");
-
-            var zleceniodawca = await uzytkownicyService.PobierzPoId(zlecenieDTO.ZleceniodawcaId);
+            var zleceniodawca = await uzytkownicyService.PobierzPoId(zleceniePostDTO.ZleceniodawcaId);
             if (zleceniodawca == null)
                 return NotFound("Zleceniodawca o takim id nie istnieje");
 
             var zlecenie = new Zlecenie
             {
-                Opis = zlecenieDTO.Opis,
-                Status = zlecenieDTO.Status,
-                ZleceniodawcaId = zlecenieDTO.ZleceniodawcaId,
-                WykonawcaId = zlecenieDTO.WykonawcaId,
+                Opis = zleceniePostDTO.Opis,
+                Status = zleceniePostDTO.Status,
+                ZleceniodawcaId = zleceniePostDTO.ZleceniodawcaId,
+                WykonawcaId = zleceniePostDTO.WykonawcaId,
             };
 
             await zleceniaService.Dodaj(zlecenie);
@@ -88,7 +84,7 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AktualizujZlecenie(int id, [FromBody] ZlecenieDTO zlecenieDTO)
+        public async Task<IActionResult> AktualizujZlecenie(int id, [FromBody] ZleceniePutDTO zlecenieDTO)
         {
             if(zlecenieDTO == null)
                 return BadRequest("Zlecenie nie może być puste");
