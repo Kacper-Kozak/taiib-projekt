@@ -1,4 +1,5 @@
 ﻿using API.Controllers;
+using DAL.DTOs;
 using IBLL;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -59,7 +60,49 @@ namespace UnitTesting.ControllerTests
         {
             throw new NotImplementedException();
         }
+
+        Task<IEnumerable<Zlecenie>> IZleceniaService.PobierzPosortowaneZlecenia()
+        {
+            throw new NotImplementedException();
+        }
+
+        Task<IEnumerable<Zlecenie>> IZleceniaService.PobierzZleceniaWgStatusu(StatusZlecenia status)
+        {
+            throw new NotImplementedException();
+        }
+
+        Task<IEnumerable<Zlecenie>> IZleceniaService.PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
+        {
+            throw new NotImplementedException();
+        }
+
+        Task<Zlecenie> IZleceniaService.PobierzZleceniePoId(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        Task<int> IZleceniaService.PoliczZlecenia()
+        {
+            throw new NotImplementedException();
+        }
+
+        Task IZleceniaService.Dodaj(Zlecenie zlecenie)
+        {
+            throw new NotImplementedException();
+        }
+
+        Task IZleceniaService.Usun(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        Task IZleceniaService.Aktualizuj(Zlecenie zlecenie)
+        {
+            throw new NotImplementedException();
+        }
     }
+
+   
 
 
 
@@ -68,8 +111,9 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public void Pobieranie_Wszystkich_Zlecen()
         {
+            var ur = new FakeUzytkownicyService();
             var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc);
+            var ctrl = new ZleceniaController(svc, ur);
 
             var result = ctrl.GetWszystkie();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
@@ -81,8 +125,9 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public void GetLiczbaZlecen_ReturnsCount()
         {
+            var ur = new FakeUzytkownicyService();
             var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc);
+            var ctrl = new ZleceniaController(svc, ur);
 
             var result = ctrl.GetLiczbaZlecen();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
@@ -92,8 +137,9 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public void GetZleceniaWgStatusu_FiltersByStatus()
         {
+            var ur = new FakeUzytkownicyService();
             var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc);
+            var ctrl = new ZleceniaController(svc, ur);
 
             var result = ctrl.GetZleceniaWgStatusu(StatusZlecenia.Nowe);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
@@ -107,8 +153,9 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public void GetZleceniaUzytkownika_AsZleceniodawca_FiltersCorrectly()
         {
+            var ur = new FakeUzytkownicyService();
             var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc);
+            var ctrl = new ZleceniaController(svc, ur);
 
             var result = ctrl.GetZleceniaUzytkownika(10, true);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
@@ -122,8 +169,9 @@ namespace UnitTesting.ControllerTests
         [Fact]
         public void GetZleceniaUzytkownika_AsWykonawca_FiltersCorrectly()
         {
+            var ur = new FakeUzytkownicyService();
             var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc);
+            var ctrl = new ZleceniaController(svc, ur);
 
             var result = ctrl.GetZleceniaUzytkownika(20, false);
             var ok = Assert.IsType<OkObjectResult>(result.Result);

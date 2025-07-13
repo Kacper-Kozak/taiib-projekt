@@ -1,4 +1,5 @@
 ﻿using API.Controllers;
+using DAL.DTOs;
 using IBLL;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -64,14 +65,107 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public int PoliczWiadomosci() => wiadomomosci.Count;
 }
 
+public class FakeUzytkownicyService : IUzytkownicyService
+{
+    public void Aktualizuj(Uzytkownik uzytkownik)
+    {
+        throw new NotImplementedException();
+    }
 
-    public class WiadomosciControllerTesty
+    public void Dodaj(Uzytkownik uzytkownik)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<string> LoginAsync(LoginFormDTO loginFormDTO)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Uzytkownik?> PobierzPoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Uzytkownik>> PobierzPosortowanychUzytkownikow()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Uzytkownik>> PobierzWszystkich()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> PoliczUzytkownikow()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> SprawdzHaslo(int id, string haslo)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Usun(int id)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+public class FakeIZleceniaService : IZleceniaService
+{
+    public Task Aktualizuj(Zlecenie zlecenie)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Dodaj(Zlecenie zlecenie)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Zlecenie> PobierzZleceniePoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> PoliczZlecenia()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Usun(int id)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+
+public class WiadomosciControllerTesty
     {
     [Fact]
     public void Pobieranie_wszystkich_wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
 
         var result = ctrl.GetWszystkie();
 
@@ -84,7 +178,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Pobierz_wiadomosc_po_Id()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
 
         var result = ctrl.GetPoId(1);
 
@@ -97,7 +194,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Pobieranie_nie_istniejącej_wiadomosci_ID()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
 
         var result = ctrl.GetPoId(999);
 
@@ -108,7 +208,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Tworzenie_Nowej_Wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
         var newMsg = new Wiadomosc { Tresc = "Test", NadawcaId = 1, AdresatId = 2, ZlecenieId = 3, DataWyslania = DateTime.Today};
 
         var result = ctrl.Post(newMsg);
@@ -124,7 +227,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Aktualizacja_niepasujace_ID()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
         var msg = new Wiadomosc { WiadomoscId = 1 };
 
         var result = ctrl.Put(2, msg);
@@ -136,7 +242,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Poprawna_aktualizacja_wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
         var existing = svc.PobierzWszystkieWiadomosci().First();
         existing.Tresc = "Nowa tresc";
 
@@ -150,7 +259,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Usuniecie_wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
 
         var result = ctrl.Delete(1);
 
@@ -162,7 +274,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Wysylanie_wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
 
         var result = ctrl.Wyslij(1, 2, 3, "bajo jajo");
 
@@ -174,7 +289,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Wysylanie_pustej_wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
 
         var result = ctrl.Wyslij(1, 2, 3, "");
 
@@ -186,7 +304,10 @@ public class FakeWiadomosciWSerwisie : IWiadomosciService
     public void Pobieranie_liczbty_wiadomosci()
     {
         var svc = new FakeWiadomosciWSerwisie();
-        var ctrl = new WiadomosciController(svc);
+        var uzytkownicySvc = new FakeUzytkownicyService();
+        var zleceniaSvc = new FakeIZleceniaService();
+        var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
+
 
         var result = ctrl.GetLiczba();
 

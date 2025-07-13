@@ -162,6 +162,48 @@ public class FakeZarzadzanieZamowieniamiNullValues : IZamowieniaService
         throw new NotImplementedException();
     }
 }
+public class FakeZasobyService : IZasobyService
+{
+    public void Aktualizuj(Zasob zasob)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Dodaj(Zasob zasob)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Zasob PobierzZasobPoId(int zasobId)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy)
+    {
+        throw new NotImplementedException();
+    }
+
+    public int PoliczZasoby()
+    {
+        throw new NotImplementedException();
+    }
+
+    public int SumarycznaIloscZasobow()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Usun(int id)
+    {
+        throw new NotImplementedException();
+    }
+}
 
 public class ZamowieniaControllerTests
 {
@@ -169,7 +211,8 @@ public class ZamowieniaControllerTests
     public void Pobieranie_wszystkich_zamowien()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -180,7 +223,8 @@ public class ZamowieniaControllerTests
     public void GetLiczbaZamowien_ZwracaPoprawnaLiczbe()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
@@ -190,8 +234,9 @@ public class ZamowieniaControllerTests
     [Fact]
     public void Pobieranie_wszystkich_zamowien_pusta_lista()
     {
-        var fakeSerwis = new FakeZarzadzanieZamowieniamiEmptyList();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeSerwis = new FakeZarzadzanieZamowieniami();
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -201,8 +246,9 @@ public class ZamowieniaControllerTests
     [Fact]
     public void GetLiczbaZamowien_pusta_lista()
     {
-        var fakeSerwis = new FakeZarzadzanieZamowieniamiEmptyList();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeSerwis = new FakeZarzadzanieZamowieniami();
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
@@ -212,8 +258,9 @@ public class ZamowieniaControllerTests
     [Fact]
     public void Pobieranie_wszystkich_zamowien_jeden_element()
     {
-        var fakeSerwis = new FakeZarzadzanieZamowieniamiSingleItem();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeSerwis = new FakeZarzadzanieZamowieniami();
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -224,8 +271,9 @@ public class ZamowieniaControllerTests
     [Fact]
     public void GetLiczbaZamowien_jeden_element()
     {
-        var fakeSerwis = new FakeZarzadzanieZamowieniamiSingleItem();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeSerwis = new FakeZarzadzanieZamowieniami();
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
@@ -236,7 +284,8 @@ public class ZamowieniaControllerTests
     public void GetSortPoDacieMalejaco_zwraca_posortowane_zamowienia()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetSortPoDacieMalejaco(DateTime.Now);
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -247,7 +296,8 @@ public class ZamowieniaControllerTests
     public void GetSortPoDacieRosnaco_zwraca_posortowane_zamowienia()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetSortPoDacieRosnaco(DateTime.Now);
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -258,7 +308,8 @@ public class ZamowieniaControllerTests
     public void GetWgDaty_zwraca_zamowienia_z_konkretnej_daty()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetWgDaty(new DateTime(2024, 1, 1));
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -269,7 +320,8 @@ public class ZamowieniaControllerTests
     public void GetWgDaty_brak_zamowien_z_konkretnej_daty()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetWgDaty(new DateTime(2025, 1, 1));
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -279,8 +331,9 @@ public class ZamowieniaControllerTests
     [Fact]
     public void Pobieranie_wszystkich_zamowien_ekstremalne_wartosci()
     {
-        var fakeSerwis = new FakeZarzadzanieZamowieniamiNullValues();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeSerwis = new FakeZarzadzanieZamowieniami();
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
@@ -290,8 +343,9 @@ public class ZamowieniaControllerTests
     [Fact]
     public void GetLiczbaZamowien_ekstremalne_wartosci()
     {
-        var fakeSerwis = new FakeZarzadzanieZamowieniamiNullValues();
-        var controller = new ZamowieniaController(fakeSerwis);
+        var fakeSerwis = new FakeZarzadzanieZamowieniami();
+        var fakeZasobyService = new FakeZasobyService();
+        var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
         var result = controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);

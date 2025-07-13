@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Route, RouterLink } from '@angular/router';
+import { TokenService } from '../../../Serwisy/token.service';
 
 @Component({
   selector: 'app-home',
@@ -12,11 +13,29 @@ export class HomeComponent {
   title = 'Frontend';
   czyKlient: boolean = false;
   czyPracownik: boolean = false;
+  isLoggedIn: boolean = false;
+  userName: string | null = null;
 
+  constructor(
+    private tokenService: TokenService,
+  ) {}
 
-ngOnInit(): void {
-    // Tymczasowe przypisanie ról, docelowo można pobierać z AuthService
-    this.czyKlient = true;     
-    this.czyPracownik = true; 
+  ngOnInit(): void {
+    this.isLoggedIn = this.tokenService.isLoggedIn();
+    
+    if (this.isLoggedIn) {
+      this.czyKlient = this.tokenService.isClient();
+      this.czyPracownik = this.tokenService.isEmployee();
+      this.userName = this.tokenService.getUserName();
+      
+      console.log('Zalogowany użytkownik:', this.userName);
+    } else {
+
+    }
+  }
+
+  logout(): void {
+    this.tokenService.setToken(null);
+
   }
 }

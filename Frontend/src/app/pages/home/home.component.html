@@ -21,7 +21,7 @@
   <!-- Sekcja dla pracownika -->
   <div *ngIf="czyPracownik" class="sekcja-pracownik">
     <h2>Dla pracowników</h2>
-    <button class="btn">Zlecenia</button>
+    <button class="btn" [routerLink]="['/zlecenia']">Moje zlecenia</button>
     <button class="btn" [routerLink]="['/zasoby']">Magazyn</button>
     <button class="btn" [routerLink]="['/zamowienia']">Zamówienia</button>
   </div>

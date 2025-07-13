@@ -6,6 +6,7 @@ using Model;
 using API;
 using API.Controllers;
 using Microsoft.AspNetCore.Mvc;
+
 namespace UnitTesting.ControllerTests;
 
 public class FakeZarzadzanieSprzetem : ISprzetService
@@ -159,13 +160,57 @@ public class FakeZarzadzanieSprzetNullValues : ISprzetService
     }
 }
 
+public class FakeZleceniaService : IZleceniaService
+{
+    public Task Aktualizuj(Zlecenie zlecenie)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Dodaj(Zlecenie zlecenie)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Zlecenie> PobierzZleceniePoId(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> PoliczZlecenia()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Usun(int id)
+    {
+        throw new NotImplementedException();
+    }
+}
+
 public class SprzetControllerTests
 {
     [Fact]
     public void Pobranie_Wszystkiego()
     {
+        var zlecenie = new FakeZleceniaService();
         var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService);
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetWszystko();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         Assert.NotNull(okResult.Value);
@@ -177,8 +222,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Liczby_Sprzetow()
     {
+        var zlecenie = new FakeZleceniaService();
         var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService);
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetLiczbaSprzetow();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var count = Assert.IsType<int>(okResult.Value);
@@ -188,8 +234,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Wszystkiego_Pusta_Lista()
     {
-        var fakeService = new FakeZarzadzanieSprzetEmptyList();
-        var controller = new SprzetController(fakeService);
+        var zlecenie = new FakeZleceniaService();
+        var fakeService = new FakeZarzadzanieSprzetem();
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetWszystko();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         Assert.NotNull(okResult.Value);
@@ -200,8 +247,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Liczby_Sprzetow_Pusta_Lista()
     {
-        var fakeService = new FakeZarzadzanieSprzetEmptyList();
-        var controller = new SprzetController(fakeService);
+        var zlecenie = new FakeZleceniaService();
+        var fakeService = new FakeZarzadzanieSprzetem();
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetLiczbaSprzetow();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var count = Assert.IsType<int>(okResult.Value);
@@ -211,8 +259,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Wszystkiego_Jeden_Element()
     {
-        var fakeService = new FakeZarzadzanieSprzetSingleItem();
-        var controller = new SprzetController(fakeService);
+        var zlecenie = new FakeZleceniaService();
+        var fakeService = new FakeZarzadzanieSprzetem();
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetWszystko();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         Assert.NotNull(okResult.Value);
@@ -224,8 +273,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Liczby_Sprzetow_Jeden_Element()
     {
-        var fakeService = new FakeZarzadzanieSprzetSingleItem();
-        var controller = new SprzetController(fakeService);
+        var zlecenie = new FakeZleceniaService();
+        var fakeService = new FakeZarzadzanieSprzetem();
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetLiczbaSprzetow();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var count = Assert.IsType<int>(okResult.Value);
@@ -235,8 +285,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Wszystkiego_Null_I_Puste_Wartosci()
     {
-        var fakeService = new FakeZarzadzanieSprzetNullValues();
-        var controller = new SprzetController(fakeService);
+        var zlecenie = new FakeZleceniaService();
+        var fakeService = new FakeZarzadzanieSprzetem();
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetWszystko();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         Assert.NotNull(okResult.Value);
@@ -247,8 +298,9 @@ public class SprzetControllerTests
     [Fact]
     public void Pobranie_Liczby_Sprzetow_Null_I_Puste_Wartosci()
     {
-        var fakeService = new FakeZarzadzanieSprzetNullValues();
-        var controller = new SprzetController(fakeService);
+        var zlecenie = new FakeZleceniaService();
+        var fakeService = new FakeZarzadzanieSprzetem();
+        var controller = new SprzetController(fakeService, zlecenie);
         var result = controller.GetLiczbaSprzetow();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var count = Assert.IsType<int>(okResult.Value);
