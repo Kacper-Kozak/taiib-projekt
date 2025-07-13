@@ -74,6 +74,7 @@ namespace BLL
                 var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]);
 
                 Claim[] claims = [
+                    new(ClaimTypes.NameIdentifier, user.UzytkownikId.ToString()),
                     new(ClaimTypes.Name, user.Nazwa),
                     new(ClaimTypes.Role, user.Rola.ToString())
                 ];
