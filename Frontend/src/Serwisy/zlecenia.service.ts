@@ -4,11 +4,13 @@ import { Observable } from 'rxjs';
 import { Zlecenie } from '../Model/zlecenie';
 import { StatusZlecenia } from '../Model/status-zlecenia';
 import { ZleceniePostDTO } from '../Model/zleceniePostDTO';
+import { environment } from '../environments/environment';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ZleceniaService {
-  private apiUrl = 'http://localhost:5219/api/zlecenia';
+  private apiUrl = `${environment.baseUrl}/api/zlecenia`;
   private readonly http = inject(HttpClient);
 
   constructor() {}
