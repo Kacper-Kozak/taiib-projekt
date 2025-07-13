@@ -46,11 +46,10 @@ namespace BLL
             return zlecenia.Count();
         }
 
-        public Task Dodaj(Zlecenie zlecenie)
+        public async Task Dodaj(Zlecenie zlecenie)
         {
-            repo.Dodaj(zlecenie);
-            repo.Zapisz();
-            return Task.CompletedTask;
+            await repo.Dodaj(zlecenie);
+            await repo.Zapisz();
         }
 
         public async Task Usun(int id)
@@ -59,11 +58,10 @@ namespace BLL
             await repo.Zapisz();
         }
 
-        public Task Aktualizuj(Zlecenie zlecenie)
+        public async Task Aktualizuj(Zlecenie zlecenie)
         {
-            repo.Aktualizuj(zlecenie);
-            repo.Zapisz();
-            return Task.CompletedTask;
+            await repo.Aktualizuj(zlecenie);
+            await repo.Zapisz();
         }
     }
 }

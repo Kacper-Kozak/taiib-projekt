@@ -190,7 +190,7 @@ namespace DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("int");
 
-                    b.Property<int>("WykonawcaId")
+                    b.Property<int?>("WykonawcaId")
                         .HasColumnType("int");
 
                     b.Property<int>("ZleceniodawcaId")
@@ -274,8 +274,7 @@ namespace DAL.Migrations
                     b.HasOne("Model.Uzytkownik", "Wykonawca")
                         .WithMany("ZleceniaWykonawcy")
                         .HasForeignKey("WykonawcaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Model.Uzytkownik", "Zleceniodawca")
                         .WithMany("ZleceniaZleceniodawcy")
