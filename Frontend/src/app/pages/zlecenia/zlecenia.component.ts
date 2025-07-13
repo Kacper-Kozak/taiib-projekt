@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Zlecenie } from '../Model/zlecenie';
-import { ZleceniaService } from '../Serwisy/zlecenia.service';
+import { Zlecenie } from '../../../Model/zlecenie';
+import { ZleceniaService } from '../../../Serwisy/zlecenia.service';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 

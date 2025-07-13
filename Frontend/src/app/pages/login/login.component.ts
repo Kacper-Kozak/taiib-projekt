@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { UzytkownikService } from '../../Serwisy/uzytkownik.service';
+import { UzytkownikService } from '../../../Serwisy/uzytkownik.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
@@ -39,7 +39,7 @@ export class LoginComponent {
         
           let errorMsg = '';
           if (res.status == 0) {
-            errorMsg = 'Nie uda³o siê po³¹czyæ z serwerem';
+            errorMsg = 'Nie udaï¿½o siï¿½ poï¿½ï¿½czyï¿½ z serwerem';
           } else {
             errorMsg = res.statusText;
           }

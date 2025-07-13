@@ -3,19 +3,20 @@ import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { Zalogowany } from '../Model/zalogowany.model';
 import { TokenService } from './token.service';
+import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UzytkownikService {
 
-  url: string = "http://localhost:5219";
+  private apiUrl = `${environment.baseUrl}/api/uzytkownicy`;
 
   constructor(private http: HttpClient, private tokenService: TokenService) {}
 
   login(nazwa: string, haslo: string): Observable<HttpResponse<Zalogowany>> {
     let body = { nazwa, haslo }
-    return this.http.post<Zalogowany>(`${this.url}/api/uzytkownicy/login`, 
+    return this.http.post<Zalogowany>(`${this.apiUrl}/login`, 
       body,
       {
         headers: { 'Content-Type': "application/json" },

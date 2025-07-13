@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Zasob } from '../../Model/zasob';
-import { ZasobyService } from '../zasoby.service';
+import { Zasob } from '../../../Model/zasob';
 import { finalize } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { ZasobyService } from '../../../Serwisy/zasoby.service';
 @Component({
   selector: 'app-zasoby',
   imports: [FormsModule, CommonModule],
@@ -29,7 +29,7 @@ export class ZasobyComponent implements OnInit {
   loadAll(): void {
     this.isLoading = true;
     this.errorMsg = null;
-    this.zasobyService.pobierzWszystkie()
+    this.zasobyService.getWszystkie()
       .pipe(finalize(() => this.isLoading = false))
       .subscribe({
         next: data => this.zasoby = data,
@@ -46,7 +46,7 @@ export class ZasobyComponent implements OnInit {
     } else {
       this.isLoading = true;
       this.errorMsg = null;
-      this.zasobyService.pobierzPonizejStanu(this.minimalnyStanFilter)
+      this.zasobyService.getPonizejStanu(this.minimalnyStanFilter)
         .pipe(finalize(() => this.isLoading = false))
         .subscribe({
           next: data => this.zasoby = data,
@@ -59,11 +59,11 @@ export class ZasobyComponent implements OnInit {
   }
 
   loadStats(): void {
-    this.zasobyService.pobierzLiczbeTypow().subscribe({
+    this.zasobyService.getLiczbaTypow().subscribe({
       next: n => this.liczbaTypow = n,
       error: err => console.error('Blad pobierania liczby typow zasobow', err)
     });
-    this.zasobyService.pobierzSumeIlosci().subscribe({
+    this.zasobyService.getSumarycznaIlosc().subscribe({
       next: s => this.sumaIlosci = s,
       error: err => console.error('Blad pobierania sumy ilosci zasobow', err)
     });

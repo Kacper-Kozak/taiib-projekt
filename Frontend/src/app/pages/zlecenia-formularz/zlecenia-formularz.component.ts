@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
-import { ZleceniaService } from '../Serwisy/zlecenia.service';
-import { ZleceniePostDTO } from '../Model/zleceniePostDTO';
 import { CommonModule } from '@angular/common';
+import { ZleceniaService } from '../../../Serwisy/zlecenia.service';
+import { ZleceniePostDTO } from '../../../Model/zleceniePostDTO';
 
 @Component({
   selector: 'app-zlecenia-formularz',

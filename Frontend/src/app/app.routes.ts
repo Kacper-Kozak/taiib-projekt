@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { ZasobyComponent } from '../Zasoby/zasoby/zasoby.component';
-import { HomeComponent } from './home/home.component';
-import { LoginComponent } from './login/login.component';
-import { ZleceniaComponent } from '../zlecenia/zlecenia.component';
-import { ZleceniaFormularzComponent } from '../zlecenia-formularz/zlecenia-formularz.component';
+import { ZasobyComponent } from './pages/zasoby/zasoby.component';
+import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component';
+import { ZleceniaComponent } from './pages/zlecenia/zlecenia.component';
+import { ZleceniaFormularzComponent } from './pages/zlecenia-formularz/zlecenia-formularz.component';
 
 export const routes: Routes = [
   { 
