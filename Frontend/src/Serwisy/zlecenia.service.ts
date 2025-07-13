@@ -33,13 +33,12 @@ export class ZleceniaService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  aktualizujZlecenie(id: number, zlecenie: ZleceniePostDTO): Observable<HttpResponse<void>> {
-    return this.http.put<void>(`${this.apiUrl}/${id}`, zlecenie, { headers: { 'Content-Type': "application/json" }, observe: 'response' });
+  aktualizujZlecenie(id: number, zlecenie: ZleceniePostDTO): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${id}`, zlecenie);
   }
 
   dodajZlecenie(zlecenie: ZleceniePostDTO): Observable<any> {
-    console.log(JSON.stringify(zlecenie))
-    return this.http.post(`${this.apiUrl}`, JSON.stringify(zlecenie), { headers: { 'Content-Type': "application/json" }, observe: 'response' });
+    return this.http.post(`${this.apiUrl}`, zlecenie);
   }
 
 }
