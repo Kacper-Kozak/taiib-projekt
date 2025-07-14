@@ -23,6 +23,10 @@ export class ZleceniaService {
     return this.http.get<number>(`${this.apiUrl}/liczba`);
   }
 
+  getZleceniePoId(id: number): Observable<Zlecenie> {
+  return this.http.get<Zlecenie>(`${this.apiUrl}/${id}`); //?
+  }
+
   getZleceniaWgStatusu(status: StatusZlecenia): Observable<Zlecenie[]> {
     return this.http.get<Zlecenie[]>(`${this.apiUrl}/status?status=${status.toString()}`);
   }
