@@ -1,0 +1,30 @@
+<div class="chat-container">
+  <h2>Chat dla zlecenia #{{ zlecenieId }}</h2>
+
+  <div class="messages">
+    <div *ngFor="let msg of wiadomosci" 
+         [ngClass]="{
+           'own-message': msg.nadawcaId === loggedInUserId, 
+           'other-message': msg.nadawcaId !== loggedInUserId
+         }">
+      <span class="message-meta">
+        <b>{{ getUserName(msg.nadawcaId) }}:</b> 
+        {{ msg.dataWyslania | date:'short' }}
+      </span>
+      <p>{{ msg.tresc }}</p>
+    </div>
+  </div>
+
+  <!-- JEŚLI BRAK WYKONAWCY -->
+  <div *ngIf="!canSend" class="waiting-info">
+    <em>Czekamy na przydzielenie wykonawcy. Możliwość wysyłania wiadomości pojawi się, gdy wykonawca zostanie przypisany.</em>
+  </div>
+
+  <!-- JEŚLI JEST WYKONAWCA -->
+  <div *ngIf="canSend" class="message-input">
+    <textarea [(ngModel)]="nowaWiadomosc"
+              rows="2"
+              placeholder="Wpisz wiadomość..."></textarea>
+    <button (click)="wyslijWiadomosc()">Wyślij</button>
+  </div>
+</div>

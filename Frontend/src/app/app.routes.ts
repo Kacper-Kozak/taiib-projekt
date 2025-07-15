@@ -5,6 +5,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { ZleceniaComponent } from './pages/zlecenia/zlecenia.component';
 import { ZleceniaFormularzComponent } from './pages/zlecenia-formularz/zlecenia-formularz.component';
 import { ZamowieniaComponent } from './pages/zamowienia/zamowienia.component';
+import { ZlecenieChatComponent } from './pages/zlecenie-chat/zlecenie-chat.component';
 
 export const routes: Routes = [
   { 
@@ -23,6 +24,10 @@ export const routes: Routes = [
   {
     path: 'zleceniaForm',
     component: ZleceniaFormularzComponent
+  },
+  {
+    path: 'wiadomosci/zlecenie/:id',
+    component: ZlecenieChatComponent
   },
   {
     path: 'zamowienia',

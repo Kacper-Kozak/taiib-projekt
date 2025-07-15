@@ -30,10 +30,6 @@ namespace API.Controllers
             return Ok(wiadomosci);
         }
 
-        //Można zamienić/dodać endpoint do szukania Wiadomości po nazwie użytkownika
-        //Wtedy URL wyglądałby tak: api/wiadomosci/Marek
-        //Trzeba by dodać metodę w repo/serwisie Wiadomości do szukania po nazwie
-        // i dać [HttpGet("{nadawca}")] w kontrolerze. Analogicznie do Adresata i Zlecenia
 
         // GET: api/wiadomosci/nadawca/1
         [HttpGet("nadawca/{nadawcaId}")]

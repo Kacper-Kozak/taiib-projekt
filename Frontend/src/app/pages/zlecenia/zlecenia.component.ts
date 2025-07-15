@@ -35,6 +35,7 @@ export class ZleceniaComponent implements OnInit {
   }
 
   przejdzDoChatu(zlecenieId: number): void {
+    console.log("Przechodzenie do chatu");
     this.router.navigate([`/wiadomosci/zlecenie/${zlecenieId}`]);
   }
 }

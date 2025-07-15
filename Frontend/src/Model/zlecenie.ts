@@ -3,5 +3,5 @@ export interface Zlecenie {
   opis: string;
   status: string;
   zleceniodawcaId: number;
-  wykonawcaId: number;
+  wykonawcaId: number | null;
 }

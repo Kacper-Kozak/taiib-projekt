@@ -15,13 +15,22 @@ constructor(private http: HttpClient) {}
   return this.http.get<Wiadomosc[]>(`${this.baseUrl}/zlecenie/${zlecenieId}`);
   }
 
-  sendMessage(nadawcaId: number, adresatId: number, zlecenieId: number, tresc: string): Observable<void> {
-  return this.http.post<void>(`${this.baseUrl}/wyslij?
-    nadawcaId=${nadawcaId}
-    &adresatId=${adresatId}
-    &zlecenieId=${zlecenieId}`,
-    tresc, { headers: { 'Content-Type': 'text/plain' }});
-  }
+sendMessage(wiadomosc: {
+  tresc: string;
+  nadawcaId: number;
+  adresatId: number;
+  zlecenieId: number;
+}): Observable<void> {
+  const body = {
+    tresc: wiadomosc.tresc,
+    dataWyslania: new Date(),
+    nadawcaId: wiadomosc.nadawcaId,
+    adresatId: wiadomosc.adresatId,
+    zlecenieId: wiadomosc.zlecenieId
+  };
+
+  return this.http.post<void>(`${this.baseUrl}`, body);
+}
 
   getMessagesBySender(nadawcaId: number): Observable<Wiadomosc[]> {
     return this.http.get<Wiadomosc[]>(`${this.baseUrl}/nadawca/${nadawcaId}`);

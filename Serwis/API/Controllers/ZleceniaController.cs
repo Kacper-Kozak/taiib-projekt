@@ -27,6 +27,18 @@ namespace API.Controllers
             return Ok(zlecenia);
         }
 
+        // GET: api/zlecenia/{id}
+        [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Zlecenie>> GetPoId(int id)
+        {
+            var zlecenie = await zleceniaService.PobierzZleceniePoId(id);
+            if (zlecenie == null)
+                return NotFound("Zlecenie o takim id nie istnieje");
+            return Ok(zlecenie);
+        }
+
+
         // GET: api/zlecenia/liczba
         [HttpGet("liczba")]
         public async Task<ActionResult<int>> GetLiczbaZlecen()
