@@ -3,6 +3,7 @@ import { Zlecenie } from '../../../Model/zlecenie';
 import { ZleceniaService } from '../../../Serwisy/zlecenia.service';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { TokenService } from '../../../Serwisy/token.service';
 
 @Component({
   selector: 'app-zlecenia',
@@ -12,12 +13,25 @@ import { CommonModule } from '@angular/common';
 })
 export class ZleceniaComponent implements OnInit {
  zlecenia: Zlecenie[] = [];
-  uzytkownikId = 1; // Na sztywno, do zmiany po wdrożeniu autoryzacji
-  jakoZleceniodawca = true;
+  uzytkownikId!: number;
+  jakoZleceniodawca!: boolean;
 
-  constructor(private zleceniaService: ZleceniaService) {}
-  public router = inject(Router)
+  constructor(
+    private zleceniaService: ZleceniaService, 
+    private tokenService: TokenService) {}
+    public router = inject(Router)
+
   ngOnInit(): void {
+    console.log("ID w zlecenia:", this.tokenService.getUserId());
+    this.uzytkownikId = this.tokenService.getUserId();
+
+    if(this.tokenService.isEmployee()){
+      this.jakoZleceniodawca = false;
+    }else{
+      this.jakoZleceniodawca = true;
+    }
+      
+
     this.pobierzZlecenia();
   }
 

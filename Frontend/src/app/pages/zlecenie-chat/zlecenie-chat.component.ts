@@ -9,6 +9,7 @@ import { ZleceniaService } from '../../../Serwisy/zlecenia.service';
 import { switchMap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TokenService } from '../../../Serwisy/token.service';
 
 @Component({
   selector: 'app-zlecenie-chat',
@@ -17,7 +18,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './zlecenie-chat.component.css'
 })
 export class ZlecenieChatComponent implements OnInit {
-zlecenieId!: number;
+ zlecenieId!: number;
   wiadomosci: Wiadomosc[] = [];
   nowaWiadomosc: string = '';
   zlecenie!: Zlecenie;
@@ -34,33 +35,47 @@ zlecenieId!: number;
     private route: ActivatedRoute,
     private wiadomosciService: WiadomosciService,
     private zleceniaService: ZleceniaService,
-    private uzytkownicyService: UzytkownicyService
+    private uzytkownicyService: UzytkownicyService,
+    private tokenService: TokenService
   ) {}
 
   ngOnInit(): void {
+      console.log("ID w chat:", this.tokenService.getUserId())
+
     this.zlecenieId = Number(this.route.snapshot.paramMap.get('id'));
+
+    const userIdStr = this.tokenService.getUserId();
+    if (!userIdStr) {
+      console.error('Brak identyfikatora użytkownika w tokenie');
+      return;
+    }
+
+    this.loggedInUserId = Number(userIdStr);
 
     this.zleceniaService.getZleceniePoId(this.zlecenieId).pipe(
       switchMap(zlecenie => {
         this.zlecenie = zlecenie;
-        this.loggedInUserId = zlecenie.zleceniodawcaId; //ToDo pobieranie id z autoryzacji
 
+        // Ustawienie nazw użytkowników
         this.uzytkownicyService.getUserById(zlecenie.zleceniodawcaId).subscribe(u => {
           this.zleceniodawcaNazwa = u.nazwa;
         });
 
-        
         if (zlecenie.wykonawcaId !== null) {
-          this.canSend = true;
-          this.rozmowcaId = zlecenie.wykonawcaId;
-
           this.uzytkownicyService.getUserById(zlecenie.wykonawcaId).subscribe(u => {
             this.wykonawcaNazwa = u.nazwa;
           });
+
+          this.canSend = true;
+
+          // Ustal rozmówcę jako „ten drugi”
+          this.rozmowcaId = (this.loggedInUserId === zlecenie.zleceniodawcaId)
+            ? zlecenie.wykonawcaId
+            : zlecenie.zleceniodawcaId;
         } else {
           this.canSend = false;
         }
-        
+
         return this.wiadomosciService.getMessagesByOrder(this.zlecenieId);
       })
     ).subscribe(msgs => {

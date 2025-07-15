@@ -96,7 +96,7 @@ namespace BLL
                 return tokenHandler.WriteToken(token);
             }
 
-            throw new BadRequestException("Podano niepoprawny Login lub Hasło.");
+            throw new BadRequestException("Podano niepoprawny Login lub Hasło." + loginFormDTO.Haslo);
         }
     }
 }

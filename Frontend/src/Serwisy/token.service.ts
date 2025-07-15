@@ -86,5 +86,9 @@ export class TokenService {
     return tokenData?.sub || tokenData?.username || tokenData?.nazwa || null;
   }
 
+  getUserId(): number {
+    const tokenData = this.getTokenData();
+    return tokenData?.nameid;
+  }
 
 }
