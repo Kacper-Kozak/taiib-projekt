@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ZleceniaService } from '../../../Serwisy/zlecenia.service';
+import { TokenService } from '../../../Serwisy/token.service';
 import { ZleceniePostDTO } from '../../../Model/zleceniePostDTO';
 
 @Component({
@@ -11,13 +12,23 @@ import { ZleceniePostDTO } from '../../../Model/zleceniePostDTO';
   templateUrl: './zlecenia-formularz.component.html',
   styleUrl: './zlecenia-formularz.component.css'
 })
-export class ZleceniaFormularzComponent {
+export class ZleceniaFormularzComponent implements OnInit {
   opis = '';
-  uzytkownikId = 1; // na sztywno
+  uzytkownikId!: number;
   komunikat = '';
 
-  constructor(private zleceniaService: ZleceniaService) {}
-  public router = inject(Router)
+  constructor(
+    private zleceniaService: ZleceniaService,
+    private tokenService: TokenService
+  ) {}
+  
+  public router = inject(Router);
+
+  ngOnInit(): void {
+    this.uzytkownikId = this.tokenService.getUserId();
+    console.log("ID użytkownika z tokena:", this.uzytkownikId);
+  }
+
   dodajZlecenie(): void {
     if (!this.opis.trim()) {
       this.komunikat = 'Opis nie może być pusty.';

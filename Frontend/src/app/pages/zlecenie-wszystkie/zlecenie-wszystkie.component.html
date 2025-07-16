@@ -1,0 +1,50 @@
+<div class="zlecenia-container">
+  <h2>Wszystkie zlecenia</h2>
+  
+  <div *ngIf="komunikat" class="komunikat" 
+       [ngClass]="{'sukces': komunikat.includes('zostało przyjęte'), 'blad': !komunikat.includes('zostało przyjęte')}">
+    {{ komunikat }}
+  </div>
+
+  <div *ngIf="zlecenia.length === 0" class="brak-zlecen">
+    <p>Brak dostępnych zleceń.</p>
+  </div>
+
+  <div *ngFor="let z of zlecenia" class="zlecenie-box">
+    <div class="zlecenie-header">
+      <h3>Zlecenie #{{ z.zlecenieId }}</h3>
+      <span class="status" [ngClass]="'status-' + z.status">{{ z.status }}</span>
+    </div>
+    
+    <div class="zlecenie-content">
+      <p><strong>Opis:</strong> {{ z.opis }}</p>
+      <p><strong>Zleceniodawca ID:</strong> {{ z.zleceniodawcaId }}</p>
+      <p><strong>Wykonawca ID:</strong> {{ z.wykonawcaId || 'Brak' }}</p>
+    </div>
+
+    <div class="zlecenie-actions">
+      <button 
+        *ngIf="czyMozeZajacSieZleceniem(z)" 
+        (click)="przyjmijZlecenie(z)"
+        class="btn"
+        [ngClass]="z.wykonawcaId ? 'btn-warning' : 'btn-primary'">
+        {{ z.wykonawcaId ? 'Przejmij zlecenie' : 'Przyjmij zlecenie' }}
+      </button>
+      
+      <button 
+        *ngIf="z.wykonawcaId" 
+        (click)="przejdzDoChatu(z.zlecenieId)"
+        class="btn btn-secondary">
+        Chat
+      </button>
+      
+      <span *ngIf="z.zleceniodawcaId === uzytkownikId" class="info-text">
+        Twoje zlecenie
+      </span>
+      
+      <span *ngIf="z.wykonawcaId === uzytkownikId" class="info-text">
+        Jesteś wykonawcą
+      </span>
+    </div>
+  </div>
+</div>

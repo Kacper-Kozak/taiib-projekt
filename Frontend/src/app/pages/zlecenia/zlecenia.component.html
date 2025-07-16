@@ -13,5 +13,23 @@
 
     <button (click)="przejdzDoChatu(z.zlecenieId)">Chat</button>
     <button (click)="usunZlecenie(z.zlecenieId)">Usuń</button>
+    <div *ngIf="czyPracownik" class="sekcja-pracownik">
+    <label><strong>Status:</strong></label>
+    <select [(ngModel)]="z.status">
+      <option [ngValue]="0">Nowe</option>
+      <option [ngValue]="1">W trakcie</option>
+      <option [ngValue]="2">Zakończone</option>
+    </select>
+    <button (click)="zapiszStatus(z)">Zapisz</button>
+    <span *ngIf="statusZapisywania[z.zlecenieId] === 'saving'" class="status-icon saving">
+      ⏳ Zapisywanie...
+    </span>
+    <span *ngIf="statusZapisywania[z.zlecenieId] === 'success'" class="status-icon success">
+      ✅ Zapisano
+    </span>
+    <span *ngIf="statusZapisywania[z.zlecenieId] === 'error'" class="status-icon error">
+      ❌ Błąd
+    </span>
+    </div>
   </div>
 </div>

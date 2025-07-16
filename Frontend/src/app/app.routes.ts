@@ -6,6 +6,7 @@ import { ZleceniaComponent } from './pages/zlecenia/zlecenia.component';
 import { ZleceniaFormularzComponent } from './pages/zlecenia-formularz/zlecenia-formularz.component';
 import { ZamowieniaComponent } from './pages/zamowienia/zamowienia.component';
 import { ZlecenieChatComponent } from './pages/zlecenie-chat/zlecenie-chat.component';
+import { ZlecenieWszystkieComponent } from './pages/zlecenie-wszystkie/zlecenie-wszystkie.component';
 
 export const routes: Routes = [
   { 
@@ -36,5 +37,9 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent
+  },
+  {
+    path: 'zlecenie-wszystkie',
+    component: ZlecenieWszystkieComponent
   }
 ];
