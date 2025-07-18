@@ -1,15 +1,23 @@
-<div class="formularz-container">
-  <h2>Nowe zlecenie</h2>
+<div class="container">
+  <h2 class="mb-4 text-primary">Nowe zlecenie</h2>
 
-  <div *ngIf="komunikat" class="komunikat">
-    {{ komunikat }}
+  @if (komunikat) {
+    <div class="alert alert-info">
+      {{ komunikat }}
+    </div>
+  }
+  
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form class="d-flex flex-column" (ngSubmit)="dodajZlecenie()">
+          <label class="form-label" for="opis">Opis:</label><br>
+          <textarea class="form-control" id="opis" [(ngModel)]="opis" name="opis" rows="5" required></textarea><br><br>
+
+          <div class="d-flex gap-2 align-self-end">
+            <button class="btn btn-primary" type="submit">Dodaj zlecenie</button>
+            <button class="btn btn-outline-secondary" type="button" (click)="router.navigate(['/zlecenia'])">Anuluj</button>
+          </div>
+        </form>
+    </div>
   </div>
-
-  <form (ngSubmit)="dodajZlecenie()">
-    <label for="opis">Opis:</label><br>
-    <textarea id="opis" [(ngModel)]="opis" name="opis" rows="5" required></textarea><br><br>
-
-    <button type="submit">Dodaj zlecenie</button>
-    <button type="button" (click)="router.navigate(['/zlecenia'])">Anuluj</button>
-  </form>
 </div>

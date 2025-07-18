@@ -38,11 +38,7 @@ export class ZleceniaComponent implements OnInit {
     }else{
       this.jakoZleceniodawca = true;
       this.czyKlient = true;
-
     }
-
-    
-      
 
     this.pobierzZlecenia();
   }
