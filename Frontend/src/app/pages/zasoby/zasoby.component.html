@@ -39,6 +39,7 @@
         <th>ID</th>
         <th>Nazwa</th>
         <th>Ilość</th>
+        <th>Akcje</th>
       </tr>
     </thead>
     <tbody>
@@ -48,6 +49,10 @@
               <td>{{ z.zasobId }}</td>
               <td>{{ z.nazwa }}</td>
               <td>{{ z.ilosc }}</td>
+              <td>
+                <button class="btn" (click)="changeOne(z.zasobId)">Zmień</button>
+                <button class="btn" (click)="removeOne(z.zasobId)">Usuń</button>
+              </td>
             </tr>
           } @empty {
             <tr>
@@ -68,6 +73,6 @@
           </td>
         </tr>
       }
-  </tbody>
+    </tbody>
   </table>
 </div>

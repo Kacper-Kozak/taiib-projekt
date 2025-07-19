@@ -5,6 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ZasobyService } from '../../../Serwisy/zasoby.service';
 import { Router, RouterLink } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ZasobZmienModalComponent } from '../../components/zasob-zmien-modal/zasob-zmien-modal.component';
+import { ZasobDTO } from '../../../Model/zasob-dto.model';
+
 @Component({
   selector: 'app-zasoby',
   imports: [FormsModule, CommonModule, RouterLink],
@@ -19,7 +23,7 @@ export class ZasobyComponent implements OnInit {
   sumaIlosci: number | null = null;
   errorMsg: string | null = null;
 
-  constructor(private zasobyService: ZasobyService, public router: Router) {}
+  constructor(private zasobyService: ZasobyService, public router: Router, private modalService: NgbModal) {}
 
   ngOnInit(): void {
     this.loadAll();
@@ -67,5 +71,39 @@ export class ZasobyComponent implements OnInit {
       next: s => this.sumaIlosci = s,
       error: err => console.error('Blad pobierania sumy ilosci zasobow', err)
     });
+  }
+
+  changeOne(id: number): void {
+    const modalRef = this.modalService.open(ZasobZmienModalComponent);
+    const zasob = this.zasoby.find(z => z.zasobId == id);
+
+    if (zasob === undefined) return;
+  
+    modalRef.componentInstance.ilosc = zasob.ilosc;
+
+    modalRef.result.then(
+      (result) => {
+        let updatedZasob = new ZasobDTO();
+        updatedZasob.nazwa = zasob.nazwa
+        updatedZasob.ilosc = result;
+
+        this.zasobyService.aktualizujZasob(id, updatedZasob).subscribe({
+          next: () => {
+            this.loadAll();
+          },
+          error: (error) => {
+            console.error('Błąd podczas aktualizacji zasobu: ', error);
+          }
+        });
+      }
+    )
+  }
+
+  removeOne(id: number): void {
+    if (confirm('Czy na pewno chcesz usunąć ten zasób?')) {
+      this.zasobyService.usunZasob(id).subscribe(() => {
+        this.zasoby = this.zasoby.filter(z => z.zasobId !== id);
+      });
+    }
   }
 }
