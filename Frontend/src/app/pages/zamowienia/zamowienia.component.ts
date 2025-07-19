@@ -12,7 +12,6 @@ import { RouterLink } from '@angular/router';
 })
 export class ZamowieniaComponent {
   zamowienia: Zamowienie[] = [];
-  uzytkownikId = 1; // Na sztywno, do zmiany po wdrożeniu autoryzacji
 
   constructor(private zamowieniaService: ZamowieniaService) {}
 

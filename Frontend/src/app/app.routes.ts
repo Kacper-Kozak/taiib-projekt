@@ -8,6 +8,7 @@ import { ZamowieniaComponent } from './pages/zamowienia/zamowienia.component';
 import { ZlecenieChatComponent } from './pages/zlecenie-chat/zlecenie-chat.component';
 import { ZlecenieWszystkieComponent } from './pages/zlecenie-wszystkie/zlecenie-wszystkie.component';
 import { ZasobyFormularzComponent } from './pages/zasoby-formularz/zasoby-formularz.component';
+import { ZamowienieFormularzComponent } from './zamowienie-formularz/zamowienie-formularz.component';
 
 export const routes: Routes = [
   { 
@@ -46,5 +47,8 @@ export const routes: Routes = [
   {
     path: 'zlecenie-wszystkie',
     component: ZlecenieWszystkieComponent
-  }
+  },
+  
+  { path: 'zamowienia/nowe', 
+    component: ZamowienieFormularzComponent }
 ];

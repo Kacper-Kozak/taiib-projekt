@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Zamowienie } from '../Model/zamowienie';
 import { environment } from '../environments/environment';
+import { ZamowienieDTO } from '../Model/zamowienieDTO';
+
 
 @Injectable({
   providedIn: 'root'
@@ -32,4 +34,9 @@ export class ZamowieniaService {
   usun(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  utworzZDto(zamowienieDTO: ZamowienieDTO): Observable<Zamowienie> {
+  return this.http.post<Zamowienie>(this.apiUrl, zamowienieDTO);
+}
+
 }

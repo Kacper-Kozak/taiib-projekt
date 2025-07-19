@@ -1,0 +1,45 @@
+<div class="container">
+  <h2 class="mb-4 text-primary">Nowe zamówienie</h2>
+
+  @if (blad) {
+    <div class="alert alert-danger">
+      {{ blad }}
+    </div>
+  }
+  
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form class="d-flex flex-column" (ngSubmit)="utworzZamowienie()">
+        <label class="form-label" for="data">Data:</label>
+        <input type="date" class="form-control mb-3" id="data" [(ngModel)]="data" name="data" required>
+
+        <label class="form-label">Zasoby:</label>
+        <div class="mb-3">
+          @for (zasob of dostepneZasoby; track zasob.zasobId) {
+            <div class="form-check">
+              <input 
+                class="form-check-input" 
+                type="checkbox" 
+                [id]="'zasob-' + zasob.zasobId"
+                [checked]="czyZasobWybrany(zasob.zasobId)"
+                (change)="przerzucZasob(zasob.zasobId)">
+              <label class="form-check-label" [for]="'zasob-' + zasob.zasobId">
+                {{ zasob.nazwa }} (ilość: {{ zasob.ilosc }})
+              </label>
+            </div>
+          }
+        </div>
+
+        <div class="d-flex gap-2 align-self-end">
+          <button class="btn btn-primary" type="submit" [disabled]="ladowanie">
+            @if (ladowanie) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Dodaj zamówienie
+          </button>
+          <button class="btn btn-outline-secondary" type="button" (click)="anuluj()">Anuluj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
