@@ -2,7 +2,7 @@
   <h2 class="mb-4 text-primary">Nowe zlecenie</h2>
 
   @if (komunikat) {
-    <div class="alert alert-info">
+    <div class="alert alert-warning">
       {{ komunikat }}
     </div>
   }
@@ -10,12 +10,12 @@
   <div class="card shadow-sm">
     <div class="card-body">
       <form class="d-flex flex-column" (ngSubmit)="dodajZlecenie()">
-          <label class="form-label" for="opis">Opis:</label><br>
-          <textarea class="form-control" id="opis" [(ngModel)]="opis" name="opis" rows="5" required></textarea><br><br>
+          <label class="form-label" for="opis">Opis:</label>
+          <textarea class="form-control mb-3" id="opis" [(ngModel)]="opis" name="opis" rows="5" placeholder="Opisz swój problem" required></textarea>
 
           <div class="d-flex gap-2 align-self-end">
             <button class="btn btn-primary" type="submit">Dodaj zlecenie</button>
-            <button class="btn btn-outline-secondary" type="button" (click)="router.navigate(['/zlecenia'])">Anuluj</button>
+            <a class="btn btn-outline-secondary" [routerLink]="['/zlecenia']">Anuluj</a>
           </div>
         </form>
     </div>

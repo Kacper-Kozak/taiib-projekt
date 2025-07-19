@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ZleceniaService } from '../../../Serwisy/zlecenia.service';
@@ -8,7 +8,7 @@ import { ZleceniePostDTO } from '../../../Model/zleceniePostDTO';
 
 @Component({
   selector: 'app-zlecenia-formularz',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './zlecenia-formularz.component.html',
   styleUrl: './zlecenia-formularz.component.css'
 })

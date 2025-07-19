@@ -2,12 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { Zasob } from '../../../Model/zasob';
 import { finalize } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { ZasobyService } from '../../../Serwisy/zasoby.service';
+import { Router, RouterLink } from '@angular/router';
 @Component({
   selector: 'app-zasoby',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './zasoby.component.html',
   styleUrl: './zasoby.component.css'
 })
@@ -19,7 +19,7 @@ export class ZasobyComponent implements OnInit {
   sumaIlosci: number | null = null;
   errorMsg: string | null = null;
 
-  constructor(private zasobyService: ZasobyService) {}
+  constructor(private zasobyService: ZasobyService, public router: Router) {}
 
   ngOnInit(): void {
     this.loadAll();

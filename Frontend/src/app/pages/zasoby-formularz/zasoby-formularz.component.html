@@ -1,0 +1,25 @@
+<div class="container">
+  <h2 class="mb-4 text-primary">Nowy zasob</h2>
+
+  @if (komunikat) {
+    <div class="alert alert-info">
+      {{ komunikat }}
+    </div>
+  }
+  
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form class="d-flex flex-column" (ngSubmit)="dodajZasob()">
+          <label class="form-label" for="nazwa">Nazwa:</label>
+          <input class="form-control mb-2" type="text" [(ngModel)]="nazwa" name="nazwa" placeholder="Np. Cynel Sn60Pb40" required>
+          <label class="form-label" for="ilosc">Ilość:</label>
+          <input class="form-control mb-2" type="number" [(ngModel)]="ilosc" name="ilosc" min="1" max="999" placeholder="Np. 2" required>
+
+          <div class="d-flex gap-2 align-self-end">
+            <button class="btn btn-primary" type="submit">Dodaj zasób</button>
+            <a class="btn btn-outline-secondary" [routerLink]="['/zasoby']">Anuluj</a>
+          </div>
+        </form>
+    </div>
+  </div>
+</div>

@@ -1,24 +1,39 @@
-<div class="zasoby-container">
-  <h2>Magazyn</h2>
-
-  <div class="stats">
-    <span *ngIf="liczbaTypow !== null">Liczba typów zasobów: {{ liczbaTypow }}</span>
-    <span *ngIf="sumaIlosci !== null" style="margin-left: 20px;">
-      Suma ilości zasobów: {{ sumaIlosci }}
-    </span>
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 text-primary">Magazyn</h2>
+    <a class="btn btn-success" [routerLink]="['dodaj']">Dodaj zasob</a>
   </div>
 
-  <div class="filter">
-    <label for="minStan">Poniżej stanu:</label>
-    <input id="minStan" type="number" [(ngModel)]="minimalnyStanFilter">
-    <button class="btn" (click)="applyFilter()">Filtruj</button>
-    <button class="btn" (click)="loadAll()">Wyczyść filtr</button>
+  <div class="d-flex flex-wrap gap-3 mb-3">
+    @if (liczbaTypow !== null) {
+      <div class="badge bg-primary bg-opacity-10 text-primary p-2">Liczba typów zasobów: {{ liczbaTypow }}</div>
+    }
+
+    @if (sumaIlosci !== null) {
+      <div class="badge bg-secondary bg-opacity-10 text-secondary p-2">Suma ilości zasobów: {{ sumaIlosci }}</div>
+    }
   </div>
 
-  <div *ngIf="isLoading">Ładowanie...</div>
-  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <div class="row g-3 align-items-center">
+        <div class="col-auto">
+          <div class="d-flex">
+            <label for="minStan">Poniżej stanu:</label>
+            <input class="form-control" id="minStan" type="number" [(ngModel)]="minimalnyStanFilter" placeholder="Np. 10">
+          </div>
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-outline-primary" (click)="applyFilter()">Filtruj</button>
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-outline-secondary" (click)="loadAll()">Wyczyść filtr</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <table *ngIf="!isLoading && zasoby.length" class="zasoby-table">
+  <table class="table table-striped table-hover align-middle">
     <thead>
       <tr>
         <th>ID</th>
@@ -27,14 +42,32 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let z of zasoby">
-        <td>{{ z.zasobId }}</td>
-        <td>{{ z.nazwa }}</td>
-        <td>{{ z.ilosc }}</td>
-      </tr>
-    </tbody>
+      @defer (when zasoby) {
+          @for (z of zasoby; track $index) {
+            <tr>
+              <td>{{ z.zasobId }}</td>
+              <td>{{ z.nazwa }}</td>
+              <td>{{ z.ilosc }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" style="text-align: center;">
+                @if (!errorMsg) {
+                  Brak zasobów do wyświetlenia.
+                } @else {
+                  <div class="text-danger">{{ errorMsg }}</div>
+                }
+              </td>
+            </tr>
+          }
+        
+      } @loading {
+        <tr>
+          <td colspan="4" style="text-align: center;">
+            Ładowanie...
+          </td>
+        </tr>
+      }
+  </tbody>
   </table>
-  <div *ngIf="!isLoading && !zasoby.length" class="no-data">
-    Brak zasobów do wyświetlenia.
-  </div>
 </div>
