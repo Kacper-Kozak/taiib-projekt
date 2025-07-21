@@ -9,6 +9,8 @@ import { ZlecenieChatComponent } from './pages/zlecenie-chat/zlecenie-chat.compo
 import { ZlecenieWszystkieComponent } from './pages/zlecenie-wszystkie/zlecenie-wszystkie.component';
 import { ZasobyFormularzComponent } from './pages/zasoby-formularz/zasoby-formularz.component';
 import { ZamowienieFormularzComponent } from './zamowienie-formularz/zamowienie-formularz.component';
+import { SprzetyComponent } from './pages/sprzety/sprzety.component';
+import { SprzetyFormularzComponent } from './pages/sprzety-formularz/sprzety-formularz.component';
 
 export const routes: Routes = [
   { 
@@ -18,37 +20,66 @@ export const routes: Routes = [
   },
   { 
     path: 'zasoby', 
-    component: ZasobyComponent,
-  },
-  {
-    path: 'zasoby/dodaj',
-    component: ZasobyFormularzComponent
+    children: [
+      {
+        path: '',
+        component: ZasobyComponent,
+      },
+      {
+        path: 'dodaj',
+        component: ZasobyFormularzComponent
+      }
+    ]
   },
   {
     path: 'zlecenia',
-    component: ZleceniaComponent
+    children: [
+      {
+        path: '',
+        component: ZleceniaComponent,
+      },
+      {
+        path: 'dodaj',
+        component: ZleceniaFormularzComponent
+      },
+      {
+        path: 'wszystkie',
+        component: ZlecenieWszystkieComponent
+      }
+    ]
   },
   {
-    path: 'zleceniaForm',
-    component: ZleceniaFormularzComponent
+    path: 'sprzety',
+    children: [
+      {
+        path: '',
+        component: SprzetyComponent
+      },
+      {
+        path: 'dodaj',
+        component: SprzetyFormularzComponent
+      }
+    ]
+  },
+  {
+    path: 'zamowienia',
+    children: [
+      {
+        path: '',
+        component: ZamowieniaComponent,
+      },
+      {
+        path: 'dodaj',
+        component: ZamowienieFormularzComponent
+      }
+    ]
   },
   {
     path: 'wiadomosci/zlecenie/:id',
     component: ZlecenieChatComponent
   },
   {
-    path: 'zamowienia',
-    component: ZamowieniaComponent
-  },
-  {
     path: 'login',
     component: LoginComponent
   },
-  {
-    path: 'zlecenie-wszystkie',
-    component: ZlecenieWszystkieComponent
-  },
-  
-  { path: 'zamowienia/nowe', 
-    component: ZamowienieFormularzComponent }
 ];
