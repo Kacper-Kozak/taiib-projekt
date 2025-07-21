@@ -6,7 +6,7 @@ export const straznikGuard: CanActivateFn = (route, state) => {
   const tokenService = inject(TokenService);
   const router = inject(Router);
 
-  if (tokenService.token$) {
+  if (tokenService.isLoggedIn()) {
     return true;
   };
 

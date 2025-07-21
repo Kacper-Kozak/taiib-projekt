@@ -4,15 +4,21 @@
         <button type="button" class="btn-close btn-close-white d-flex d-lg-none" aria-label="Close" (click)="isSideBarCollapsed=true"></button>
         <h4 class="text-center py-4">Serwis komputerowy</h4>
         <ul class="nav nav-pills flex-column mb-auto">
-          <li class="nav-item">
-            <a class="nav-link text-white" [routerLink]="['/']">Panel główny</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white" [routerLink]="['zasoby']">Zasoby</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white" [routerLink]="['zlecenia']">Zlecenia</a>
-          </li>
+          @if (tokenService.isLoggedIn()) {
+            <li class="nav-item">
+              <a class="nav-link text-white" [routerLink]="['/']">Panel główny</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" [routerLink]="['zasoby']">Zasoby</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" [routerLink]="['zlecenia']">Zlecenia</a>
+            </li>
+          } @else {
+            <li class="nav-item">
+              <a class="nav-link text-white" [routerLink]="['login']">Logowanie</a>
+            </li>
+          }
         </ul>
       </div>
     </aside>

@@ -14,7 +14,7 @@ export class AppComponent {
   isMenuCollapsed = true;
   isSideBarCollapsed = true;
 
-  constructor(private renderer: Renderer2, private el: ElementRef, private router: Router, private tokenService: TokenService) {}
+  constructor(private renderer: Renderer2, private el: ElementRef, private router: Router, public tokenService: TokenService) {}
 
   clickListener = () => {};
 

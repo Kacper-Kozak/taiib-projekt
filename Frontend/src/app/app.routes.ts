@@ -11,72 +11,79 @@ import { ZasobyFormularzComponent } from './pages/zasoby-formularz/zasoby-formul
 import { ZamowienieFormularzComponent } from './zamowienie-formularz/zamowienie-formularz.component';
 import { SprzetyComponent } from './pages/sprzety/sprzety.component';
 import { SprzetyFormularzComponent } from './pages/sprzety-formularz/sprzety-formularz.component';
+import { straznikGuard } from './straznik.guard';
 
 export const routes: Routes = [
   { 
-    path: '', 
-    pathMatch: 'full', 
-    component: HomeComponent 
-  },
-  { 
-    path: 'zasoby', 
+    path: '',
+    canActivate: [straznikGuard],
     children: [
       {
         path: '',
-        component: ZasobyComponent,
+        pathMatch: 'full', 
+        component: HomeComponent
+      },
+      { 
+        path: 'zasoby', 
+        children: [
+          {
+            path: '',
+            component: ZasobyComponent,
+          },
+          {
+            path: 'dodaj',
+            component: ZasobyFormularzComponent
+          }
+        ]
       },
       {
-        path: 'dodaj',
-        component: ZasobyFormularzComponent
-      }
+        path: 'zlecenia',
+        children: [
+          {
+            path: '',
+            component: ZleceniaComponent,
+          },
+          {
+            path: 'dodaj',
+            component: ZleceniaFormularzComponent
+          },
+          {
+            path: 'wszystkie',
+            component: ZlecenieWszystkieComponent
+          }
+        ]
+      },
+      {
+        path: 'sprzety',
+        children: [
+          {
+            path: '',
+            component: SprzetyComponent
+          },
+          {
+            path: 'dodaj',
+            component: SprzetyFormularzComponent
+          }
+        ]
+      },
+      {
+        path: 'zamowienia',
+        children: [
+          {
+            path: '',
+            component: ZamowieniaComponent,
+          },
+          {
+            path: 'dodaj',
+            component: ZamowienieFormularzComponent
+          }
+        ]
+      },
+      {
+        path: 'wiadomosci/zlecenie/:id',
+        component: ZlecenieChatComponent
+      },
     ]
-  },
-  {
-    path: 'zlecenia',
-    children: [
-      {
-        path: '',
-        component: ZleceniaComponent,
-      },
-      {
-        path: 'dodaj',
-        component: ZleceniaFormularzComponent
-      },
-      {
-        path: 'wszystkie',
-        component: ZlecenieWszystkieComponent
-      }
-    ]
-  },
-  {
-    path: 'sprzety',
-    children: [
-      {
-        path: '',
-        component: SprzetyComponent
-      },
-      {
-        path: 'dodaj',
-        component: SprzetyFormularzComponent
-      }
-    ]
-  },
-  {
-    path: 'zamowienia',
-    children: [
-      {
-        path: '',
-        component: ZamowieniaComponent,
-      },
-      {
-        path: 'dodaj',
-        component: ZamowienieFormularzComponent
-      }
-    ]
-  },
-  {
-    path: 'wiadomosci/zlecenie/:id',
-    component: ZlecenieChatComponent
   },
   {
     path: 'login',
