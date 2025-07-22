@@ -28,6 +28,17 @@ namespace API.Controllers
             return Ok(sprzety);
         }
 
+        [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<Sprzet> GetPoId(int id)
+        {
+            var sprzet = sprzetService.PobierzSprzetPoId(id);
+            if (sprzet == null)
+                return NotFound("Sprzęt o takim id nie istnieje");
+            return Ok(sprzet);
+        }
+
         //GET: api/sprzet/liczba
         [HttpGet("liczba")]
         public ActionResult<int> GetLiczbaSprzetow()

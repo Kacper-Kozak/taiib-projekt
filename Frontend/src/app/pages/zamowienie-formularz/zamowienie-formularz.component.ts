@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Zasob } from '../../Model/zasob';
-import { ZamowieniaService } from '../../Serwisy/zamowienia.service';
-import { ZasobyService } from '../../Serwisy/zasoby.service';
+import { Zasob } from '../../../Model/zasob';
+import { ZamowieniaService } from '../../../Serwisy/zamowienia.service';
+import { ZasobyService } from '../../../Serwisy/zasoby.service';
 import { Route, Router } from '@angular/router';
-import { ZamowienieDTO } from '../../Model/zamowienieDTO';
+import { ZamowienieDTO } from '../../../Model/zamowienieDTO';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -29,7 +29,6 @@ export class ZamowienieFormularzComponent {
 
   ngOnInit(): void {
     this.pobierzDostepneZasoby();
-    // Ustaw dzisiejszą datę jako domyślną
     const dzis = new Date();
     this.data = dzis.toISOString().split('T')[0];
   }
