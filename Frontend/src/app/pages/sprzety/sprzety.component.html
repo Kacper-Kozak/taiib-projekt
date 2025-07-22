@@ -1,1 +1,47 @@
-<p>sprzety works!</p>
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="mb-2">Sprzęt</h2>
+    <a class="btn btn-success" [routerLink]="['dodaj']">Nowy sprzęt</a>
+  </div>
+
+  @if (blad) {
+    <div class="alert alert-danger">
+      {{ blad }}
+    </div>
+  }
+
+  @if (ladowanie) {
+    <div class="d-flex justify-content-center">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Ładowanie...</span>
+      </div>
+    </div>
+  } @else if (sprzety.length === 0) {
+    <div class="alert alert-info">Brak sprzętu.</div>
+  }
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (sprzet of sprzety; track $index) {
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ sprzet.nazwa }}</h5>
+            <div class="card-text">
+              @if (sprzet.typ) {
+                <p class="mb-1"><strong>Typ:</strong> {{ sprzet.typ }}</p>
+              }
+              @if (sprzet.nrSeryjny) {
+                <p class="mb-1"><strong>Nr seryjny:</strong> {{ sprzet.nrSeryjny }}</p>
+              }
+              <p class="mb-2"><strong>Zlecenie ID:</strong> {{ sprzet.zlecenieId }}</p>
+            </div>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary btn-sm" [routerLink]="['edytuj', sprzet.sprzetId]">Edytuj</a>
+              <button class="btn btn-danger btn-sm" (click)="usunSprzet(sprzet.sprzetId)">Usuń</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

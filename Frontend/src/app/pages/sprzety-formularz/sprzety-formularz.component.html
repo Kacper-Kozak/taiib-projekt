@@ -1,1 +1,87 @@
-<p>sprzety-formularz works!</p>
+<div class="container">
+  <h2 class="mb-4 text-primary">{{ edytuje ? 'Edytuj sprzęt' : 'Nowy sprzęt' }}</h2>
+
+  @if (blad) {
+    <div class="alert alert-danger">
+      {{ blad }}
+    </div>
+  }
+  
+  @if (ladowanie) {
+    <div class="d-flex justify-content-center">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Ładowanie...</span>
+      </div>
+    </div>
+  }
+  
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form class="d-flex flex-column" (ngSubmit)="zapiszSprzet()">
+        <div class="mb-3">
+          <label class="form-label" for="nazwa">Nazwa *:</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="nazwa" 
+            [(ngModel)]="sprzetDTO.nazwa" 
+            name="nazwa" 
+            required
+            maxlength="100"
+            placeholder="Wprowadź nazwę sprzętu">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="typ">Typ:</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="typ" 
+            [(ngModel)]="sprzetDTO.typ" 
+            name="typ"
+            maxlength="100"
+            placeholder="Wprowadź typ sprzętu (opcjonalne)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="nrSeryjny">Numer seryjny:</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="nrSeryjny" 
+            [(ngModel)]="sprzetDTO.nrSeryjny" 
+            name="nrSeryjny"
+            maxlength="100"
+            placeholder="Wprowadź numer seryjny (opcjonalne)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="zlecenieId">Zlecenie *:</label>
+          <select 
+            class="form-select" 
+            id="zlecenieId" 
+            [(ngModel)]="sprzetDTO.zlecenieId" 
+            name="zlecenieId" 
+            required>
+            <option value="0">Wybierz zlecenie</option>
+            @for (zlecenie of dostepneZlecenia; track zlecenie.zlecenieId) {
+              <option [value]="zlecenie.zlecenieId">
+                Zlecenie #{{ zlecenie.zlecenieId }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="d-flex gap-2 align-self-end">
+          <button class="btn btn-primary" type="submit" [disabled]="ladowanie">
+            @if (ladowanie) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            {{ edytuje ? 'Aktualizuj' : 'Dodaj' }} sprzęt
+          </button>
+          <button class="btn btn-outline-secondary" type="button" (click)="anuluj()">Anuluj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
