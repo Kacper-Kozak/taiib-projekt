@@ -40,7 +40,7 @@ export class AppComponent {
 
   logout(): void {
     this.tokenService.setToken(null);
-    this.router.navigate(['/login']);
+    this.router.navigate(['/logowanie']);
   }
 }
 

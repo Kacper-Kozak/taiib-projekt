@@ -29,4 +29,15 @@ export class UzytkownikService {
       })
     );
   }
+
+  utworz(nazwa: string, haslo: string) {
+    let body = { nazwa, haslo }
+    return this.http.post(`${this.apiUrl}`, 
+      body,
+      {
+        headers: { 'Content-Type': "application/json" },
+        observe: 'response'
+      }
+    );
+  }
 }

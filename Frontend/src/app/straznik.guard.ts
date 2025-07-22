@@ -10,6 +10,6 @@ export const straznikGuard: CanActivateFn = (route, state) => {
     return true;
   };
 
-  router.navigateByUrl('/login');
+  router.navigateByUrl('/logowanie');
   return false;
 };

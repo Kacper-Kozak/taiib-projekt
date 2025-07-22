@@ -67,7 +67,7 @@ namespace API.Controllers
             {
                 Nazwa = uzytkownikDto.Nazwa,
                 Haslo = uzytkownikDto.Haslo,
-                Rola = uzytkownikDto.Rola
+                Rola = RolaUzytkownika.Klient
             };
 
             uzytkownicyService.Dodaj(uzytkownik);

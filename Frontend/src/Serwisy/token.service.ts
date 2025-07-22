@@ -14,7 +14,7 @@ export class TokenService {
     const token = getToken();
     if(token == null) {
       this.tokenSubject.next(false);
-      this.router.navigateByUrl('/login');
+      this.router.navigateByUrl('/logowanie');
     } else {
       this.tokenSubject.next(true);
     }

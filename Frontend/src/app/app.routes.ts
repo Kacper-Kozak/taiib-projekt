@@ -12,6 +12,7 @@ import { ZamowienieFormularzComponent } from './pages/zamowienie-formularz/zamow
 import { SprzetyComponent } from './pages/sprzety/sprzety.component';
 import { SprzetyFormularzComponent } from './pages/sprzety-formularz/sprzety-formularz.component';
 import { straznikGuard } from './straznik.guard';
+import { RejestracjaComponent } from './pages/rejestracja/rejestracja.component';
 
 export const routes: Routes = [
   { 
@@ -90,7 +91,11 @@ export const routes: Routes = [
     ]
   },
   {
-    path: 'login',
+    path: 'logowanie',
     component: LoginComponent
+  },
+  {
+    path: 'rejestracja',
+    component: RejestracjaComponent
   },
 ];
