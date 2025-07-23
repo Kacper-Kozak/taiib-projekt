@@ -13,6 +13,7 @@ import { SprzetyComponent } from './pages/sprzety/sprzety.component';
 import { SprzetyFormularzComponent } from './pages/sprzety-formularz/sprzety-formularz.component';
 import { straznikGuard } from './straznik.guard';
 import { RejestracjaComponent } from './pages/rejestracja/rejestracja.component';
+import { UzytkownicyComponent } from './pages/uzytkownicy/uzytkownicy.component';
 
 export const routes: Routes = [
   { 
@@ -34,6 +35,15 @@ export const routes: Routes = [
           {
             path: 'dodaj',
             component: ZasobyFormularzComponent
+          }
+        ]
+      },
+            { 
+        path: 'uzytkownicy', 
+        children: [
+          {
+            path: '',
+            component: UzytkownicyComponent,
           }
         ]
       },

@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Zarządzanie użytkownikami</h2>
+
+  <div *ngIf="komunikat" class="success-msg">{{ komunikat }}</div>
+  <div *ngIf="blad" class="error-msg">{{ blad }}</div>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nazwa</th>
+        <th>Rola</th>
+        <th>Akcje</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of uzytkownicy">
+        <td>{{ u.uzytkownikId }}</td>
+        <td>{{ u.nazwa }}</td>
+        <td *ngIf="!czyEdytowany(u.uzytkownikId)">
+          {{ u.rola === 1 ? 'Klient' : u.rola === 2 ? 'Pracownik' : u.rola }}
+        </td>
+        <td *ngIf="czyEdytowany(u.uzytkownikId)">
+          <select [(ngModel)]="u.rola">
+              <option [ngValue]="1">Klient</option>
+                <option [ngValue]="2">Pracownik</option>
+          </select>
+        </td>
+        <td>
+          <button *ngIf="!czyEdytowany(u.uzytkownikId)" (click)="rozpocznijEdycje(u.uzytkownikId)">Edytuj</button>
+          <button *ngIf="czyEdytowany(u.uzytkownikId)" (click)="zapiszZmiany(u)">Zapisz</button>
+          <button *ngIf="czyEdytowany(u.uzytkownikId)" (click)="anulujEdycje()">Anuluj</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
