@@ -1,188 +1,210 @@
 ﻿using API.Controllers;
-using DAL.DTOs;
+using API.DTO;
 using IBLL;
 using Microsoft.AspNetCore.Mvc;
 using Model;
-using System;
+using Moq;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using Xunit;
 
 namespace UnitTesting.ControllerTests
 {
-
-    public class FakeZarzadzanieZleceniami : IZleceniaService
-    {
-        private readonly List<Zlecenie> zlecenia;
-
-        public FakeZarzadzanieZleceniami()
-        {
-            zlecenia = new List<Zlecenie>
-            {
-                new Zlecenie { ZlecenieId = 1, Opis = "A", Status = StatusZlecenia.Nowe, ZleceniodawcaId = 10, WykonawcaId = 20 },
-                new Zlecenie { ZlecenieId = 2, Opis = "B", Status = StatusZlecenia.Zakonczone, ZleceniodawcaId = 10, WykonawcaId = 30 },
-                new Zlecenie { ZlecenieId = 3, Opis = "C", Status = StatusZlecenia.Nowe, ZleceniodawcaId = 11, WykonawcaId = 20 },
-            };
-        }
-
-        public IEnumerable<Zlecenie> PobierzPosortowaneZlecenia() => zlecenia.OrderByDescending(z => z.ZlecenieId);
-
-        public int PoliczZlecenia() => zlecenia.Count;
-
-        public IEnumerable<Zlecenie> PobierzZleceniaWgStatusu(StatusZlecenia status)
-            => zlecenia.Where(z => z.Status == status).OrderByDescending(z => z.ZlecenieId);
-
-        public IEnumerable<Zlecenie> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
-        {
-            if (jakoZleceniodawca)
-                return zlecenia.Where(z => z.ZleceniodawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
-            else
-                return zlecenia.Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
-        }
-
-        public Zlecenie PobierzZleceniePoId(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void Dodaj(Zlecenie zlecenie)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void Usun(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void Aktualizuj(Zlecenie zlecenie)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<IEnumerable<Zlecenie>> IZleceniaService.PobierzPosortowaneZlecenia()
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<IEnumerable<Zlecenie>> IZleceniaService.PobierzZleceniaWgStatusu(StatusZlecenia status)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<IEnumerable<Zlecenie>> IZleceniaService.PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<Zlecenie> IZleceniaService.PobierzZleceniePoId(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<int> IZleceniaService.PoliczZlecenia()
-        {
-            throw new NotImplementedException();
-        }
-
-        Task IZleceniaService.Dodaj(Zlecenie zlecenie)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task IZleceniaService.Usun(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task IZleceniaService.Aktualizuj(Zlecenie zlecenie)
-        {
-            throw new NotImplementedException();
-        }
-    }
-
-   
-
-
-
     public class ZleceniaControllerTests
     {
-        [Fact]
-        public void Pobieranie_Wszystkich_Zlecen()
-        {
-            var ur = new FakeUzytkownicyService();
-            var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc, ur);
+        private readonly Mock<IZleceniaService> _mockZleceniaService;
+        private readonly Mock<IUzytkownicyService> _mockUzytkownicyService;
+        private readonly ZleceniaController _controller;
 
-            var result = ctrl.GetWszystkie();
-            var ok = Assert.IsType<OkObjectResult>(result.Result);
-            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
-            Assert.Equal(3, list.Count());
-            Assert.Equal(3, list.First().ZlecenieId);
+        public ZleceniaControllerTests()
+        {
+            _mockZleceniaService = new Mock<IZleceniaService>();
+            _mockUzytkownicyService = new Mock<IUzytkownicyService>();
+            _controller = new ZleceniaController(_mockZleceniaService.Object, _mockUzytkownicyService.Object);
         }
 
         [Fact]
-        public void GetLiczbaZlecen_ReturnsCount()
+        public async Task GetWszystkie_ReturnsOkWithZlecenia()
         {
-            var ur = new FakeUzytkownicyService();
-            var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc, ur);
+            _mockZleceniaService.Setup(s => s.PobierzPosortowaneZlecenia())
+                .ReturnsAsync(new List<Zlecenie> { new Zlecenie { ZlecenieId = 1 } });
 
-            var result = ctrl.GetLiczbaZlecen();
+            var result = await _controller.GetWszystkie();
+
             var ok = Assert.IsType<OkObjectResult>(result.Result);
-            Assert.Equal(3, ok.Value);
+            Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
         }
 
         [Fact]
-        public void GetZleceniaWgStatusu_FiltersByStatus()
+        public async Task GetPoId_ReturnsNotFound_WhenNotExists()
         {
-            var ur = new FakeUzytkownicyService();
-            var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc, ur);
+            _mockZleceniaService.Setup(s => s.PobierzZleceniePoId(1))
+                .ReturnsAsync((Zlecenie)null);
 
-            var result = ctrl.GetZleceniaWgStatusu(StatusZlecenia.Nowe);
-            var ok = Assert.IsType<OkObjectResult>(result.Result);
-            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
+            var result = await _controller.GetPoId(1);
 
-            Assert.All(list, z => Assert.Equal(StatusZlecenia.Nowe, z.Status));
-            Assert.Equal(2, list.Count());
-            Assert.Equal(3, list.First().ZlecenieId); // sorted desc
+            Assert.IsType<NotFoundObjectResult>(result.Result);
         }
 
         [Fact]
-        public void GetZleceniaUzytkownika_AsZleceniodawca_FiltersCorrectly()
+        public async Task GetPoId_ReturnsOk_WhenExists()
         {
-            var ur = new FakeUzytkownicyService();
-            var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc, ur);
+            _mockZleceniaService.Setup(s => s.PobierzZleceniePoId(1))
+                .ReturnsAsync(new Zlecenie { ZlecenieId = 1 });
 
-            var result = ctrl.GetZleceniaUzytkownika(10, true);
+            var result = await _controller.GetPoId(1);
+
             var ok = Assert.IsType<OkObjectResult>(result.Result);
-            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
-
-            Assert.All(list, z => Assert.Equal(10, z.ZleceniodawcaId));
-            Assert.Equal(2, list.Count());
-            Assert.Equal(2, list.First().ZlecenieId);
+            Assert.IsType<Zlecenie>(ok.Value);
         }
 
         [Fact]
-        public void GetZleceniaUzytkownika_AsWykonawca_FiltersCorrectly()
+        public async Task GetLiczbaZlecen_ReturnsInt()
         {
-            var ur = new FakeUzytkownicyService();
-            var svc = new FakeZarzadzanieZleceniami();
-            var ctrl = new ZleceniaController(svc, ur);
+            _mockZleceniaService.Setup(s => s.PoliczZlecenia())
+                .ReturnsAsync(5);
 
-            var result = ctrl.GetZleceniaUzytkownika(20, false);
+            var result = await _controller.GetLiczbaZlecen();
+
             var ok = Assert.IsType<OkObjectResult>(result.Result);
-            var list = Assert.IsAssignableFrom<IEnumerable<Zlecenie>>(ok.Value);
-
-            Assert.All(list, z => Assert.Equal(20, z.WykonawcaId));
-            Assert.Equal(2, list.Count());
-            Assert.Equal(3, list.First().ZlecenieId);
+            Assert.Equal(5, ok.Value);
         }
 
+        [Fact]
+        public async Task GetZleceniaWgStatusu_ReturnsFilteredZlecenia()
+        {
+            _mockZleceniaService.Setup(s => s.PobierzZleceniaWgStatusu(StatusZlecenia.Nowe))
+                .ReturnsAsync(new List<Zlecenie>());
 
+            var result = await _controller.GetZleceniaWgStatusu(StatusZlecenia.Nowe);
 
+            Assert.IsType<OkObjectResult>(result.Result);
+        }
+
+        [Fact]
+        public async Task GetZleceniaUzytkownika_ReturnsZlecenia()
+        {
+            _mockZleceniaService.Setup(s => s.PobierzZleceniaUzytkownika(1, true))
+                .ReturnsAsync(new List<Zlecenie>());
+
+            var result = await _controller.GetZleceniaUzytkownika(1, true);
+
+            Assert.IsType<OkObjectResult>(result.Result);
+        }
+
+        [Fact]
+        public async Task DodajZlecenie_ReturnsBadRequest_IfNull()
+        {
+            var result = await _controller.DodajZlecenie(null);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            Assert.Equal("Zlecenie nie może być puste", badRequest.Value);
+        }
+
+        [Fact]
+        public async Task DodajZlecenie_ReturnsNotFound_IfZleceniodawcaNotFound()
+        {
+            var dto = new ZleceniePostDTO { ZleceniodawcaId = 999 };
+            _mockUzytkownicyService.Setup(u => u.PobierzPoId(dto.ZleceniodawcaId))
+                .ReturnsAsync((Uzytkownik)null);
+
+            var result = await _controller.DodajZlecenie(dto);
+
+            var notFound = Assert.IsType<NotFoundObjectResult>(result.Result);
+            Assert.Equal("Zleceniodawca o takim id nie istnieje", notFound.Value);
+        }
+
+        [Fact]
+        public async Task DodajZlecenie_ReturnsCreated_WhenValid()
+        {
+            var dto = new ZleceniePostDTO
+            {
+                Opis = "Test",
+                Status = StatusZlecenia.Nowe,
+                ZleceniodawcaId = 1
+            };
+
+            _mockUzytkownicyService.Setup(u => u.PobierzPoId(dto.ZleceniodawcaId))
+                .ReturnsAsync(new Uzytkownik { UzytkownikId = 1 });
+
+            _mockZleceniaService.Setup(z => z.Dodaj(It.IsAny<Zlecenie>()))
+                .Returns(Task.CompletedTask);
+
+            var result = await _controller.DodajZlecenie(dto);
+
+            var created = Assert.IsType<CreatedAtActionResult>(result.Result);
+            Assert.IsType<Zlecenie>(created.Value);
+        }
+
+        [Fact]
+        public async Task AktualizujZlecenie_ReturnsBadRequest_IfNull()
+        {
+            var result = await _controller.AktualizujZlecenie(1, null);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            Assert.Equal("Zlecenie nie może być puste", badRequest.Value);
+        }
+
+        [Fact]
+        public async Task AktualizujZlecenie_ReturnsNotFound_IfZlecenieNotFound()
+        {
+            _mockZleceniaService.Setup(z => z.PobierzZleceniePoId(1))
+                .ReturnsAsync((Zlecenie)null);
+
+            var result = await _controller.AktualizujZlecenie(1, new ZleceniePutDTO());
+
+            var notFound = Assert.IsType<NotFoundObjectResult>(result);
+            Assert.Equal("Zlecenie o takim id nie istnieje", notFound.Value);
+        }
+
+        [Fact]
+        public async Task AktualizujZlecenie_ReturnsNoContent_WhenValid()
+        {
+            var dto = new ZleceniePutDTO
+            {
+                Opis = "Aktualizacja",
+                Status = StatusZlecenia.Zakonczone,
+                ZleceniodawcaId = 1,
+                WykonawcaId = 2
+            };
+
+            _mockZleceniaService.Setup(z => z.PobierzZleceniePoId(1))
+                .ReturnsAsync(new Zlecenie());
+
+            _mockUzytkownicyService.Setup(u => u.PobierzPoId(1))
+                .ReturnsAsync(new Uzytkownik());
+
+            _mockUzytkownicyService.Setup(u => u.PobierzPoId(2))
+                .ReturnsAsync(new Uzytkownik());
+
+            var result = await _controller.AktualizujZlecenie(1, dto);
+
+            Assert.IsType<NoContentResult>(result);
+        }
+
+        [Fact]
+        public async Task UsunZlecenie_ReturnsNotFound_WhenNotExists()
+        {
+            _mockZleceniaService.Setup(z => z.PobierzZleceniePoId(1))
+                .ReturnsAsync((Zlecenie)null);
+
+            var result = await _controller.UsunZlecenie(1);
+
+            var notFound = Assert.IsType<NotFoundObjectResult>(result);
+            Assert.Equal("Zlecenie o takim id nie istnieje", notFound.Value);
+        }
+
+        [Fact]
+        public async Task UsunZlecenie_ReturnsNoContent_WhenExists()
+        {
+            _mockZleceniaService.Setup(z => z.PobierzZleceniePoId(1))
+                .ReturnsAsync(new Zlecenie());
+
+            _mockZleceniaService.Setup(z => z.Usun(1))
+                .Returns(Task.CompletedTask);
+
+            var result = await _controller.UsunZlecenie(1);
+
+            Assert.IsType<NoContentResult>(result);
+        }
     }
 }
