@@ -2,11 +2,10 @@
 using IDAL;
 using Model;
 using Moq;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using Xunit;
 
 namespace UnitTesting.ServiceTests
 {
@@ -22,9 +21,8 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PobierzWszystkiePosortowane_ZwracaZleceniaPosortowaneMalejaco()
+        public async Task PobierzWszystkiePosortowane_ZwracaZleceniaPosortowaneMalejaco()
         {
-            //Każdy test ma mieć swoje własne odizolowane repozytorium danych
             var zlecenia = new List<Zlecenie>
             {
                 new Zlecenie { ZlecenieId = 1 },
@@ -32,10 +30,9 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { ZlecenieId = 3 }
             };
 
-            //W każdym teście repozytorium jest od nowa setupowane
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-            var wynik = _service.PobierzPosortowaneZlecenia().ToList();
+            var wynik = (await _service.PobierzPosortowaneZlecenia()).ToList();
 
             Assert.Equal(3, wynik.Count);
             Assert.Equal(3, wynik[0].ZlecenieId);
@@ -44,7 +41,7 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PobierzZleceniaWgStatusu_ZwracaTylkoZleceniaZOdpowiednimStatusem()
+        public async Task PobierzZleceniaWgStatusu_ZwracaTylkoZleceniaZOdpowiednimStatusem()
         {
             var zlecenia = new List<Zlecenie>
             {
@@ -53,16 +50,16 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { Status = StatusZlecenia.Zakonczone }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-            var wynik = _service.PobierzZleceniaWgStatusu(StatusZlecenia.Nowe).ToList();
+            var wynik = (await _service.PobierzZleceniaWgStatusu(StatusZlecenia.Nowe)).ToList();
 
             Assert.Single(wynik);
             Assert.Equal(StatusZlecenia.Nowe, wynik[0].Status);
         }
 
         [Fact]
-        public void PobierzZleceniaUzytkownika_JakoZleceniodawca_ZwracaZleceniaUzytkownika()
+        public async Task PobierzZleceniaUzytkownika_JakoZleceniodawca_ZwracaZleceniaUzytkownika()
         {
             var zlecenia = new List<Zlecenie>
             {
@@ -71,16 +68,16 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { ZleceniodawcaId = 11 }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-            var wynik = _service.PobierzZleceniaUzytkownika(10, true).ToList();
+            var wynik = (await _service.PobierzZleceniaUzytkownika(10, true)).ToList();
 
             Assert.Equal(2, wynik.Count);
             Assert.All(wynik, z => Assert.Equal(10, z.ZleceniodawcaId));
         }
 
         [Fact]
-        public void PobierzZleceniaUzytkownika_JakoWykonawca_ZwracaZleceniaUzytkownika()
+        public async Task PobierzZleceniaUzytkownika_JakoWykonawca_ZwracaZleceniaUzytkownika()
         {
             var zlecenia = new List<Zlecenie>
             {
@@ -89,16 +86,16 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie { WykonawcaId = 20 }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-            var wynik = _service.PobierzZleceniaUzytkownika(20, false).ToList();
+            var wynik = (await _service.PobierzZleceniaUzytkownika(20, false)).ToList();
 
             Assert.Equal(2, wynik.Count);
             Assert.All(wynik, z => Assert.Equal(20, z.WykonawcaId));
         }
 
         [Fact]
-        public void PoliczZlecenia_ZwracaPoprawnaLiczbeZlecen()
+        public async Task PoliczZlecenia_ZwracaPoprawnaLiczbeZlecen()
         {
             var zlecenia = new List<Zlecenie>
             {
@@ -107,43 +104,42 @@ namespace UnitTesting.ServiceTests
                 new Zlecenie()
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-
-            var wynik = _service.PoliczZlecenia();
+            var wynik = await _service.PoliczZlecenia();
 
             Assert.Equal(3, wynik);
         }
 
         [Fact]
-        public void PobierzWszystkiePosortowane_PustaLista_ZwracaPustaListe()
+        public async Task PobierzWszystkiePosortowane_PustaLista_ZwracaPustaListe()
         {
             var pustaLista = new List<Zlecenie>();
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(pustaLista);
 
-            var wynik = _service.PobierzPosortowaneZlecenia().ToList();
+            var wynik = (await _service.PobierzPosortowaneZlecenia()).ToList();
 
             Assert.Empty(wynik);
         }
 
         [Fact]
-        public void PobierzZleceniaWgStatusu_NieistniejacyStatus_ZwracaPustaListe()
+        public async Task PobierzZleceniaWgStatusu_NieistniejacyStatus_ZwracaPustaListe()
         {
             var zlecenia = new List<Zlecenie> { new Zlecenie { Status = StatusZlecenia.Nowe } };
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-            var wynik = _service.PobierzZleceniaWgStatusu(StatusZlecenia.Zakonczone).ToList();
+            var wynik = (await _service.PobierzZleceniaWgStatusu(StatusZlecenia.Zakonczone)).ToList();
 
             Assert.Empty(wynik);
         }
 
         [Fact]
-        public void PobierzZleceniaUzytkownika_NieistniejacyUzytkownik_ZwracaPustaListe()
+        public async Task PobierzZleceniaUzytkownika_NieistniejacyUzytkownik_ZwracaPustaListe()
         {
             var zlecenia = new List<Zlecenie> { new Zlecenie { ZleceniodawcaId = 10 } };
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zlecenia.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zlecenia);
 
-            var wynik = _service.PobierzZleceniaUzytkownika(999, true).ToList();
+            var wynik = (await _service.PobierzZleceniaUzytkownika(999, true)).ToList();
 
             Assert.Empty(wynik);
         }

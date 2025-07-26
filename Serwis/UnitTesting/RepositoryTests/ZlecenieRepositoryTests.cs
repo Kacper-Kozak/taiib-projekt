@@ -2,223 +2,181 @@ using DAL;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Xunit;
 
-namespace UnitTesting.RepositoryTests;
-
-public class ZlecenieRepositoryTests : IDisposable
+namespace UnitTesting.RepositoryTests
 {
-    private readonly DbContextOptions<DbSerwis> _options;
-    private readonly DbSerwis _context;
-
-    public ZlecenieRepositoryTests()
+    public class ZlecenieRepositoryTests : IDisposable
     {
-        _options = new DbContextOptionsBuilder<DbSerwis>()
-            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
-            .Options;
-        _context = new DbSerwis(_options);
+        private readonly DbContextOptions<DbSerwis> _options;
+        private readonly DbSerwis _context;
 
-        WygenerujDane();
-    }
-
-    public void Dispose()
-    {
-        _context.Dispose();
-    }
-
-    private void WygenerujDane()
-    {
-        var zlecenie1 = new Zlecenie()
+        public ZlecenieRepositoryTests()
         {
-            ZlecenieId = 1,
-            Opis = "Opis11",
-            Zleceniodawca = new Uzytkownik()
-            {
-                Nazwa = "User 1",
-                Haslo = "haslo1", // Dodane has這
-                Rola = RolaUzytkownika.Klient // Dodana rola
-            },
-            Wykonawca = new Uzytkownik()
-            {
-                Nazwa = "User 2",
-                Haslo = "haslo2", // Dodane has這
-                Rola = RolaUzytkownika.Pracownik // Dodana rola
-            },
-            Sprzety = new List<Sprzet>
-            {
-                new()
-                {
-                    SprzetId = 1,
-                    Nazwa = "Sprzet 1",
-                    NrSeryjny = "123",
-                    Typ = "Typ 1"
-                }
-            }
-        };
+            _options = new DbContextOptionsBuilder<DbSerwis>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString())
+                .Options;
+            _context = new DbSerwis(_options);
+            WygenerujDane();
+        }
 
-        var zlecenie2 = new Zlecenie
+        public void Dispose() => _context.Dispose();
+
+        private void WygenerujDane()
         {
-            ZlecenieId = 2,
-            Opis = "Opis22",
-            Zleceniodawca = new Uzytkownik()
+            var zlecenie1 = new Zlecenie
             {
-                Nazwa = "User 3",
-                Haslo = "haslo3", // Dodane has這
-                Rola = RolaUzytkownika.Klient // Dodana rola
-            },
-            Wykonawca = new Uzytkownik()
-            {
-                Nazwa = "User 4",
-                Haslo = "haslo4", // Dodane has這
-                Rola = RolaUzytkownika.Pracownik // Dodana rola
-            },
-            Sprzety = new List<Sprzet>
-            {
-                new()
+                ZlecenieId = 1,
+                Opis = "Opis11",
+                Zleceniodawca = new Uzytkownik { Nazwa = "User 1", Haslo = "haslo1", Rola = RolaUzytkownika.Klient },
+                Wykonawca = new Uzytkownik { Nazwa = "User 2", Haslo = "haslo2", Rola = RolaUzytkownika.Pracownik },
+                Sprzety = new List<Sprzet>
                 {
-                    SprzetId = 2,
-                    Nazwa = "Sprzet 2",
-                    NrSeryjny = "12456",
-                    Typ = "Typ 2"
+                    new Sprzet { SprzetId = 1, Nazwa = "Sprzet 1", NrSeryjny = "123", Typ = "Typ 1" }
                 }
-            }
-        };
+            };
 
-        _context.Zlecenia.AddRange(zlecenie1, zlecenie2);
-        _context.SaveChanges();
-    }
+            var zlecenie2 = new Zlecenie
+            {
+                ZlecenieId = 2,
+                Opis = "Opis22",
+                Zleceniodawca = new Uzytkownik { Nazwa = "User 3", Haslo = "haslo3", Rola = RolaUzytkownika.Klient },
+                Wykonawca = new Uzytkownik { Nazwa = "User 4", Haslo = "haslo4", Rola = RolaUzytkownika.Pracownik },
+                Sprzety = new List<Sprzet>
+                {
+                    new Sprzet { SprzetId = 2, Nazwa = "Sprzet 2", NrSeryjny = "12456", Typ = "Typ 2" }
+                }
+            };
 
-    [Fact]
-    public void ZleceniePobierzWszystkie_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
-        var result = repository.PobierzWszystkie();
+            _context.Zlecenia.AddRange(zlecenie1, zlecenie2);
+            _context.SaveChanges();
+        }
 
-        result.Should().HaveCount(2);
-        result.Should().NotBeNull();
-    }
-
-    [Fact]
-    public void ZleceniePobierzPoId_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
-        var result = repository.PobierzPoId(1);
-
-        result.Should().NotBeNull();
-        result.Opis.Should().Be("Opis11");
-    }
-
-    [Fact]
-    public void ZleceniePobierzPoId_ZlecenieNieIstnieje_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
-        var result = repository.PobierzPoId(int.MinValue);
-
-        result.Should().BeNull();
-    }
-
-    [Fact]
-    public void ZlecenieDodaj_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
-
-        var nowe = new Zlecenie
+        [Fact]
+        public async Task ZleceniePobierzWszystkie_Test()
         {
-            ZlecenieId = 3,
-            Opis = "Dodane zlecenie",
-            Zleceniodawca = new Uzytkownik()
+            var repository = new ZlecenieRepository(_context);
+            var result = await repository.PobierzWszystkie();
+
+            result.Should().HaveCount(2);
+            result.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task ZleceniePobierzPoId_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+            var result = await repository.PobierzPoId(1);
+
+            result.Should().NotBeNull();
+            result.Opis.Should().Be("Opis11");
+        }
+
+        [Fact]
+        public async Task ZleceniePobierzPoId_ZlecenieNieIstnieje_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+            var result = await repository.PobierzPoId(int.MinValue);
+
+            result.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task ZlecenieDodaj_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+
+            var nowe = new Zlecenie
             {
-                Nazwa = "Dodany u篡tkownik 1",
-                Haslo = "haslo5", // Dodane has這
-                Rola = RolaUzytkownika.Klient // Dodana rola
-            },
-            Wykonawca = new Uzytkownik()
-            {
-                Nazwa = "Dodany u篡tkownik 2",
-                Haslo = "haslo6", // Dodane has這
-                Rola = RolaUzytkownika.Pracownik // Dodana rola
-            },
-            Sprzety = new List<Sprzet>
-            {
-                new()
+                ZlecenieId = 3,
+                Opis = "Dodane zlecenie",
+                Zleceniodawca = new Uzytkownik { Nazwa = "Dodany u篡tkownik 1", Haslo = "haslo5", Rola = RolaUzytkownika.Klient },
+                Wykonawca = new Uzytkownik { Nazwa = "Dodany u篡tkownik 2", Haslo = "haslo6", Rola = RolaUzytkownika.Pracownik },
+                Sprzety = new List<Sprzet>
                 {
-                    SprzetId = 3,
-                    Nazwa = "Sprzet 3",
-                    NrSeryjny = "124563233",
-                    Typ = "Typ 77"
+                    new Sprzet { SprzetId = 3, Nazwa = "Sprzet 3", NrSeryjny = "124563233", Typ = "Typ 77" }
                 }
-            }
-        };
+            };
 
-        repository.Dodaj(nowe);
-        repository.Zapisz();
+            await repository.Dodaj(nowe);
+            await repository.Zapisz();
 
-        var result = repository.PobierzPoId(3);
+            var result = await repository.PobierzPoId(3);
 
-        result.Should().NotBeNull();
-        result.Opis.Should().Be("Dodane zlecenie");
-        repository.PobierzWszystkie().Should().HaveCount(3);
-    }
+            result.Should().NotBeNull();
+            result.Opis.Should().Be("Dodane zlecenie");
 
-    [Fact]
-    public void ZlecenieDodaj_PusteZlecenie_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
+            var all = await repository.PobierzWszystkie();
+            all.Should().HaveCount(3);
+        }
 
-        Action act = () =>
-            repository.Dodaj(null);
+        [Fact]
+        public async Task ZlecenieDodaj_PusteZlecenie_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
 
-        act.Should().Throw<ArgumentNullException>();
-        repository.PobierzWszystkie().Should().HaveCount(2);
-    }
+            Func<Task> act = async () => await repository.Dodaj(null);
 
-    [Fact]
-    public void ZlecenieUsun_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
-        repository.Usun(1);
-        repository.Zapisz();
-        var result = repository.PobierzPoId(1);
+            await act.Should().ThrowAsync<ArgumentNullException>();
 
-        result.Should().BeNull();
-        repository.PobierzWszystkie().Should().HaveCount(1);
-    }
+            var all = await repository.PobierzWszystkie();
+            all.Should().HaveCount(2);
+        }
 
-    [Fact]
-    public void ZlecenieUsun_PusteZlecenie_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
-        int count = repository.PobierzWszystkie().Count();
+        [Fact]
+        public async Task ZlecenieUsun_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+            await repository.Usun(1);
+            await repository.Zapisz();
 
-        Action act = () =>
-            repository.Usun(int.MinValue);
+            var result = await repository.PobierzPoId(1);
+            result.Should().BeNull();
 
-        act.Should().NotThrow<ArgumentNullException>();
-        repository.PobierzWszystkie().Should().HaveCount(count);
-    }
+            var all = await repository.PobierzWszystkie();
+            all.Should().HaveCount(1);
+        }
 
-    [Fact]
-    public void ZlecenieAktualizuj_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
+        [Fact]
+        public async Task ZlecenieUsun_PusteZlecenie_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+            var count = (await repository.PobierzWszystkie()).Count();
 
-        var zlecenie = repository.PobierzPoId(2);
-        zlecenie.Opis = "Opis1234";
+            Func<Task> act = async () => await repository.Usun(int.MinValue);
 
-        repository.Aktualizuj(zlecenie);
-        repository.Zapisz();
+            await act.Should().NotThrowAsync<ArgumentNullException>();
 
-        var result = repository.PobierzPoId(2);
-        result.Opis.Should().Be("Opis1234");
-    }
+            var all = await repository.PobierzWszystkie();
+            all.Should().HaveCount(count);
+        }
 
-    [Fact]
-    public void ZlecenieAktualizuj_PusteZlecenie_Test()
-    {
-        var repository = new ZlecenieRepository(_context);
+        [Fact]
+        public async Task ZlecenieAktualizuj_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+            var zlecenie = await repository.PobierzPoId(2);
+            zlecenie.Opis = "Opis1234";
 
-        Action act = () =>
-            repository.Aktualizuj(null);
+            await repository.Aktualizuj(zlecenie);
+            await repository.Zapisz();
 
-        act.Should().Throw<ArgumentNullException>();
+            var result = await repository.PobierzPoId(2);
+            result.Opis.Should().Be("Opis1234");
+        }
+
+        [Fact]
+        public async Task ZlecenieAktualizuj_PusteZlecenie_Test()
+        {
+            var repository = new ZlecenieRepository(_context);
+
+            Func<Task> act = async () => await repository.Aktualizuj(null);
+
+            await act.Should().ThrowAsync<ArgumentNullException>();
+        }
     }
 }

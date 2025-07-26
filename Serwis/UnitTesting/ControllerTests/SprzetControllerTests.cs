@@ -306,6 +306,4 @@ public class SprzetControllerTests
         var count = Assert.IsType<int>(okResult.Value);
         Assert.Equal(2, count);
     }
-
-
 }

@@ -1,4 +1,5 @@
 ﻿using API.Controllers;
+using API.DTO;
 using DAL.DTOs;
 using IBLL;
 using Microsoft.AspNetCore.Mvc;
@@ -158,7 +159,7 @@ public class FakeIZleceniaService : IZleceniaService
 
 
 public class WiadomosciControllerTesty
-    {
+{
     [Fact]
     public void Pobieranie_wszystkich_wiadomosci()
     {
@@ -212,7 +213,7 @@ public class WiadomosciControllerTesty
         var zleceniaSvc = new FakeIZleceniaService();
         var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
 
-        var newMsg = new Wiadomosc { Tresc = "Test", NadawcaId = 1, AdresatId = 2, ZlecenieId = 3, DataWyslania = DateTime.Today};
+        var newMsg = new WiadomoscDTO { Tresc = "Test", NadawcaId = 1, AdresatId = 2, ZlecenieId = 3, DataWyslania = DateTime.Today};
 
         var result = ctrl.Post(newMsg);
 
@@ -231,11 +232,19 @@ public class WiadomosciControllerTesty
         var zleceniaSvc = new FakeIZleceniaService();
         var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
 
-        var msg = new Wiadomosc { WiadomoscId = 1 };
+        var wiadomoscDTO = new WiadomoscDTO
+        {
+            Tresc = "Testowa wiadomość",
+            NadawcaId = 1,
+            AdresatId = 2,
+            ZlecenieId = 1,
+            DataWyslania = DateTime.Now
+        };
 
-        var result = ctrl.Put(2, msg);
+        var result = ctrl.Put(999, wiadomoscDTO);
 
-        Assert.IsType<BadRequestResult>(result);
+        var notFoundResult = Assert.IsType<NotFoundObjectResult>(result);
+        Assert.Equal("Wiadomość o takim id nie istnieje", notFoundResult.Value);
     }
 
     [Fact]
@@ -246,13 +255,26 @@ public class WiadomosciControllerTesty
         var zleceniaSvc = new FakeIZleceniaService();
         var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
 
-        var existing = svc.PobierzWszystkieWiadomosci().First();
-        existing.Tresc = "Nowa tresc";
+        int istniejąceId = 1;
 
-        var result = ctrl.Put(existing.WiadomoscId, existing);
+        var wiadomoscDTO = new WiadomoscDTO
+        {
+            Tresc = "Zaktualizowana treść",
+            NadawcaId = 1,
+            AdresatId = 2,
+            ZlecenieId = 1,
+            DataWyslania = DateTime.Now
+        };
 
-        Assert.IsType<NoContentResult>(result);
-        Assert.Equal("Nowa tresc", svc.PobierzWiadomoscPoId(existing.WiadomoscId).Tresc);
+        var result = ctrl.Put(istniejąceId, wiadomoscDTO);
+
+        var okResult = Assert.IsType<OkObjectResult>(result);
+        var zaktualizowana = Assert.IsType<Wiadomosc>(okResult.Value);
+
+        Assert.Equal(wiadomoscDTO.Tresc, zaktualizowana.Tresc);
+        Assert.Equal(wiadomoscDTO.NadawcaId, zaktualizowana.NadawcaId);
+        Assert.Equal(wiadomoscDTO.AdresatId, zaktualizowana.AdresatId);
+        Assert.Equal(wiadomoscDTO.ZlecenieId, zaktualizowana.ZlecenieId);
     }
 
     [Fact]
