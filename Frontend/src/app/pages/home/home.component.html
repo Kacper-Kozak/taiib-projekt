@@ -1,31 +1,37 @@
-<div class="header">
-  <div class="brand">
-    <span>Nazwa Serwisu</span>
-  </div>
-  <div class="logowanie">
-    <button class="btn">Zaloguj</button>
-    <button class="btn">Zarejestruj</button>
-  </div>
-</div>
-
 <div class="container">
-  <h2>Witamy w serwisie komputerowym</h2>
+  <h2 class="mb-4">Witamy w serwisie komputerowym</h2>
 
   <!-- Sekcja dla klienta -->
-  <div *ngIf="czyKlient" class="sekcja-klient">
-    <h2>Dla klientów</h2>
-    <button class="btn" [routerLink]="['/zleceniaForm']">Zgłoś zlecenie</button>
-    <button class="btn" [routerLink]="['/zlecenia']">Moje zlecenia</button>
-  </div>
+   @if (czyKlient) {
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h4 class="mb-0">Dla klientów</h4>
+        </div>
+        <div class="d-flex gap-3 flex-wrap">
+          <button class="btn" [routerLink]="['/zlecenia/dodaj']">Zgłoś zlecenie</button>
+          <button class="btn" [routerLink]="['/zlecenia']">Moje zlecenia</button>
+        </div>
+      </div>
+    </div>
+   }
 
   <!-- Sekcja dla pracownika -->
-  <div *ngIf="czyPracownik" class="sekcja-pracownik">
-    <h2>Dla pracowników</h2>
-    <button class="btn" [routerLink]="['/zlecenia']">Moje zlecenia</button>
-    <button class="btn" [routerLink]="['/zasoby']">Magazyn</button>
-    <button class="btn" [routerLink]="['/zamowienia']">Zamówienia</button>
-    <button class="btn" [routerLink]="['/zlecenia/wszystkie']">Zlecenia wszystkie</button>
-    <button class="btn" [routerLink]="['/sprzety']">Sprzęty</button>
-    <button class="btn" [routerLink]="['/uzytkownicy']">Użytkownicy</button>
-  </div>
+  @if (czyPracownik) {
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h4 class="mb-0">Dla pracowników</h4>
+        </div>
+        <div class="d-flex gap-3 flex-wrap">
+          <button class="btn" [routerLink]="['/zlecenia']">Moje zlecenia</button>
+          <button class="btn" [routerLink]="['/zasoby']">Magazyn</button>
+          <button class="btn" [routerLink]="['/zamowienia']">Zamówienia</button>
+          <button class="btn" [routerLink]="['/zlecenia/wszystkie']">Zlecenia wszystkie</button>
+          <button class="btn" [routerLink]="['/sprzety']">Sprzęty</button>
+          <button class="btn" [routerLink]="['/uzytkownicy']">Użytkownicy</button>
+        </div>
+      </div>
+    </div>
+  }
 </div>
