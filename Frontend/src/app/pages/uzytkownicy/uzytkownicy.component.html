@@ -1,10 +1,19 @@
 <div class="container">
-  <h2>Zarządzanie użytkownikami</h2>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 text-primary">Zarządzanie użytkownikami</h2>
+  </div>
 
-  <div *ngIf="komunikat" class="success-msg">{{ komunikat }}</div>
-  <div *ngIf="blad" class="error-msg">{{ blad }}</div>
+  <div class="d-flex flex-wrap gap-3 mb-3">
+    @if (komunikat) {
+      <div class="badge bg-success bg-opacity-10 text-success p-2">{{ komunikat }}</div>
+    }
 
-  <table class="users-table">
+    @if (blad) {
+      <div class="badge bg-danger bg-opacity-10 text-danger p-2">{{ blad }}</div>
+    }
+  </div>
+
+  <table class="table table-striped table-hover align-middle mb-0">
     <thead>
       <tr>
         <th>ID</th>
@@ -14,24 +23,29 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let u of uzytkownicy">
-        <td>{{ u.uzytkownikId }}</td>
-        <td>{{ u.nazwa }}</td>
-        <td *ngIf="!czyEdytowany(u.uzytkownikId)">
-          {{ u.rola === 1 ? 'Klient' : u.rola === 2 ? 'Pracownik' : u.rola }}
-        </td>
-        <td *ngIf="czyEdytowany(u.uzytkownikId)">
-          <select [(ngModel)]="u.rola">
+      @for (u of uzytkownicy; track $index) {
+        <tr>
+          <td>{{ u.uzytkownikId }}</td>
+          <td>{{ u.nazwa }}</td>
+          <td *ngIf="!czyEdytowany(u.uzytkownikId)">
+            {{ u.rola === 1 ? 'Klient' : u.rola === 2 ? 'Pracownik' : u.rola }}
+          </td>
+          <td *ngIf="czyEdytowany(u.uzytkownikId)">
+            <select class="form-select" [(ngModel)]="u.rola">
               <option [ngValue]="1">Klient</option>
-                <option [ngValue]="2">Pracownik</option>
-          </select>
-        </td>
-        <td>
-          <button *ngIf="!czyEdytowany(u.uzytkownikId)" (click)="rozpocznijEdycje(u.uzytkownikId)">Edytuj</button>
-          <button *ngIf="czyEdytowany(u.uzytkownikId)" (click)="zapiszZmiany(u)">Zapisz</button>
-          <button *ngIf="czyEdytowany(u.uzytkownikId)" (click)="anulujEdycje()">Anuluj</button>
-        </td>
-      </tr>
+              <option [ngValue]="2">Pracownik</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn btn-primary btn-sm me-1" *ngIf="!czyEdytowany(u.uzytkownikId)"
+              (click)="rozpocznijEdycje(u.uzytkownikId)">Edytuj</button>
+            <button class="btn btn-primary btn-sm me-1" *ngIf="czyEdytowany(u.uzytkownikId)"
+              (click)="zapiszZmiany(u)">Zapisz</button>
+            <button class="btn btn-primary btn-sm me-1" *ngIf="czyEdytowany(u.uzytkownikId)"
+              (click)="anulujEdycje()">Anuluj</button>
+          </td>
+        </tr>
+      }
     </tbody>
   </table>
 </div>
