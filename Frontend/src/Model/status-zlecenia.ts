@@ -1,5 +1,5 @@
 export enum StatusZlecenia {
-  Nowe = 0,
-  WTrakcie = 1,
-  Zakonczone = 2
+  Nowe = 1,
+  WTrakcie = 2,
+  Zakonczone = 3
 }

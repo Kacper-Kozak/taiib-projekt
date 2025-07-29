@@ -27,7 +27,6 @@ export class ZlecenieWszystkieComponent implements OnInit {
 
   ngOnInit(): void {
     this.uzytkownikId = this.tokenService.getUserId();
-    console.log("ID użytkownika z tokena:", this.uzytkownikId);
     this.pobierzWszystkieZlecenia();
   }
 
@@ -74,7 +73,7 @@ export class ZlecenieWszystkieComponent implements OnInit {
 
       const zaktualizowaneZlecenie: ZleceniePutDTO = {
         opis: zlecenie.opis,
-        status: statusMapping[zlecenie.status] || StatusZlecenia.Nowe,
+        status: statusMapping[zlecenie.status] || StatusZlecenia.WTrakcie,
         zleceniodawcaId: zlecenie.zleceniodawcaId,
         wykonawcaId: this.uzytkownikId
       };
