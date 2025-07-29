@@ -5,8 +5,8 @@ using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using Xunit;
 
 namespace UnitTesting.ServiceTests
 {
@@ -22,9 +22,8 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PobierzWszystkiePosortowane_ZwracaPosortowanaListePoNazwie()
+        public async Task PobierzWszystkiePosortowane_ZwracaPosortowanaListePoNazwie()
         {
-            //Każdy test ma mieć swoje własne odizolowane repozytorium danych
             var zasoby = new List<Zasob>
             {
                 new Zasob { Nazwa = "C" },
@@ -32,18 +31,18 @@ namespace UnitTesting.ServiceTests
                 new Zasob { Nazwa = "B" }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zasoby);
 
-            var wynik = _service.PobierzPosortowaneZasoby().ToList();
+            var wynik = await _service.PobierzPosortowaneZasoby();
 
-            Assert.Equal(3, wynik.Count);
-            Assert.Equal("A", wynik[0].Nazwa);
-            Assert.Equal("B", wynik[1].Nazwa);
-            Assert.Equal("C", wynik[2].Nazwa);
+            Assert.Equal(3, wynik.Count());
+            Assert.Equal("A", wynik.ElementAt(0).Nazwa);
+            Assert.Equal("B", wynik.ElementAt(1).Nazwa);
+            Assert.Equal("C", wynik.ElementAt(2).Nazwa);
         }
 
         [Fact]
-        public void PobierzZasobyPonizejStanu_ZwracaZasobyZIlosciaPonizejMin()
+        public async Task PobierzZasobyPonizejStanu_ZwracaZasobyZIlosciaPonizejMin()
         {
             var zasoby = new List<Zasob>
             {
@@ -52,28 +51,28 @@ namespace UnitTesting.ServiceTests
                 new Zasob { Nazwa = "Z", Ilosc = 10 }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zasoby);
 
-            var wynik = _service.PobierzZasobyPonizejStanu(6).ToList();
+            var wynik = await _service.PobierzZasobyPonizejStanu(6);
 
-            Assert.Equal(2, wynik.Count);
+            Assert.Equal(2, wynik.Count());
             Assert.Contains(wynik, z => z.Nazwa == "X");
             Assert.Contains(wynik, z => z.Nazwa == "Y");
             Assert.DoesNotContain(wynik, z => z.Nazwa == "Z");
         }
 
         [Fact]
-        public void PobierzZasobPoId_ZwracaZasobODanymId()
+        public async Task PobierzZasobPoId_ZwracaZasobODanymId()
         {
-            var zasob = new Zasob 
-            { 
-                ZasobId = 123, 
-                Nazwa = "Produkt123" 
+            var zasob = new Zasob
+            {
+                ZasobId = 123,
+                Nazwa = "Produkt123"
             };
 
-            _mockRepo.Setup(r => r.PobierzPoId(123)).Returns(zasob);
+            _mockRepo.Setup(r => r.PobierzPoId(123)).ReturnsAsync(zasob);
 
-            var wynik = _service.PobierzZasobPoId(123);
+            var wynik = await _service.PobierzZasobPoId(123);
 
             Assert.NotNull(wynik);
             Assert.Equal(123, wynik.ZasobId);
@@ -81,24 +80,24 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PoliczZasoby_ZwracaLiczbeZasobow()
+        public async Task PoliczZasoby_ZwracaLiczbeZasobow()
         {
             var zasoby = new List<Zasob>
             {
-                new Zasob(), 
-                new Zasob(), 
+                new Zasob(),
+                new Zasob(),
                 new Zasob()
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable()); ;
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zasoby);
 
-            var liczba = _service.PoliczZasoby();
+            var liczba = await _service.PoliczZasoby();
 
             Assert.Equal(3, liczba);
         }
 
         [Fact]
-        public void SumarycznaIloscZasobow_ZwracaPoprawnaSumeIlosci()
+        public async Task SumarycznaIloscZasobow_ZwracaPoprawnaSumeIlosci()
         {
             var zasoby = new List<Zasob>
             {
@@ -107,41 +106,40 @@ namespace UnitTesting.ServiceTests
                 new Zasob { Ilosc = 10 }
             };
 
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zasoby);
 
-            var suma = _service.SumarycznaIloscZasobow();
+            var suma = await _service.SumarycznaIloscZasobow();
 
             Assert.Equal(20, suma);
         }
 
         [Fact]
-        public void PobierzPosortowaneZasoby_PustaLista_ZwracaPustaListe()
+        public async Task PobierzPosortowaneZasoby_PustaLista_ZwracaPustaListe()
         {
-            
             var pustaLista = new List<Zasob>();
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
-            var wynik = _service.PobierzPosortowaneZasoby().ToList();
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(pustaLista);
+            var wynik = await _service.PobierzPosortowaneZasoby();
 
             Assert.Empty(wynik);
         }
 
         [Fact]
-        public void PobierzZasobPoId_NieistniejaceId_ZwracaNull()
+        public async Task PobierzZasobPoId_NieistniejaceId_ZwracaNull()
         {
-            _mockRepo.Setup(r => r.PobierzPoId(999)).Returns((Zasob)null);
+            _mockRepo.Setup(r => r.PobierzPoId(999)).ReturnsAsync((Zasob)null);
 
-            var wynik = _service.PobierzZasobPoId(999);
+            var wynik = await _service.PobierzZasobPoId(999);
 
             Assert.Null(wynik);
         }
 
         [Fact]
-        public void PobierzZasobyPonizejStanu_UjemnyMin_ZwracaPustaListe()
+        public async Task PobierzZasobyPonizejStanu_UjemnyMin_ZwracaPustaListe()
         {
             var zasoby = new List<Zasob> { new Zasob { Ilosc = 5 } };
-            _mockRepo.Setup(r => r.PobierzWszystkie()).Returns(zasoby.AsQueryable());
+            _mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(zasoby);
 
-            var wynik = _service.PobierzZasobyPonizejStanu(-1).ToList();
+            var wynik = await _service.PobierzZasobyPonizejStanu(-1);
 
             Assert.Empty(wynik);
         }

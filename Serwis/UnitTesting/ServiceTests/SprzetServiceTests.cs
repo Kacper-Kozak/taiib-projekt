@@ -5,6 +5,7 @@ using Xunit;
 using Model;
 using IDAL;
 using BLL;
+using System.Threading.Tasks;
 
 namespace UnitTesting.ServiceTests
 {
@@ -18,7 +19,7 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PobierzWszystkoPosortowane()
+        public async Task PobierzWszystkoPosortowane()
         {
             var testSprzety = new List<Sprzet>
             {
@@ -28,10 +29,10 @@ namespace UnitTesting.ServiceTests
             };
 
             mockRepo.Setup(r => r.PobierzWszystkie())
-        .Returns(testSprzety.AsQueryable());
+                .ReturnsAsync(testSprzety.AsQueryable());
 
             var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
-            var sortedEquipments = zarzadzanieSprzetem.PobierzPosortowaneSprzety().ToList();
+            var sortedEquipments = (await zarzadzanieSprzetem.PobierzPosortowaneSprzety()).ToList();
 
             Assert.Equal(3, sortedEquipments.Count);
             Assert.Equal("Klawiatura", sortedEquipments[0].Nazwa);
@@ -48,11 +49,10 @@ namespace UnitTesting.ServiceTests
                 }
             }
             Assert.True(isSorted, "Sprzęty nie są posortowane po nazwie");
-
         }
 
         [Fact]
-        public void PoliczSprzety()
+        public async Task PoliczSprzety()
         {
             var testSprzety = new List<Sprzet>
             {
@@ -62,36 +62,35 @@ namespace UnitTesting.ServiceTests
             };
 
             mockRepo.Setup(r => r.PobierzWszystkie())
-                .Returns(testSprzety.AsQueryable());
-
+                .ReturnsAsync(testSprzety.AsQueryable());
 
             var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
-            int count = zarzadzanieSprzetem.PoliczSprzety();
+            int count = await zarzadzanieSprzetem.PoliczSprzety();
             Assert.Equal(3, count);
 
             mockRepo.Verify(r => r.PobierzWszystkie(), Times.Once);
         }
 
         [Fact]
-        public void PobierzPosortowaneSprzety_PustaLista_ZwracaPustąListę()
+        public async Task PobierzPosortowaneSprzety_PustaLista_ZwracaPustąListę()
         {
             mockRepo.Setup(r => r.PobierzWszystkie())
-                .Returns(new List<Sprzet>().AsQueryable());
+                .ReturnsAsync(new List<Sprzet>().AsQueryable());
 
             var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
-            var sortedEquipments = zarzadzanieSprzetem.PobierzPosortowaneSprzety().ToList();
+            var sortedEquipments = (await zarzadzanieSprzetem.PobierzPosortowaneSprzety()).ToList();
 
             Assert.Empty(sortedEquipments);
         }
 
         [Fact]
-        public void PoliczSprzety_PustaLista_ZwracaZero()
+        public async Task PoliczSprzety_PustaLista_ZwracaZero()
         {
             mockRepo.Setup(r => r.PobierzWszystkie())
-                .Returns(new List<Sprzet>().AsQueryable());
+                .ReturnsAsync(new List<Sprzet>().AsQueryable());
 
             var zarzadzanieSprzetem = new SprzetService(mockRepo.Object);
-            int count = zarzadzanieSprzetem.PoliczSprzety();
+            int count = await zarzadzanieSprzetem.PoliczSprzety();
 
             Assert.Equal(0, count);
         }
