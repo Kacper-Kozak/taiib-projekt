@@ -14,19 +14,19 @@
             
             @if(tokenService.isEmployee()) {
               <li class="nav-item">
-                <a class="nav-link text-white" [routerLink]="['zlecenia/wszystkie']">Zlecenia wszystkie</a>
+                <a class="nav-link text-white" [routerLink]="['zlecenia/wszystkie']">Zlecenia</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link text-white" [routerLink]="['zasoby']">Magazyn</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link text-white" [routerLink]="['zamowienia']">Zamowienia</a>
+                <a class="nav-link text-white" [routerLink]="['zamowienia']">Zamówienia</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link text-white" [routerLink]="['sprzety']">Sprzety</a>
+                <a class="nav-link text-white" [routerLink]="['sprzety']">Sprzęty</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link text-white" [routerLink]="['uzytkownicy']">Uzytkownicy</a>
+                <a class="nav-link text-white" [routerLink]="['uzytkownicy']">Użytkownicy</a>
               </li>
             } @else {
               <li class="nav-item">
@@ -35,7 +35,10 @@
             }
           } @else {
             <li class="nav-item">
-              <a class="nav-link text-white" [routerLink]="['login']">Logowanie</a>
+              <a class="nav-link text-white" [routerLink]="['logowanie']">Logowanie</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" [routerLink]="['rejestracja']">Rejestracja</a>
             </li>
           }
         </ul>
@@ -43,25 +46,28 @@
     </aside>
 
     <main class="w-100 vh-100 bg-body-tertiary overflow-auto">
-      <nav class="navbar navbar-expand-lg navbar-light bg-white mb-3">
-        <div class="container-fluid">
-          <button class="navbar-toggler" type="button" (click)="toggleSidebar()">
-            &#9776;
-          </button>
+      @if (tokenService.isLoggedIn()) {
+        <nav class="navbar navbar-expand-lg navbar-light bg-white mb-3">
+          <div class="container-fluid">
+            <button class="navbar-toggler" type="button" (click)="toggleSidebar()">
+              &#9776;
+            </button>
 
-          <button class="navbar-toggler" type="button" (click)="isMenuCollapsed = !isMenuCollapsed">
-            &#9776;
-          </button>
+            <button class="navbar-toggler" type="button" (click)="isMenuCollapsed = !isMenuCollapsed">
+              &#9776;
+            </button>
 
-          <div [ngbCollapse]="isMenuCollapsed" class="collapse navbar-collapse">
-            <ul class="navbar-nav ms-auto">
-              <li class="nav-item">
-                <button class="btn btn-link nav-link" (click)="logout()">Wyloguj</button>
-              </li>
-            </ul>
+            
+            <div [ngbCollapse]="isMenuCollapsed" class="collapse navbar-collapse">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <button class="btn btn-link nav-link" (click)="logout()">Wyloguj</button>
+                </li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      }
 
       <div class="container mt-4">
         <router-outlet />

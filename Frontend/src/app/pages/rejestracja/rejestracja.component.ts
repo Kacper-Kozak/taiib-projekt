@@ -14,6 +14,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class RejestracjaComponent {
   registerForm: FormGroup;
   isLoading = false;
+  errorMsg: string | null = null;
 
   constructor(
     private fb: FormBuilder, 
@@ -38,11 +39,10 @@ export class RejestracjaComponent {
           console.error(res);
           this.isLoading = false;
         
-          let errorMsg = '';
           if (res.status == 0) {
-            errorMsg = 'Nie udało się połączyć z serwerem';
+            this.errorMsg = 'Nie udało się połączyć z serwerem';
           } else {
-            errorMsg = res.statusText;
+            this.errorMsg = res.error.detail;
           }
         }
       });

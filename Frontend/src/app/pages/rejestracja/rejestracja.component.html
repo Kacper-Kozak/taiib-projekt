@@ -1,5 +1,8 @@
 <main class="w-100 d-flex flex-column vh-100 align-items-center">
-  <form class="d-flex flex-column bg-white p-4" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  @if (errorMsg) {
+    <div class="alert alert-danger">{{ errorMsg }}</div>
+  }
+  <form class="d-flex flex-column bg-white p-4 mt-5" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
     <h2 class="mb-3">Tworzenie konta</h2>
     <input class="form-control mb-3" type="text" formControlName="nazwa" placeholder="Nazwa">
     <input class="form-control mb-3" type="password" formControlName="haslo" placeholder="Hasło">
