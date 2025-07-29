@@ -2,6 +2,7 @@ using DAL;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Model;
+using System.Threading.Tasks;
 
 namespace UnitTesting.RepositoryTests;
 
@@ -48,36 +49,36 @@ public class ZasobRepositoryTests : IDisposable
     }
     
     [Fact]
-    public void ZasobPobierzWszystkie_Test()
+    public async Task ZasobPobierzWszystkie_Test()
     {
         var repository = new ZasobRepository(_context);
-        var result = repository.PobierzWszystkie().ToList();
+        var result = (await repository.PobierzWszystkie()).ToList();
 
         result.Should().HaveCount(2);
         result.Should().AllBeOfType<Zasob>();
     }
 
     [Fact]
-    public void ZasobPobierzPoId_Test()
+    public async Task ZasobPobierzPoId_Test()
     {
         var repository = new ZasobRepository(_context);
-        var result = repository.PobierzPoId(1);
+        var result = await repository.PobierzPoId(1);
 
         result.Should().NotBeNull();
         result.Nazwa.Should().Be("Zasob 1");
     }
 
     [Fact]
-    public void ZasobPobierzPoId_ZasobNieIstnieje_Test()
+    public async Task ZasobPobierzPoId_ZasobNieIstnieje_Test()
     {
         var repository = new ZasobRepository(_context);
-        var result = repository.PobierzPoId(int.MinValue);
+        var result = await repository.PobierzPoId(int.MinValue);
 
         result.Should().BeNull();
     }
     
     [Fact]
-    public void ZasobDodaj_Test()
+    public async Task ZasobDodaj_Test()
     {
         var nowyZasob = new Zasob
         {
@@ -89,71 +90,74 @@ public class ZasobRepositoryTests : IDisposable
         
         var repository = new ZasobRepository(_context);
 
-        repository.Dodaj(nowyZasob);
-        repository.Zapisz();
+        await repository.Dodaj(nowyZasob);
+        await repository.Zapisz();
 
-        var result = repository.PobierzPoId(3);
+        var result = await repository.PobierzPoId(3);
         result.Should().NotBeNull();
         result.Nazwa.Should().Be("Zasob 3");
     }
 
     [Fact]
-    public void ZasobDodaj_PustyZasob_Test()
+    public async Task ZasobDodaj_PustyZasob_Test()
     {
         var repository = new ZasobRepository(_context);
 
-        Action act = () =>
-            repository.Dodaj(null);
+        Func<Task> act = async () =>
+            await repository.Dodaj(null);
 
-        act.Should().Throw<ArgumentNullException>();
+        await act.Should().ThrowAsync<ArgumentNullException>();
     }
 
     [Fact]
-    public void ZasobUsun_Test()
+    public async Task ZasobUsun_Test()
     {
         var repository = new ZasobRepository(_context);
-        repository.Usun(1);
-        repository.Zapisz();
+        
+        await repository.Usun(1);
+        await repository.Zapisz();
 
-        var result = repository.PobierzPoId(1);
+        var result = await repository.PobierzPoId(1);
         result.Should().BeNull();
     }
 
     [Fact]
-    public void ZasobUsun_PustyZasob_Test()
+    public async Task ZasobUsun_PustyZasob_Test()
     {
         var repository = new ZasobRepository(_context);
-        int count = repository.PobierzWszystkie().Count();
+        int count = (await repository.PobierzWszystkie()).Count();
 
-        Action act = () =>
-            repository.Usun(int.MinValue);
+        Func<Task> act = async () =>
+            await repository.Usun(int.MinValue);
 
-        act.Should().NotThrow<ArgumentNullException>();
-        repository.PobierzWszystkie().Should().HaveCount(count);
+        await act.Should().NotThrowAsync<ArgumentNullException>();
+        (await repository.PobierzWszystkie()).Should().HaveCount(count);
     }
 
     [Fact]
-    public void ZasobAktualizuj_Test()
+    public async Task ZasobAktualizuj_Test()
     {
         var repository = new ZasobRepository(_context);
-        var zasob = repository.PobierzPoId(2);
+        var zasob = await repository.PobierzPoId(2);
+        zasob.Should().NotBeNull();
         zasob.Nazwa = "Zasob 2 nowy";
 
-        repository.Aktualizuj(zasob);
-        repository.Zapisz();
+        await repository.Aktualizuj(zasob);
+        await repository.Zapisz();
 
-        var result = repository.PobierzPoId(2);
+        var result = await repository.PobierzPoId(2);
+        result.Should().NotBeNull();
         result.Nazwa.Should().Be("Zasob 2 nowy");
     }
 
     [Fact]
-    public void ZasobAktualizuj_PustyZasob_Test()
+    public async Task ZasobAktualizuj_PustyZasob_Test()
     {
         var repository = new ZasobRepository(_context);
 
-        Action act = () =>
-            repository.Aktualizuj(null);
+        Func<Task> act = async () =>
+            await repository.Aktualizuj(null);
 
-        act.Should().Throw<ArgumentNullException>();
+        await act.Should().ThrowAsync<ArgumentNullException>();
     }
 }

@@ -53,55 +53,55 @@ namespace UnitTesting.RepositoryTests
         }
 
         [Fact]
-        public void SprzetPobierzWszystkie_Test()
+        public async Task SprzetPobierzWszystkie_Test()
         {
             var repository = new SprzetRepository(_context);
-            var result = repository.PobierzWszystkie().ToList();
+            var result = (await repository.PobierzWszystkie()).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllBeOfType<Sprzet>();
         }
 
         [Fact]
-        public void SprzetPobierzPoId_Test()
+        public async Task SprzetPobierzPoId_Test()
         {
             var repository = new SprzetRepository(_context);
-            var result = repository.PobierzPoId(1);
+            var result = await repository.PobierzPoId(1);
 
             result.Should().NotBeNull();
             result.Nazwa.Should().Be("Laptop");
         }
 
         [Fact]
-        public void SprzetPobierzPoId_NieIstnieje_Test()
+        public async Task SprzetPobierzPoId_NieIstnieje_Test()
         {
             var repository = new SprzetRepository(_context);
-            var result = repository.PobierzPoId(int.MinValue);
+            var result = await repository.PobierzPoId(int.MinValue);
 
             result.Should().BeNull();
         }
 
         [Fact]
-        public void SprzetPobierzPoNrSeryjnym_Test()
+        public async Task SprzetPobierzPoNrSeryjnym_Test()
         {
             var repository = new SprzetRepository(_context);
-            var result = repository.PobierzPoNrSeryjnym("XYZ789");
+            var result = await repository.PobierzPoNrSeryjnym("XYZ789");
 
             result.Should().NotBeNull();
             result.Nazwa.Should().Be("Monitor");
         }
 
         [Fact]
-        public void SprzetPobierzPoNrSeryjnym_NieIstnieje_Test()
+        public async Task SprzetPobierzPoNrSeryjnym_NieIstnieje_Test()
         {
             var repository = new SprzetRepository(_context);
-            var result = repository.PobierzPoNrSeryjnym("");
+            var result = await repository.PobierzPoNrSeryjnym("");
 
             result.Should().BeNull();
         }
 
         [Fact]
-        public void SprzetDodaj_Test()
+        public async Task SprzetDodaj_Test()
         {
             var nowySprzet = new Sprzet
             {
@@ -112,72 +112,74 @@ namespace UnitTesting.RepositoryTests
             };
 
             var repository = new SprzetRepository(_context);
-            repository.Dodaj(nowySprzet);
-            repository.Zapisz();
+            await repository.Dodaj(nowySprzet);
+            await repository.Zapisz();
 
-            var result = repository.PobierzPoId(3);
+            var result = await repository.PobierzPoId(3);
             result.Should().NotBeNull();
             result.Nazwa.Should().Be("Projektor");
         }
 
         [Fact]
-        public void SprzetDodaj_PustySprzet_Test()
+        public async Task SprzetDodaj_PustySprzet_Test()
         {
             var repo = new SprzetRepository(_context);
 
-            Action act = () =>
-                repo.Dodaj(null);
+            Func<Task> act = async () =>
+                await repo.Dodaj(null);
 
-            act.Should().Throw<ArgumentNullException>();
+            await act.Should().ThrowAsync<ArgumentNullException>();
         }
 
         [Fact]
-        public void SprzetUsun_Test()
+        public async Task SprzetUsun_Test()
         {
             var repository = new SprzetRepository(_context);
-            repository.Usun(1);
-            repository.Zapisz();
+            await repository.Usun(1);
+            await repository.Zapisz();
 
-            var result = repository.PobierzPoId(1);
+            var result = await repository.PobierzPoId(1);
             result.Should().BeNull();
         }
 
         [Fact]
-        public void SprzetUsun_PustySprzet_Test()
+        public async Task SprzetUsun_PustySprzet_Test()
         {
             var repo = new SprzetRepository(_context);
-            int count = repo.PobierzWszystkie().Count();
+            int count = (await repo.PobierzWszystkie()).Count();
 
-            Action act = () =>
-                repo.Usun(int.MinValue);
+            Func<Task> act = async () =>
+                await repo.Usun(int.MinValue);
 
-            act.Should().NotThrow<ArgumentNullException>();
-            repo.PobierzWszystkie().Should().HaveCount(count);
+            await act.Should().NotThrowAsync<ArgumentNullException>();
+            (await repo.PobierzWszystkie()).Should().HaveCount(count);
         }
 
         [Fact]
-        public void SprzetAktualizuj_Test()
+        public async Task SprzetAktualizuj_Test()
         {
             var repository = new SprzetRepository(_context);
-            var sprzet = repository.PobierzPoId(2);
+            var sprzet = await repository.PobierzPoId(2);
+            sprzet.Should().NotBeNull();
             sprzet.Nazwa = "Nowy Monitor";
 
-            repository.Aktualizuj(sprzet);
-            repository.Zapisz();
+            await repository.Aktualizuj(sprzet);
+            await repository.Zapisz();
 
-            var result = repository.PobierzPoId(2);
+            var result = await repository.PobierzPoId(2);
+            result.Should().NotBeNull();
             result.Nazwa.Should().Be("Nowy Monitor");
         }
 
         [Fact]
-        public void SprzetAktualizu_PustySprzet_Test()
+        public async Task SprzetAktualizuj_PustySprzet_Test()
         {
             var repo = new SprzetRepository(_context);
 
-            Action act = () =>
-                repo.Aktualizuj(null);
+            Func<Task> act = async () =>
+                await repo.Aktualizuj(null);
 
-            act.Should().Throw<ArgumentNullException>();
+            await act.Should().ThrowAsync<ArgumentNullException>();
         }
     }
 }

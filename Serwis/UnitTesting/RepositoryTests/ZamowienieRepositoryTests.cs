@@ -1,6 +1,7 @@
 using DAL;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace UnitTesting.RepositoryTests;
 
@@ -44,36 +45,36 @@ public class ZamowienieRepositoryTests : IDisposable
     }
     
     [Fact]
-    public void ZamowieniePobierzWszystkie_Test()
+    public async Task ZamowieniePobierzWszystkie_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        var result = repository.PobierzWszystkie().ToList();
+        var result = (await repository.PobierzWszystkie()).ToList();
 
         result.Should().HaveCount(2);
         result.Should().AllBeOfType<Model.Zamowienie>();
     }
 
     [Fact]
-    public void ZamowieniePobierzPoId_Test()
+    public async Task ZamowieniePobierzPoId_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        var result = repository.PobierzPoId(1);
+        var result = await repository.PobierzPoId(1);
 
         result.Should().NotBeNull();
         result.Data.Should().Be(new DateTime(2024, 1, 1));
     }
 
     [Fact]
-    public void ZamowieniePobierzPoId_ZamowienieNieIstnieje_Test()
+    public async Task ZamowieniePobierzPoId_ZamowienieNieIstnieje_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        var result = repository.PobierzPoId(int.MinValue);
+        var result = await repository.PobierzPoId(int.MinValue);
 
         result.Should().BeNull();
     }
     
     [Fact]
-    public void ZamowienieDodaj_Test()
+    public async Task ZamowienieDodaj_Test()
     {
         var noweZamowienie = new Model.Zamowienie()
         {
@@ -83,71 +84,73 @@ public class ZamowienieRepositoryTests : IDisposable
         
         var repository = new ZamowienieRepository(_context);
 
-        repository.Dodaj(noweZamowienie);
-        repository.Zapisz();
+        await repository.Dodaj(noweZamowienie);
+        await repository.Zapisz();
 
-        var result = repository.PobierzPoId(3);
+        var result = await repository.PobierzPoId(3);
         result.Should().NotBeNull();
         result.Data.Should().Be(new DateTime(2024, 3, 1));
     }
 
     [Fact]
-    public void ZamowienieDodaj_PusteZamowienie_Test()
+    public async Task ZamowienieDodaj_PusteZamowienie_Test()
     {
         var repository = new ZamowienieRepository(_context);
 
-        Action act = () =>
-            repository.Dodaj(null);
+        Func<Task> act = async () =>
+            await repository.Dodaj(null);
 
-        act.Should().Throw<ArgumentNullException>();
+        await act.Should().ThrowAsync<ArgumentNullException>();
     }
 
     [Fact]
-    public void ZamowienieUsun_Test()
+    public async Task ZamowienieUsun_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        repository.Usun(1);
-        repository.Zapisz();
+        await repository.Usun(1);
+        await repository.Zapisz();
 
-        var result = repository.PobierzPoId(1);
+        var result = await repository.PobierzPoId(1);
         result.Should().BeNull();
     }
 
     [Fact]
-    public void ZamowienieUsun_PusteZamowienie_Test()
+    public async Task ZamowienieUsun_PusteZamowienie_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        int count = repository.PobierzWszystkie().Count();
+        int count = (await repository.PobierzWszystkie()).Count();
 
-        Action act = () =>
-            repository.Usun(int.MinValue);
+        Func<Task> act = async () =>
+            await repository.Usun(int.MinValue);
 
-        act.Should().NotThrow<ArgumentNullException>();
-        repository.PobierzWszystkie().Should().HaveCount(count);
+        await act.Should().NotThrowAsync<ArgumentNullException>();
+        (await repository.PobierzWszystkie()).Should().HaveCount(count);
     }
 
     [Fact]
-    public void ZamowienieAktualizuj_Test()
+    public async Task ZamowienieAktualizuj_Test()
     {
         var repository = new ZamowienieRepository(_context);
-        var zamowienie = repository.PobierzPoId(2);
+        var zamowienie = await repository.PobierzPoId(2);
+        zamowienie.Should().NotBeNull();
         zamowienie.Data = new DateTime(2025, 1, 1);
 
-        repository.Aktualizuj(zamowienie);
-        repository.Zapisz();
+        await repository.Aktualizuj(zamowienie);
+        await repository.Zapisz();
 
-        var result = repository.PobierzPoId(2);
+        var result = await repository.PobierzPoId(2);
+        result.Should().NotBeNull();
         result.Data.Should().Be(new DateTime(2025, 1, 1));
     }
 
     [Fact]
-    public void ZamowienieAktualizuj_PusteZamowienie_Test()
+    public async Task ZamowienieAktualizuj_PusteZamowienie_Test()
     {
         var repository = new ZamowienieRepository(_context);
 
-        Action act = () =>
-            repository.Aktualizuj(null);
+        Func<Task> act = async () =>
+            await repository.Aktualizuj(null);
 
-        act.Should().Throw<ArgumentNullException>();
+        await act.Should().ThrowAsync<ArgumentNullException>();
     }
 }
