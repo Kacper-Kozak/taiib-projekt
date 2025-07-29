@@ -2,6 +2,9 @@
     <aside class="bg-dark text-white overflow-auto" id="sidebar" [ngClass]="{'show': !isSideBarCollapsed}">
       <div class="d-flex flex-column p-3">
         <button type="button" class="btn-close btn-close-white d-flex d-lg-none" aria-label="Close" (click)="isSideBarCollapsed=true"></button>
+        <div class="text-center py-2">
+          <img src="ikona.ico" alt="Logo" style="height: 60px;" />
+        </div>
         <h4 class="text-center py-4">Serwis komputerowy</h4>
         <ul class="nav nav-pills flex-column mb-auto">
           @if (tokenService.isLoggedIn()) {
@@ -9,7 +12,7 @@
               <a class="nav-link text-white" [routerLink]="['/']">Panel główny</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-white" [routerLink]="['zasoby']">Zasoby</a>
+              <a class="nav-link text-white" [routerLink]="['zasoby']">Magazyn</a>
             </li>
             <li class="nav-item">
               <a class="nav-link text-white" [routerLink]="['zlecenia']">Zlecenia</a>
