@@ -160,12 +160,14 @@ namespace UnitTesting.RepositoryTests
         {
             var repository = new ZlecenieRepository(_context);
             var zlecenie = await repository.PobierzPoId(2);
+            zlecenie.Should().NotBeNull();
             zlecenie.Opis = "Opis1234";
 
             await repository.Aktualizuj(zlecenie);
             await repository.Zapisz();
 
             var result = await repository.PobierzPoId(2);
+            result.Should().NotBeNull();
             result.Opis.Should().Be("Opis1234");
         }
 

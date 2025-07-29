@@ -86,36 +86,36 @@ namespace UnitTesting.RepositoryTests
         }
 
         [Fact]
-        public void WiadomoscPobierzWszystkie_Test()
+        public async Task WiadomoscPobierzWszystkie_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzWszystkie().ToList();
+            var result = (await repo.PobierzWszystkie()).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllBeOfType<Wiadomosc>();
         }
 
         [Fact]
-        public void WiadomoscPobierzPoId_Test()
+        public async Task WiadomoscPobierzPoId_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzPoId(1);
+            var result = await repo.PobierzPoId(1);
 
             result.Should().NotBeNull();
             result.Tresc.Should().Be("Testowa wiadomość 1");
         }
 
         [Fact]
-        public void WiadomoscPobierzPoId_WiadomoscNieIstnieje_Test()
+        public async Task WiadomoscPobierzPoId_WiadomoscNieIstnieje_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzPoId(int.MinValue);
+            var result = await repo.PobierzPoId(int.MinValue);
 
             result.Should().BeNull();
         }
 
         [Fact]
-        public void WiadomoscDodaj_Test()
+        public async Task WiadomoscDodaj_Test()
         {
             var repo = new WiadomoscRepository(_context);
 
@@ -128,99 +128,101 @@ namespace UnitTesting.RepositoryTests
                 ZlecenieId = 1
             };
 
-            repo.Dodaj(nowa);
-            repo.Zapisz();
+            await repo.Dodaj(nowa);
+            await repo.Zapisz();
 
-            var result = repo.PobierzPoId(3);
+            var result = await repo.PobierzPoId(3);
             result.Should().NotBeNull();
             result.Tresc.Should().Be("Nowa wiadomość");
         }
 
         [Fact]
-        public void WiadomoscDodaj_PustaWiadomosc_Test()
+        public async Task WiadomoscDodaj_PustaWiadomosc_Test()
         {
             var repo = new WiadomoscRepository(_context);
 
-            Action act = () =>
-                repo.Dodaj(null);
+            Func<Task> act = async () =>
+                await repo.Dodaj(null);
 
-            act.Should().Throw<ArgumentNullException>();
+            await act.Should().ThrowAsync<ArgumentNullException>();
         }
 
         [Fact]
-        public void WiadomoscUsun_Test()
+        public async Task WiadomoscUsun_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            repo.Usun(1);
-            repo.Zapisz();
+            await repo.Usun(1);
+            await repo.Zapisz();
 
-            var result = repo.PobierzPoId(1);
+            var result = await repo.PobierzPoId(1);
             result.Should().BeNull();
         }
 
         [Fact]
-        public void WiadomoscUsun_PustaWiadomosc_Test()
+        public async Task WiadomoscUsun_PustaWiadomosc_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            int count = repo.PobierzWszystkie().Count();
+            int count = (await repo.PobierzWszystkie()).Count();
 
-            Action act = () =>
-                repo.Usun(int.MinValue);
+            Func<Task> act = async () =>
+                await repo.Usun(int.MinValue);
 
-            act.Should().NotThrow<ArgumentNullException>();
-            repo.PobierzWszystkie().Should().HaveCount(count);
+            await act.Should().NotThrowAsync<ArgumentNullException>();
+            (await repo.PobierzWszystkie()).Should().HaveCount(count);
         }
 
         [Fact]
-        public void WiadomoscAktualizuj_Test()
+        public async Task WiadomoscAktualizuj_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var wiadomosc = repo.PobierzPoId(2);
+            var wiadomosc = await repo.PobierzPoId(2);
+            wiadomosc.Should().NotBeNull();
             wiadomosc.Tresc = "Zmieniona treść";
 
-            repo.Aktualizuj(wiadomosc);
-            repo.Zapisz();
+            await repo.Aktualizuj(wiadomosc);
+            await repo.Zapisz();
 
-            var result = repo.PobierzPoId(2);
+            var result = await repo.PobierzPoId(2);
+            result.Should().NotBeNull();
             result.Tresc.Should().Be("Zmieniona treść");
         }
 
         [Fact]
-        public void WiadomoscAktualizuj_PustaWiadomosc_Test()
+        public async Task WiadomoscAktualizuj_PustaWiadomosc_Test()
         {
             var repo = new WiadomoscRepository(_context);
 
-            Action act = () =>
-                repo.Aktualizuj(null);
+            Func<Task> act = async () =>
+                await repo.Aktualizuj(null);
 
-            act.Should().Throw<ArgumentNullException>();
+            await act.Should().ThrowAsync<ArgumentNullException>();
         }
 
         [Fact]
-        public void WiadomoscPobierzPoNadawcy_Test()
+        public async Task WiadomoscPobierzPoNadawcy_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzPoNadawcy(1).ToList();
+            var result = (await repo.PobierzPoNadawcy(1)).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(w => w.NadawcaId.Should().Be(1));
         }
 
         [Fact]
-        public void WiadomoscPobierzPoAdresacie_Test()
+        public async Task WiadomoscPobierzPoAdresacie_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzPoAdresacie(2).ToList();
+            var result = (await repo.PobierzPoAdresacie(2)).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(w => w.AdresatId.Should().Be(2));
         }
 
         [Fact]
-        public void WiadomoscPobierzPoZleceniu_Test()
+        public async Task WiadomoscPobierzPoZleceniu_Test()
         {
             var repo = new WiadomoscRepository(_context);
-            var result = repo.PobierzPoZleceniu(1).ToList();
+            var result = (await repo.PobierzPoZleceniu(1)).ToList();
 
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(w => w.ZlecenieId.Should().Be(1));

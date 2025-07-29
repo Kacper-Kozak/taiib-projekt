@@ -59,7 +59,7 @@ namespace UnitTesting.RepositoryTests
             var result = (await repo.PobierzWszystkich()).ToList();
 
             result.Should().HaveCount(2);
-            result.Select(u => u.Nazwa).Should().Contain(new[] { "JanKowalski2003", "Szef2137" });
+            result.Select(u => u.Nazwa).Should().Contain(["JanKowalski2003", "Szef2137"]);
         }
 
         [Fact]
@@ -94,8 +94,8 @@ namespace UnitTesting.RepositoryTests
                 Rola = RolaUzytkownika.Klient
             };
 
-            repo.Dodaj(nowy);
-            repo.Zapisz();
+            await repo.Dodaj(nowy);
+            await repo.Zapisz();
 
             var result = await repo.PobierzPoId(3);
             result.Should().NotBeNull();
@@ -109,10 +109,10 @@ namespace UnitTesting.RepositoryTests
         {
             var repo = new UzytkownikRepository(_context);
 
-            Action act = () =>
-                repo.Dodaj(null);
+            Func<Task> act = async () =>
+                await repo.Dodaj(null);
 
-            act.Should().Throw<ArgumentNullException>();
+            await act.Should().ThrowAsync<ArgumentNullException>();
             var uzytkownicy = await repo.PobierzWszystkich();
             uzytkownicy.Should().HaveCount(2);
         }
@@ -121,8 +121,8 @@ namespace UnitTesting.RepositoryTests
         public async void UzytkownikUsun_Test()
         {
             var repo = new UzytkownikRepository(_context);
-            repo.Usun(1);
-            repo.Zapisz();
+            await repo.Usun(1);
+            await repo.Zapisz();
 
             var result = await repo.PobierzPoId(1);
 
@@ -135,10 +135,10 @@ namespace UnitTesting.RepositoryTests
             var repo = new UzytkownikRepository(_context);
             int count = (await repo.PobierzWszystkich()).Count();
 
-            Action act = () =>
-                repo.Usun(int.MinValue);
+            Func<Task> act = async () =>
+                await repo.Usun(int.MinValue);
 
-            act.Should().NotThrow<ArgumentNullException>();
+            await act.Should().NotThrowAsync<ArgumentNullException>();
             var uzytkownicy = await repo.PobierzWszystkich();
             uzytkownicy.Should().HaveCount(count);
         }
@@ -148,24 +148,26 @@ namespace UnitTesting.RepositoryTests
         {
             var repo = new UzytkownikRepository(_context);
             var uzytkownik = await repo.PobierzPoId(2);
+            uzytkownik.Should().NotBeNull();
             uzytkownik.Nazwa = "Zaktualizowany użytkownik";
 
-            repo.Aktualizuj(uzytkownik);
-            repo.Zapisz();
+            await repo.Aktualizuj(uzytkownik);
+            await repo.Zapisz();
 
             var result = await repo.PobierzPoId(2);
+            result.Should().NotBeNull();
             result.Nazwa.Should().Be("Zaktualizowany użytkownik");
         }
 
         [Fact]
-        public void UzytkownikAktualizuj_PustyUzytkownik_test()
+        public async void UzytkownikAktualizuj_PustyUzytkownik_test()
         {
             var repo = new UzytkownikRepository(_context);
 
-            Action act = () =>
-                repo.Aktualizuj(null);
+            Func<Task> act = async () =>
+                await repo.Aktualizuj(null);
 
-            act.Should().Throw<ArgumentNullException>();
+            await act.Should().ThrowAsync<ArgumentNullException>();
         }
     }
 }
