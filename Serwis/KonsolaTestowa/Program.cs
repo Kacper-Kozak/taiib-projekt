@@ -29,7 +29,7 @@ namespace KonsolaTestowa
             var repoSprzet = new SprzetRepository(db);
             var serwisSprzet = new SprzetService(repoSprzet);
             Console.WriteLine("Lista sprzętów:");
-            foreach (var s in repoSprzet.PobierzWszystkie())
+            foreach (var s in (await repoSprzet.PobierzWszystkie()))
             {
                 Console.WriteLine($"- {s.Nazwa} ({s.Typ})");
                 try
@@ -129,7 +129,7 @@ namespace KonsolaTestowa
             var serwisZasob = new ZasobyService(repoZasob);
 
             Console.WriteLine("Lista wszystkich zasobów:");
-            foreach (var z in serwisZasob.PobierzPosortowaneZasoby())
+            foreach (var z in (await serwisZasob.PobierzPosortowaneZasoby()))
             {
                 Console.WriteLine($"- {z.Nazwa}: {z.Ilosc} szt.");
             }
@@ -139,7 +139,7 @@ namespace KonsolaTestowa
 
             int progStanu = 10;
             Console.WriteLine($"\nZasoby o stanie poniżej {progStanu} sztuk:");
-            var zasobyNiskiStan = serwisZasob.PobierzZasobyPonizejStanu(progStanu).ToList();
+            var zasobyNiskiStan = (await serwisZasob.PobierzZasobyPonizejStanu(progStanu)).ToList();
             if (zasobyNiskiStan.Any())
             {
                 foreach (var z in zasobyNiskiStan)
@@ -157,7 +157,7 @@ namespace KonsolaTestowa
             var serwisZamowienie = new ZamowieniaService(repoZamowienie);
 
             Console.WriteLine("Lista wszystkich zamówień:");
-            foreach (var z in serwisZamowienie.PobierzPosortowaneZamowienia())
+            foreach (var z in (await serwisZamowienie.PobierzPosortowaneZamowienia()))
             {
                 Console.WriteLine($"- Zamówienie #{z.ZamowienieId} z dnia {z.Data.ToShortDateString()}");
 
@@ -182,7 +182,7 @@ namespace KonsolaTestowa
 
             DateTime doDaty = DateTime.Now;
             Console.WriteLine($"\nZamówienia z ostatniego miesiąca ({doDaty}):");
-            var zamowieniaZOkresu = serwisZamowienie.PobierzZamowieniaSortPoDacieMal(doDaty).ToList();
+            var zamowieniaZOkresu = (await serwisZamowienie.PobierzZamowieniaSortPoDacieMal(doDaty)).ToList();
             if (zamowieniaZOkresu.Any())
             {
                 foreach (var z in zamowieniaZOkresu)
@@ -201,7 +201,7 @@ namespace KonsolaTestowa
             var serwisWiadomosc = new WiadomosciService(repoWiadomosc);
 
             Console.WriteLine("Lista wszystkich wiadomości:");
-            foreach (var w in serwisWiadomosc.PobierzWszystkieWiadomosci())
+            foreach (var w in (await serwisWiadomosc.PobierzWszystkieWiadomosci()))
             {
                 Console.WriteLine($"- Wiadomość #{w.WiadomoscId} z {w.DataWyslania}");
                 Console.WriteLine($"  Od: {w.Nadawca?.Nazwa ?? "(brak)"} Do: {w.Adresat?.Nazwa ?? "(brak)"}");
@@ -216,7 +216,7 @@ namespace KonsolaTestowa
                 var przykladowyUzytkownik = uzytkownicy.First();
                 Console.WriteLine($"\nWiadomości wysłane przez użytkownika '{przykladowyUzytkownik.Nazwa}':");
 
-                var wiadomosciWyslane = serwisWiadomosc.PobierzWiadomosciPoNadawcy(przykladowyUzytkownik.UzytkownikId).ToList();
+                var wiadomosciWyslane = (await serwisWiadomosc.PobierzWiadomosciPoNadawcy(przykladowyUzytkownik.UzytkownikId)).ToList();
                 if (wiadomosciWyslane.Any())
                 {
                     foreach (var w in wiadomosciWyslane)
@@ -231,7 +231,7 @@ namespace KonsolaTestowa
                 }
 
                 Console.WriteLine($"\nWiadomości otrzymane przez użytkownika '{przykladowyUzytkownik.Nazwa}':");
-                var wiadomosciOtrzymane = serwisWiadomosc.PobierzWiadomosciPoAdresacie(przykladowyUzytkownik.UzytkownikId).ToList();
+                var wiadomosciOtrzymane = (await serwisWiadomosc.PobierzWiadomosciPoAdresacie(przykladowyUzytkownik.UzytkownikId)).ToList();
                 if (wiadomosciOtrzymane.Any())
                 {
                     foreach (var w in wiadomosciOtrzymane)
@@ -251,7 +251,7 @@ namespace KonsolaTestowa
                 var przykladoweZlecenie = (await repoZlecenie.PobierzWszystkie()).First();
                 Console.WriteLine($"\nWiadomości dotyczące zlecenia #{przykladoweZlecenie.ZlecenieId}:");
 
-                var wiadomosciZlecenia = serwisWiadomosc.PobierzWiadomosciPoZleceniu(przykladoweZlecenie.ZlecenieId).ToList();
+                var wiadomosciZlecenia = (await serwisWiadomosc.PobierzWiadomosciPoZleceniu(przykladoweZlecenie.ZlecenieId)).ToList();
                 if (wiadomosciZlecenia.Any())
                 {
                     foreach (var w in wiadomosciZlecenia)
@@ -274,7 +274,7 @@ namespace KonsolaTestowa
 
                 Console.WriteLine($"\nWysyłanie testowej wiadomości od {nadawca.Nazwa} do {adresat.Nazwa} dotyczącej zlecenia #{zlecenie.ZlecenieId}...");
                 
-                serwisWiadomosc.WyslijWiadomosc(
+                await serwisWiadomosc.WyslijWiadomosc(
                     nadawca.UzytkownikId,
                     adresat.UzytkownikId,
                     zlecenie.ZlecenieId,

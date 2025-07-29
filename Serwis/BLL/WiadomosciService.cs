@@ -15,46 +15,46 @@ namespace BLL
 
         public WiadomosciService(IWiadomoscRepository repo) => this.repo = repo;
 
-        public IEnumerable<Wiadomosc> PobierzWszystkieWiadomosci() =>
-            repo.PobierzWszystkie().OrderByDescending(w => w.DataWyslania);
+        public async Task<IEnumerable<Wiadomosc>> PobierzWszystkieWiadomosci() =>
+            (await repo.PobierzWszystkie()).OrderByDescending(w => w.DataWyslania);
 
-        public IEnumerable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId) =>
-            repo.PobierzPoNadawcy(nadawcaId).OrderByDescending(w => w.DataWyslania);
+        public async Task<IEnumerable<Wiadomosc>> PobierzWiadomosciPoNadawcy(int nadawcaId) =>
+            (await repo.PobierzPoNadawcy(nadawcaId)).OrderByDescending(w => w.DataWyslania);
 
-        public IEnumerable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId) =>
-            repo.PobierzPoAdresacie(adresatId).OrderByDescending(w => w.DataWyslania);
+        public async Task<IEnumerable<Wiadomosc>> PobierzWiadomosciPoAdresacie(int adresatId) =>
+            (await repo.PobierzPoAdresacie(adresatId)).OrderByDescending(w => w.DataWyslania);
 
-        public IEnumerable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId) =>
-            repo.PobierzPoZleceniu(zlecenieId).OrderByDescending(w => w.DataWyslania);
+        public async Task<IEnumerable<Wiadomosc>> PobierzWiadomosciPoZleceniu(int zlecenieId) =>
+            (await repo.PobierzPoZleceniu(zlecenieId)).OrderByDescending(w => w.DataWyslania);
 
-        public Wiadomosc PobierzWiadomoscPoId(int id) => repo.PobierzPoId(id);
+        public async Task<Wiadomosc?> PobierzWiadomoscPoId(int id) => await repo.PobierzPoId(id);
 
-        public void DodajWiadomosc(Wiadomosc wiadomosc)
+        public async Task DodajWiadomosc(Wiadomosc wiadomosc)
         {
             if (wiadomosc == null)
                 throw new ArgumentNullException(nameof(wiadomosc));
 
             wiadomosc.DataWyslania = DateTime.Now;
-            repo.Dodaj(wiadomosc);
-            repo.Zapisz();
+            await repo.Dodaj(wiadomosc);
+            await repo.Zapisz();
         }
 
-        public void UsunWiadomosc(int id)
+        public async Task UsunWiadomosc(int id)
         {
-            repo.Usun(id);
-            repo.Zapisz();
+            await repo.Usun(id);
+            await repo.Zapisz();
         }
 
-        public void AktualizujWiadomosc(Wiadomosc wiadomosc)
+        public async Task AktualizujWiadomosc(Wiadomosc wiadomosc)
         {
             if (wiadomosc == null)
                 throw new ArgumentNullException(nameof(wiadomosc));
 
-            repo.Aktualizuj(wiadomosc);
-            repo.Zapisz();
+            await repo.Aktualizuj(wiadomosc);
+            await repo.Zapisz();
         }
 
-        public void WyslijWiadomosc(int nadawcaId, int adresatId, int zlecenieId, string tresc)
+        public async Task WyslijWiadomosc(int nadawcaId, int adresatId, int zlecenieId, string tresc)
         {
             if (string.IsNullOrEmpty(tresc))
                 throw new ArgumentException("Treść wiadomości nie może być pusta", nameof(tresc));
@@ -68,10 +68,10 @@ namespace BLL
                 DataWyslania = DateTime.Now
             };
 
-            repo.Dodaj(wiadomosc);
-            repo.Zapisz();
+            await repo.Dodaj(wiadomosc);
+            await repo.Zapisz();
         }
 
-        public int PoliczWiadomosci() => repo.PobierzWszystkie().Count();
+        public async Task<int> PoliczWiadomosci() => (await(repo.PobierzWszystkie())).Count();
     }
 }

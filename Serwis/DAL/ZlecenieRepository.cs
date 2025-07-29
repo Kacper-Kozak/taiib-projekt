@@ -22,7 +22,7 @@ namespace DAL
                 .Include(z => z.Sprzety)
                 .ToListAsync();
 
-        public async Task<Zlecenie> PobierzPoId(int id) =>
+        public async Task<Zlecenie?> PobierzPoId(int id) =>
             await db.Zlecenia
                 .Include(z => z.Zleceniodawca)
                 .Include(z => z.Wykonawca)

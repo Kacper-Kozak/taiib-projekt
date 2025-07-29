@@ -9,13 +9,13 @@ namespace IBLL
 {
     public interface IZasobyService
     {
-        IEnumerable<Zasob> PobierzPosortowaneZasoby();
-        IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy);
-        Zasob PobierzZasobPoId(int zasobId);
-        int PoliczZasoby();
-        int SumarycznaIloscZasobow();
-        void Dodaj(Zasob zasob);
-        void Usun(int id);
-        void Aktualizuj(Zasob zasob);
+        Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby();
+        Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy);
+        Task<Zasob?> PobierzZasobPoId(int zasobId);
+        Task<int> PoliczZasoby();
+        Task<int> SumarycznaIloscZasobow();
+        Task Dodaj(Zasob zasob);
+        Task Usun(int id);
+        Task Aktualizuj(Zasob zasob);
     }
 }

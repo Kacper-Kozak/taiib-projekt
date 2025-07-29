@@ -7,9 +7,9 @@ namespace IDAL
         Task<IEnumerable<Uzytkownik>> PobierzWszystkich();
         Task<Uzytkownik?> PobierzPoId(int id);
         Task<Uzytkownik?> PobierzPoNazwie(string nazwa);
-        void Dodaj(Uzytkownik uzytkownik);
-        void Usun(int id);
-        void Aktualizuj(Uzytkownik uzytkownik);
-        void Zapisz();
+        Task Dodaj(Uzytkownik uzytkownik);
+        Task Usun(int id);
+        Task Aktualizuj(Uzytkownik uzytkownik);
+        Task Zapisz();
     }
 }

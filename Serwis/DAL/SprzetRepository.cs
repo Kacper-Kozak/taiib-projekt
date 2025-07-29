@@ -16,48 +16,36 @@ namespace DAL
 
         public SprzetRepository(DbSerwis db) => this.db = db;
 
-        public IQueryable<Sprzet> PobierzWszystkie() => db.Sprzety;
+        public async Task<IEnumerable<Sprzet>> PobierzWszystkie() => await db.Sprzety.ToListAsync();
 
-        public Sprzet PobierzPoId(int id) => db.Sprzety.Find(id);
+        public async Task<Sprzet?> PobierzPoId(int id) => await db.Sprzety.FindAsync(id);
 
-        public Sprzet PobierzPoNrSeryjnym(string nrSer) 
-        {
-            Sprzet temp;
-            try
-            {
-                temp = db.Sprzety.First(s => s.NrSeryjny == nrSer);
-            }
-            catch(InvalidOperationException e)
-            {
-                return null;
-            }
+        public async Task<Sprzet?> PobierzPoNrSeryjnym(string nrSer) =>
+            await db.Sprzety.FirstOrDefaultAsync(e => e.NrSeryjny == nrSer);
 
-            return temp;
-        } 
-
-        public void Dodaj(Sprzet sprzet)
+        public async Task Dodaj(Sprzet sprzet)
         {
             if (sprzet == null) throw new ArgumentNullException(nameof(sprzet));
-            db.Sprzety.Add(sprzet);
+            await db.Sprzety.AddAsync(sprzet);
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            var sprzet = db.Sprzety.Find(id);
+            var sprzet = await db.Sprzety.FindAsync(id);
             if (sprzet != null) db.Sprzety.Remove(sprzet);
         }
 
-        public void Aktualizuj(Sprzet sprzet)
+        public Task Aktualizuj(Sprzet sprzet)
         {
             if (sprzet == null) throw new ArgumentNullException(nameof(sprzet));
             db.Entry(sprzet).State = EntityState.Modified;
+
+            return Task.CompletedTask;
         }
 
-        public void Zapisz() => db.SaveChanges();
+        public async Task Zapisz() => await db.SaveChangesAsync();
 
         public void Dispose() => db.Dispose();
-
-
     }
 }
 

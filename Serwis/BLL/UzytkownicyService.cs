@@ -8,6 +8,7 @@ using DAL.DTOs;
 using DAL.Exceptions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using System.Threading.Tasks;
 
 namespace BLL
 {
@@ -35,22 +36,22 @@ namespace BLL
             return uzytkownik;
         }
 
-        public void Dodaj(Uzytkownik uzytkownik)
+        public async Task Dodaj(Uzytkownik uzytkownik)
         {
-            repo.Dodaj(uzytkownik);
-            repo.Zapisz();
+            await repo.Dodaj(uzytkownik);
+            await repo.Zapisz();
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            repo.Usun(id);
-            repo.Zapisz();
+            await repo.Usun(id);
+            await repo.Zapisz();
         }
 
-        public void Aktualizuj(Uzytkownik uzytkownik)
+        public async Task Aktualizuj(Uzytkownik uzytkownik)
         {
-            repo.Aktualizuj(uzytkownik);
-            repo.Zapisz();
+            await repo.Aktualizuj(uzytkownik);
+            await repo.Zapisz();
         }
 
         public async Task<bool> SprawdzHaslo(int id, string haslo)

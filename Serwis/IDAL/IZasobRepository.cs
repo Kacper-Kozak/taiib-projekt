@@ -9,11 +9,11 @@ namespace IDAL
 {
     public interface IZasobRepository : IDisposable
     {
-        IQueryable<Zasob> PobierzWszystkie();
-        Zasob PobierzPoId(int id);
-        void Dodaj(Zasob zasob);
-        void Usun(int id);
-        void Aktualizuj(Zasob zasob);
-        void Zapisz();
+        Task<IEnumerable<Zasob>> PobierzWszystkie();
+        Task<Zasob?> PobierzPoId(int id);
+        Task Dodaj(Zasob zasob);
+        Task Usun(int id);
+        Task Aktualizuj(Zasob zasob);
+        Task Zapisz();
     }
 }

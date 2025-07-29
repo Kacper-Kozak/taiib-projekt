@@ -4,6 +4,7 @@ using IDAL;
 using IBLL;
 using Model;
 using API.DTO;
+using System.Threading.Tasks;
 namespace API.Controllers
 {
     [Route("api/[controller]")]
@@ -21,41 +22,41 @@ namespace API.Controllers
 
         // GET: api/zamowienia
         [HttpGet]
-        public ActionResult<IEnumerable<Zamowienie>> GetWszystkie()
+        public async Task<ActionResult<IEnumerable<Zamowienie>>> GetWszystkie()
         {
-            var zamowienia = zamowieniaService.PobierzPosortowaneZamowienia();
+            var zamowienia = await zamowieniaService.PobierzPosortowaneZamowienia();
             return Ok(zamowienia);
         }
 
         // GET: api/zamowienia/ile
         [HttpGet("ile")]
-        public ActionResult<int> GetLiczbaZamowien()
+        public async Task<ActionResult<int>> GetLiczbaZamowien()
         {
-            var liczba = zamowieniaService.PoliczZamowienia();
+            var liczba = await zamowieniaService.PoliczZamowienia();
             return Ok(liczba);
         }
 
         // GET: api/zamowienia/data/malejaco
         [HttpGet("data/malejaco")]
-        public ActionResult<IEnumerable<Zamowienie>> GetSortPoDacieMalejaco(DateTime data) //ToDo: naprawić działanie DateTime - Zamienić na Date albo przedział czasu
+        public async Task<ActionResult<IEnumerable<Zamowienie>>> GetSortPoDacieMalejaco(DateTime data) //ToDo: naprawić działanie DateTime - Zamienić na Date albo przedział czasu
         {
-            var zamowienia = zamowieniaService.PobierzZamowieniaSortPoDacieMal(data);
+            var zamowienia = await zamowieniaService.PobierzZamowieniaSortPoDacieMal(data);
             return Ok(zamowienia);
         }
 
         // GET: api/zamowienia/data/rosnaco
         [HttpGet("data/rosnaco")]
-        public ActionResult<IEnumerable<Zamowienie>> GetSortPoDacieRosnaco(DateTime data)
+        public async Task<ActionResult<IEnumerable<Zamowienie>>> GetSortPoDacieRosnaco(DateTime data)
         {
-            var zamowienia = zamowieniaService.PobierzZamowieniaSortPoDacieRos(data);
+            var zamowienia = await zamowieniaService.PobierzZamowieniaSortPoDacieRos(data);
             return Ok(zamowienia);
         }
 
         // GET: api/zamowienia/data
         [HttpGet("data")]
-        public ActionResult<IEnumerable<Zamowienie>> GetWgDaty(DateTime data)
+        public async Task<ActionResult<IEnumerable<Zamowienie>>> GetWgDaty(DateTime data)
         {
-            var zamowienia = zamowieniaService.PobierzZamowieniaWgDaty(data);
+            var zamowienia = await zamowieniaService.PobierzZamowieniaWgDaty(data);
             return Ok(zamowienia);
         }
 
@@ -64,7 +65,7 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<Zamowienie> DodajZamowienie([FromBody] ZamowienieDTO zamowienieDTO)
+        public async Task<ActionResult<Zamowienie>> DodajZamowienie([FromBody] ZamowienieDTO zamowienieDTO)
         {
             if (zamowienieDTO == null)
                 return BadRequest("Zamówienie nie może być puste");
@@ -79,7 +80,7 @@ namespace API.Controllers
 
             foreach(var id in zamowienieDTO.ZasobyId)
             {
-                var istniejacy = zasobyService.PobierzZasobPoId(id);
+                var istniejacy = await zasobyService.PobierzZasobPoId(id);
                 if(istniejacy == null)
                     return NotFound("Jeden z powiązanych zasobów nie istnieje");
 
@@ -98,7 +99,7 @@ namespace API.Controllers
                 PowiazaneZasoby = powiazaneZasoby,
             };
 
-            zamowieniaService.Dodaj(zamowienie);
+            await zamowieniaService.Dodaj(zamowienie);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zamowienie.ZamowienieId }, zamowienie);
         }
 
@@ -107,7 +108,7 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult AktualizujZamowienie(int id, [FromBody] ZamowienieDTO zamowienieDTO)
+        public async Task<IActionResult> AktualizujZamowienie(int id, [FromBody] ZamowienieDTO zamowienieDTO)
         {
             if(zamowienieDTO == null)
                 return BadRequest("Zamówienie nie może być puste");
@@ -122,7 +123,7 @@ namespace API.Controllers
 
             foreach (var zasobId in zamowienieDTO.ZasobyId)
             {
-                var istniejacyZasob = zasobyService.PobierzZasobPoId(zasobId);
+                var istniejacyZasob = await zasobyService.PobierzZasobPoId(zasobId);
                 if (istniejacyZasob == null)
                     return NotFound("Jeden z powiązanych zasobów nie istnieje");
 
@@ -135,14 +136,14 @@ namespace API.Controllers
                 powiazaneZasoby.Add(zamowienieZasob);
             }
 
-            var istniejacy = zamowieniaService.PobierzZamowieniePoId(id);
+            var istniejacy = await zamowieniaService.PobierzZamowieniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zamówienie o takim id nie istnieje");
 
             istniejacy.Data = zamowienieDTO.Data;
             istniejacy.PowiazaneZasoby = powiazaneZasoby;
 
-            zamowieniaService.Aktualizuj(istniejacy);
+            await zamowieniaService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -150,13 +151,13 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult UsunZamowienie(int id)
+        public async Task<IActionResult> UsunZamowienie(int id)
         {
-            var istniejacy = zamowieniaService.PobierzZamowieniePoId(id);
+            var istniejacy = await zamowieniaService.PobierzZamowieniePoId(id);
             if (istniejacy == null)
                 return NotFound("Zamówienie o takim id nie istnieje");
 
-            zamowieniaService.Usun(id);
+            await zamowieniaService.Usun(id);
             return NoContent();
         }
     }

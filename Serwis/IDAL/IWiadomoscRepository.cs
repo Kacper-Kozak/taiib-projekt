@@ -9,14 +9,14 @@ namespace IDAL
 {
     public interface IWiadomoscRepository : IDisposable
     {
-        IQueryable<Wiadomosc> PobierzWszystkie();
-        Wiadomosc PobierzPoId(int id);
-        IQueryable<Wiadomosc> PobierzPoNadawcy(int nadawcaId);
-        IQueryable<Wiadomosc> PobierzPoAdresacie(int adresatId);
-        IQueryable<Wiadomosc> PobierzPoZleceniu(int zlecenieId);
-        void Dodaj(Wiadomosc wiadomosc);
-        void Usun(int id);
-        void Aktualizuj(Wiadomosc wiadomosc);
-        void Zapisz();
+        Task<IEnumerable<Wiadomosc>> PobierzWszystkie();
+        Task<Wiadomosc?> PobierzPoId(int id);
+        Task<IEnumerable<Wiadomosc>> PobierzPoNadawcy(int nadawcaId);
+        Task<IEnumerable<Wiadomosc>> PobierzPoAdresacie(int adresatId);
+        Task<IEnumerable<Wiadomosc>> PobierzPoZleceniu(int zlecenieId);
+        Task Dodaj(Wiadomosc wiadomosc);
+        Task Usun(int id);
+        Task Aktualizuj(Wiadomosc wiadomosc);
+        Task Zapisz();
     }
 }

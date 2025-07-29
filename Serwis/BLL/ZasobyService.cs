@@ -15,35 +15,35 @@ namespace BLL
 
         public ZasobyService(IZasobRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zasob> PobierzPosortowaneZasoby() =>
-            repo.PobierzWszystkie().OrderBy(z => z.Nazwa);
+        public async Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby() =>
+            (await repo.PobierzWszystkie()).OrderBy(z => z.Nazwa);
 
-        public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy) =>
-            repo.PobierzWszystkie().Where(z => z.Ilosc < minimalnyStanMagazynowy).OrderBy(z => z.Nazwa);
+        public async Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy) =>
+            (await repo.PobierzWszystkie()).Where(z => z.Ilosc < minimalnyStanMagazynowy).OrderBy(z => z.Nazwa);
 
-        public Zasob PobierzZasobPoId(int zasobId) =>
-            repo.PobierzPoId(zasobId);
+        public async Task<Zasob?> PobierzZasobPoId(int zasobId) =>
+            await repo.PobierzPoId(zasobId);
 
-        public int PoliczZasoby() => repo.PobierzWszystkie().Count();
+        public async Task<int> PoliczZasoby() => (await repo.PobierzWszystkie()).Count();
 
-        public int SumarycznaIloscZasobow() => repo.PobierzWszystkie().Sum(z => z.Ilosc);
+        public async Task<int> SumarycznaIloscZasobow() => (await repo.PobierzWszystkie()).Sum(z => z.Ilosc);
 
-        public void Dodaj(Zasob zasob)
+        public async Task Dodaj(Zasob zasob)
         {
-            repo.Dodaj(zasob);
-            repo.Zapisz();
+            await repo.Dodaj(zasob);
+            await repo.Zapisz();
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            repo.Usun(id);
-            repo.Zapisz();
+            await repo.Usun(id);
+            await repo.Zapisz();
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public async Task Aktualizuj(Zasob zasob)
         {
-            repo.Aktualizuj(zasob);
-            repo.Zapisz();
+            await repo.Aktualizuj(zasob);
+            await repo.Zapisz();
         }
     }
 }

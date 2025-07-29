@@ -15,34 +15,36 @@ namespace DAL
 
         public ZasobRepository(DbSerwis db) => this.db = db;
 
-        public IQueryable<Zasob> PobierzWszystkie() => db.Zasoby
-            .Include(z => z.PowiazaneZamowienia);
+        public async Task<IEnumerable<Zasob>> PobierzWszystkie() => await db.Zasoby
+            .Include(z => z.PowiazaneZamowienia).ToListAsync();
 
-        public Zasob PobierzPoId(int id)
+        public async Task<Zasob?> PobierzPoId(int id)
         {
-            return db.Zasoby.Include(z => z.PowiazaneZamowienia)
-            .FirstOrDefault(z => z.ZasobId == id);
+            return await db.Zasoby.Include(z => z.PowiazaneZamowienia)
+            .FirstOrDefaultAsync(z => z.ZasobId == id);
         }
 
-        public void Dodaj(Zasob zasob)
+        public async Task Dodaj(Zasob zasob)
         {
             if (zasob == null) throw new ArgumentNullException(nameof(zasob));
-            db.Zasoby.Add(zasob);
+            await db.Zasoby.AddAsync(zasob);
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            var zasob = db.Zasoby.Find(id);
+            var zasob = await db.Zasoby.FindAsync(id);
             if (zasob != null) db.Zasoby.Remove(zasob);
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public Task Aktualizuj(Zasob zasob)
         {
             if (zasob == null) throw new ArgumentNullException(nameof(zasob));
             db.Entry(zasob).State = EntityState.Modified;
+
+            return Task.CompletedTask;
         }
 
-        public void Zapisz() => db.SaveChanges();
+        public async Task Zapisz() => await db.SaveChangesAsync();
 
         public void Dispose() => db.Dispose();
     }

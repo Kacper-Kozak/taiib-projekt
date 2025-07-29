@@ -57,8 +57,6 @@ namespace DAL
                 .OnDelete(DeleteBehavior.Restrict);
 
             base.OnModelCreating(modelBuilder);
-
-
         }
     }
 }

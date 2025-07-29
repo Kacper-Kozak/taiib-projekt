@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
+using System.Threading.Tasks;
 
 namespace API.Controllers
 {
@@ -20,25 +21,25 @@ namespace API.Controllers
 
         // GET: api/zasoby
         [HttpGet]
-        public ActionResult<IEnumerable<Zasob>> GetWszystkie()
+        public async Task<ActionResult<IEnumerable<Zasob>>> GetWszystkie()
         {
-            var zasoby = zasobyService.PobierzPosortowaneZasoby();
+            var zasoby = await zasobyService.PobierzPosortowaneZasoby();
             return Ok(zasoby);
         }
 
         // GET: api/zasoby/ponizej-stanu/10
         [HttpGet("ponizej-stanu/{minimalnyStan}")]
-        public ActionResult<IEnumerable<Zasob>> GetPonizejStanu(int minimalnyStan)
+        public async Task<ActionResult<IEnumerable<Zasob>>> GetPonizejStanu(int minimalnyStan)
         {
-            var zasoby = zasobyService.PobierzZasobyPonizejStanu(minimalnyStan);
+            var zasoby = await zasobyService.PobierzZasobyPonizejStanu(minimalnyStan);
             return Ok(zasoby);
         }
 
         // GET: api/zasoby/{id}
         [HttpGet("{id}")]
-        public ActionResult<Zasob> GetZasob(int id)
+        public async Task<ActionResult<Zasob>> GetZasob(int id)
         {
-            var zasob = zasobyService.PobierzZasobPoId(id);
+            var zasob = await zasobyService.PobierzZasobPoId(id);
             if (zasob == null)
                 return NotFound();
 
@@ -47,17 +48,17 @@ namespace API.Controllers
 
         // GET: api/zasoby/ileTypow      (liczy ile jest typów zasobów)
         [HttpGet("ileTypow")]
-        public ActionResult<int> GetLiczbaZasobow()
+        public async Task<ActionResult<int>> GetLiczbaZasobow()
         {
-            int liczba = zasobyService.PoliczZasoby();
+            int liczba = await zasobyService.PoliczZasoby();
             return Ok(liczba);
         }
 
         // GET: api/zasoby/suma         (liczy ile jest zasobów biorąc pod uwagę pole ilość w zasobie)
         [HttpGet("suma")]
-        public ActionResult<int> GetSumarycznaIlosc()
+        public async Task<ActionResult<int>> GetSumarycznaIlosc()
         {
-            int suma = zasobyService.SumarycznaIloscZasobow();
+            int suma = await zasobyService.SumarycznaIloscZasobow();
             return Ok(suma);
         }
 
@@ -65,7 +66,7 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<Zasob> DodajZasob([FromBody] ZasobDTO zasobDTO)
+        public async Task<ActionResult<Zasob>> DodajZasob([FromBody] ZasobDTO zasobDTO)
         {
             if (zasobDTO == null)
                 return BadRequest("Zasób nie może być pusty");
@@ -76,7 +77,7 @@ namespace API.Controllers
                 Ilosc = zasobDTO.Ilosc,
             };
 
-            zasobyService.Dodaj(zasob);
+            await zasobyService.Dodaj(zasob);
             return CreatedAtAction(nameof(GetWszystkie), new { id = zasob.ZasobId }, zasob);
         }
 
@@ -85,19 +86,19 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult AktualizujZasob(int id, [FromBody] ZasobDTO zasobDTO)
+        public async Task<IActionResult> AktualizujZasob(int id, [FromBody] ZasobDTO zasobDTO)
         {
             if (zasobDTO == null)
                 return BadRequest("Zasób nie może być pusty");
 
-            var istniejacy = zasobyService.PobierzZasobPoId(id);
+            var istniejacy = await zasobyService.PobierzZasobPoId(id);
             if (istniejacy == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
 
             istniejacy.Nazwa = zasobDTO.Nazwa;
             istniejacy.Ilosc = zasobDTO.Ilosc;
 
-            zasobyService.Aktualizuj(istniejacy);
+            await zasobyService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -105,13 +106,13 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult UsunZasob(int id)
+        public async Task<IActionResult> UsunZasob(int id)
         {
-            var istniejacy = zasobyService.PobierzZasobPoId(id);
+            var istniejacy = await zasobyService.PobierzZasobPoId(id);
             if (istniejacy == null)
                 return NotFound("Zasób o takim id nie istnieje");
 
-            zasobyService.Usun(id);
+            await zasobyService.Usun(id);
             return NoContent();
         }
     }

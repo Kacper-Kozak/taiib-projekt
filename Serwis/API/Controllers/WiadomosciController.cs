@@ -4,6 +4,7 @@ using IBLL;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
+using System.Threading.Tasks;
 
 namespace API.Controllers
 {
@@ -24,42 +25,41 @@ namespace API.Controllers
 
         // GET: api/wiadomosci
         [HttpGet]
-        public ActionResult<IEnumerable<Wiadomosc>> GetWszystkie()
+        public async Task<ActionResult<IEnumerable<Wiadomosc>>> GetWszystkieAsync()
         {
-            var wiadomosci = wiadomosciService.PobierzWszystkieWiadomosci();
+            var wiadomosci = await wiadomosciService.PobierzWszystkieWiadomosci();
             return Ok(wiadomosci);
         }
 
-
         // GET: api/wiadomosci/nadawca/1
         [HttpGet("nadawca/{nadawcaId}")]
-        public ActionResult<IEnumerable<Wiadomosc>> GetPoNadawcy(int nadawcaId)
+        public async Task<ActionResult<IEnumerable<Wiadomosc>>> GetPoNadawcy(int nadawcaId)
         {
-            var wiadomosci = wiadomosciService.PobierzWiadomosciPoNadawcy(nadawcaId);
+            var wiadomosci = await wiadomosciService.PobierzWiadomosciPoNadawcy(nadawcaId);
             return Ok(wiadomosci);
         }
 
         // GET: api/wiadomosci/adresat/1
         [HttpGet("adresat/{adresatId}")]
-        public ActionResult<IEnumerable<Wiadomosc>> GetPoAdresacie(int adresatId)
+        public async Task<ActionResult<IEnumerable<Wiadomosc>>> GetPoAdresacie(int adresatId)
         {
-            var wiadomosci = wiadomosciService.PobierzWiadomosciPoAdresacie(adresatId);
+            var wiadomosci = await wiadomosciService.PobierzWiadomosciPoAdresacie(adresatId);
             return Ok(wiadomosci);
         }
 
         // GET: api/wiadomosci/zlecenie/1
         [HttpGet("zlecenie/{zlecenieId}")]
-        public ActionResult<IEnumerable<Wiadomosc>> GetPoZleceniu(int zlecenieId)
+        public async Task<ActionResult<IEnumerable<Wiadomosc>>> GetPoZleceniu(int zlecenieId)
         {
-            var wiadomosci = wiadomosciService.PobierzWiadomosciPoZleceniu(zlecenieId);
+            var wiadomosci = await wiadomosciService.PobierzWiadomosciPoZleceniu(zlecenieId);
             return Ok(wiadomosci);
         }
 
         // GET: api/wiadomosci/1
         [HttpGet("{id}")]
-        public ActionResult<Wiadomosc> GetPoId(int id)
+        public async Task<ActionResult<Wiadomosc>> GetPoId(int id)
         {
-            var wiadomosc = wiadomosciService.PobierzWiadomoscPoId(id);
+            var wiadomosc = await wiadomosciService.PobierzWiadomoscPoId(id);
             if (wiadomosc == null)
                 return NotFound();
 
@@ -71,20 +71,20 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult Post([FromBody] WiadomoscDTO wiadomoscDTO)
+        public async Task<IActionResult> Post([FromBody] WiadomoscDTO wiadomoscDTO)
         {
             if (wiadomoscDTO == null)
                 return BadRequest("Wiadomość nie może być pusta");
 
-            var zlecenie = zleceniaService.PobierzZleceniePoId(wiadomoscDTO.ZlecenieId);
+            var zlecenie = await zleceniaService.PobierzZleceniePoId(wiadomoscDTO.ZlecenieId);
             if (zlecenie == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
-            var nadawca = uzytkownicyService.PobierzPoId(wiadomoscDTO.NadawcaId);
+            var nadawca = await uzytkownicyService.PobierzPoId(wiadomoscDTO.NadawcaId);
             if (nadawca == null)
                 return NotFound("Nadawca o takim id nie istnieje");
 
-            var adresat = uzytkownicyService.PobierzPoId(wiadomoscDTO.AdresatId);
+            var adresat = await uzytkownicyService.PobierzPoId(wiadomoscDTO.AdresatId);
             if (adresat == null)
                 return NotFound("Adresat o takim id nie istnieje");
 
@@ -97,7 +97,7 @@ namespace API.Controllers
                 ZlecenieId = wiadomoscDTO.ZlecenieId,
             };
 
-            wiadomosciService.DodajWiadomosc(wiadomosc);
+            await wiadomosciService.DodajWiadomosc(wiadomosc);
             return CreatedAtAction(nameof(GetPoId), new { id = wiadomosc.WiadomoscId }, wiadomosc);
         }
 
@@ -106,24 +106,24 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult Put(int id, [FromBody] WiadomoscDTO wiadomoscDTO)
+        public async Task<IActionResult> Put(int id, [FromBody] WiadomoscDTO wiadomoscDTO)
         {
             if (wiadomoscDTO == null)
                 return BadRequest("Wiadomość nie może być pusty");
 
-            var istniejacy = wiadomosciService.PobierzWiadomoscPoId(id);
+            var istniejacy = await wiadomosciService.PobierzWiadomoscPoId(id);
             if (istniejacy == null)
                 return NotFound("Wiadomość o takim id nie istnieje");
 
-            var zlecenie = zleceniaService.PobierzZleceniePoId(wiadomoscDTO.ZlecenieId);
+            var zlecenie = await zleceniaService.PobierzZleceniePoId(wiadomoscDTO.ZlecenieId);
             if (zlecenie == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
-            var nadawca = uzytkownicyService.PobierzPoId(wiadomoscDTO.NadawcaId);
+            var nadawca = await uzytkownicyService.PobierzPoId(wiadomoscDTO.NadawcaId);
             if (nadawca == null)
                 return NotFound("Nadawca o takim id nie istnieje");
 
-            var adresat = uzytkownicyService.PobierzPoId(wiadomoscDTO.AdresatId);
+            var adresat = await uzytkownicyService.PobierzPoId(wiadomoscDTO.AdresatId);
             if (adresat == null)
                 return NotFound("Adresat o takim id nie istnieje");
 
@@ -133,7 +133,7 @@ namespace API.Controllers
             istniejacy.AdresatId = wiadomoscDTO.AdresatId;
             istniejacy.ZlecenieId = wiadomoscDTO.ZlecenieId;
 
-            wiadomosciService.AktualizujWiadomosc(istniejacy);
+            await wiadomosciService.AktualizujWiadomosc(istniejacy);
             return NoContent();
         }
 
@@ -141,32 +141,44 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var istniejacy = wiadomosciService.PobierzWiadomoscPoId(id);
+            var istniejacy = await wiadomosciService.PobierzWiadomoscPoId(id);
             if (istniejacy == null)
                 return NotFound("Wiadomość o takim id nie istnieje");
 
-            wiadomosciService.UsunWiadomosc(id);
+            await wiadomosciService.UsunWiadomosc(id);
             return NoContent();
         }
 
         // POST: api/wiadomosci/wyslij
         [HttpPost("wyslij")]
-        public IActionResult Wyslij([FromQuery] int nadawcaId, [FromQuery] int adresatId, [FromQuery] int zlecenieId, [FromBody] string tresc)
+        public async Task<IActionResult> Wyslij([FromQuery] int nadawcaId, [FromQuery] int adresatId, [FromQuery] int zlecenieId, [FromBody] string tresc)
         {
             if (string.IsNullOrWhiteSpace(tresc))
                 return BadRequest("Treść wiadomości nie może być pusta.");
 
-            wiadomosciService.WyslijWiadomosc(nadawcaId, adresatId, zlecenieId, tresc);
+            var zlecenie = await zleceniaService.PobierzZleceniePoId(zlecenieId);
+            if (zlecenie == null)
+                return NotFound("Zlecenie o takim id nie istnieje");
+
+            var nadawca = await uzytkownicyService.PobierzPoId(nadawcaId);
+            if (nadawca == null)
+                return NotFound("Nadawca o takim id nie istnieje");
+
+            var adresat = await uzytkownicyService.PobierzPoId(adresatId);
+            if (adresat == null)
+                return NotFound("Adresat o takim id nie istnieje");
+
+            await wiadomosciService.WyslijWiadomosc(nadawcaId, adresatId, zlecenieId, tresc);
             return Ok();
         }
 
         // GET: api/wiadomosci/liczba
         [HttpGet("liczba")]
-        public ActionResult<int> GetLiczba()
+        public async Task<ActionResult<int>> GetLiczba()
         {
-            int liczba = wiadomosciService.PoliczWiadomosci();
+            int liczba = await wiadomosciService.PoliczWiadomosci();
             return Ok(liczba);
         }
     }

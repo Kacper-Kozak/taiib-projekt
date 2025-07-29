@@ -16,54 +16,60 @@ namespace DAL
 
         public WiadomoscRepository(DbSerwis db) => this.db = db;
 
-        public IQueryable<Wiadomosc> PobierzWszystkie() => db.Wiadomosci
-            .Include(w => w.Zlecenie)
-            .Include(w => w.Adresat)
-            .Include(w => w.Nadawca);
-
-        public Wiadomosc PobierzPoId(int id) => db.Wiadomosci
+        public async Task<IEnumerable<Wiadomosc>> PobierzWszystkie() => await db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .FirstOrDefault(z => z.WiadomoscId == id);
+            .ToListAsync();
 
-        public IQueryable<Wiadomosc> PobierzPoNadawcy(int nadawcaId) => db.Wiadomosci
+        public async Task<Wiadomosc?> PobierzPoId(int id) => await db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .Where(z => z.NadawcaId == nadawcaId);
+            .FirstOrDefaultAsync(z => z.WiadomoscId == id);
 
-        public IQueryable<Wiadomosc> PobierzPoAdresacie(int adresatId) => db.Wiadomosci
+        public async Task<IEnumerable<Wiadomosc>> PobierzPoNadawcy(int nadawcaId) => await db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .Where(z => z.AdresatId == adresatId);
+            .Where(z => z.NadawcaId == nadawcaId)
+            .ToListAsync();
 
-        public IQueryable<Wiadomosc> PobierzPoZleceniu(int zlecenieId) => db.Wiadomosci
+        public async Task<IEnumerable<Wiadomosc>> PobierzPoAdresacie(int adresatId) => await db.Wiadomosci
             .Include(w => w.Zlecenie)
             .Include(w => w.Adresat)
             .Include(w => w.Nadawca)
-            .Where(z => z.ZlecenieId == zlecenieId);
+            .Where(z => z.AdresatId == adresatId)
+            .ToListAsync();
 
-        public void Dodaj(Wiadomosc wiadomosc)
+        public async Task<IEnumerable<Wiadomosc>> PobierzPoZleceniu(int zlecenieId) => await db.Wiadomosci
+            .Include(w => w.Zlecenie)
+            .Include(w => w.Adresat)
+            .Include(w => w.Nadawca)
+            .Where(z => z.ZlecenieId == zlecenieId)
+            .ToListAsync();
+
+        public async Task Dodaj(Wiadomosc wiadomosc)
         {
             if (wiadomosc == null) throw new ArgumentNullException(nameof(wiadomosc));
-            db.Wiadomosci.Add(wiadomosc);
+            await db.Wiadomosci.AddAsync(wiadomosc);
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            var wiadomosc = db.Wiadomosci.Find(id);
+            var wiadomosc = await db.Wiadomosci.FindAsync(id);
             if (wiadomosc != null) db.Wiadomosci.Remove(wiadomosc);
         }
 
-        public void Aktualizuj(Wiadomosc wiadomosc)
+        public Task Aktualizuj(Wiadomosc wiadomosc)
         {
             if (wiadomosc == null) throw new ArgumentNullException(nameof(wiadomosc));
             db.Entry(wiadomosc).State = EntityState.Modified;
+
+            return Task.CompletedTask;
         }
 
-        public void Zapisz() => db.SaveChanges();
+        public async Task Zapisz() => await db.SaveChangesAsync();
 
         public void Dispose() => db.Dispose();
     }

@@ -6,11 +6,13 @@ namespace API.DTO
     {
         [Required]
         [MaxLength(100)]
-        public string Nazwa { get; set; }
+        public string? Nazwa { get; set; }
 
+        [Required]
         [MaxLength(100)]
         public string? Typ { get; set; }
 
+        [Required]
         [MaxLength(100)]
         public string? NrSeryjny { get; set; }
 

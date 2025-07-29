@@ -12,7 +12,7 @@ namespace IBLL
         Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia();
         Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status);
         Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca);
-        Task<Zlecenie> PobierzZleceniePoId(int id);
+        Task<Zlecenie?> PobierzZleceniePoId(int id);
         Task<int> PoliczZlecenia();
         Task Dodaj(Zlecenie zlecenie);
         Task Usun(int id);

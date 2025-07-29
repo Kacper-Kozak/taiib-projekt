@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using API.DTO;
 using DAL.DTOs;
+using System.Threading.Tasks;
 
 namespace API.Controllers
 {
@@ -61,7 +62,7 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<Uzytkownik> Dodaj([FromBody] UzytkownikDTO uzytkownikDto)
+        public async Task<ActionResult<Uzytkownik>> Dodaj([FromBody] UzytkownikDTO uzytkownikDto)
         {
             var uzytkownik = new Uzytkownik
             {
@@ -70,14 +71,20 @@ namespace API.Controllers
                 Rola = RolaUzytkownika.Klient
             };
 
-            uzytkownicyService.Dodaj(uzytkownik);
+            await uzytkownicyService.Dodaj(uzytkownik);
             return CreatedAtAction(nameof(GetPoId), new { id = uzytkownik.UzytkownikId }, uzytkownik);
         }
 
         // PUT: api/uzytkownicy/5
         [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Aktualizuj(int id, [FromBody] UzytkownikDTO uzytkownikDto)
         {
+            if (uzytkownikDto == null)
+                return BadRequest("Użytkownik nie może być pusty");
+
             var existingUser = await uzytkownicyService.PobierzPoId(id);
             if (existingUser == null)
             {
@@ -94,16 +101,21 @@ namespace API.Controllers
                 existingUser.Haslo = uzytkownikDto.Haslo;
             }
 
-            uzytkownicyService.Aktualizuj(existingUser);
+            await uzytkownicyService.Aktualizuj(existingUser);
             return NoContent();
         }
 
-
         // DELETE: api/uzytkownicy/5
         [HttpDelete("{id}")]
-        public IActionResult Usun(int id)
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Usun(int id)
         {
-            uzytkownicyService.Usun(id);
+            var istniejacy = await uzytkownicyService.PobierzPoId(id);
+            if (istniejacy == null)
+                return NotFound("Użytkownik o takim id nie istnieje");
+
+            await uzytkownicyService.Usun(id);
             return NoContent();
         }
 

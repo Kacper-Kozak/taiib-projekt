@@ -15,52 +15,52 @@ namespace BLL
 
         public ZamowieniaService(IZamowienieRepository repo) => this.repo = repo;
 
-        public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia()
+        public async Task<IEnumerable<Zamowienie>> PobierzPosortowaneZamowienia()
         {
-            return repo.PobierzWszystkie().OrderByDescending(z => z.ZamowienieId);
+            return (await repo.PobierzWszystkie()).OrderByDescending(z => z.ZamowienieId);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data)
+        public async Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieMal(DateTime data)
         {
-            return repo.PobierzWszystkie().OrderByDescending(z => z.Data);
+            return (await repo.PobierzWszystkie()).OrderByDescending(z => z.Data);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data)
+        public async Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieRos(DateTime data)
         {
-            return repo.PobierzWszystkie().OrderBy(z => z.Data);
+            return (await repo.PobierzWszystkie()).OrderBy(z => z.Data);
         }
 
-        public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data)
+        public async Task<IEnumerable<Zamowienie>> PobierzZamowieniaWgDaty(DateTime data)
         {
-            return repo.PobierzWszystkie().Where(z => z.Data == data).OrderByDescending(z => z.ZamowienieId);
+            return (await repo.PobierzWszystkie()).Where(z => z.Data == data).OrderByDescending(z => z.ZamowienieId);
         }
 
-        public Zamowienie PobierzZamowieniePoId(int id)
+        public async Task<Zamowienie?> PobierzZamowieniePoId(int id)
         {
-            return repo.PobierzPoId(id);
+            return await repo.PobierzPoId(id);
         }
 
-        public int PoliczZamowienia()
+        public async Task<int> PoliczZamowienia()
         {
-            return repo.PobierzWszystkie().Count();
+            return (await repo.PobierzWszystkie()).Count();
         }
 
-        public void Dodaj(Zamowienie zamowienie)
+        public async Task Dodaj(Zamowienie zamowienie)
         {
-            repo.Dodaj(zamowienie);
-            repo.Zapisz();
+            await repo.Dodaj(zamowienie);
+            await repo.Zapisz();
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            repo.Usun(id);
-            repo.Zapisz();
+            await repo.Usun(id);
+            await repo.Zapisz();
         }
 
-        public void Aktualizuj(Zamowienie zamowienie)
+        public async Task Aktualizuj(Zamowienie zamowienie)
         {
-            repo.Aktualizuj(zamowienie);
-            repo.Zapisz();
+            await repo.Aktualizuj(zamowienie);
+            await repo.Zapisz();
         }
     }
 }

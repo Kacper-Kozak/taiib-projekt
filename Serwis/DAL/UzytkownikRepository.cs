@@ -1,6 +1,7 @@
 ﻿using IDAL;
 using Microsoft.EntityFrameworkCore;
 using Model;
+using System.Threading.Tasks;
 
 namespace DAL
 {
@@ -17,25 +18,26 @@ namespace DAL
         public async Task<Uzytkownik?> PobierzPoNazwie(string nazwa) =>
             await db.Uzytkownicy.FirstOrDefaultAsync(e => e.Nazwa == nazwa);
 
-        public void Dodaj(Uzytkownik uzytkownik)
+        public async Task Dodaj(Uzytkownik uzytkownik)
         {
             if (uzytkownik == null) throw new ArgumentNullException(nameof(uzytkownik));
-            db.Uzytkownicy.Add(uzytkownik);
+            await db.Uzytkownicy.AddAsync(uzytkownik);
         }
 
-        public void Usun(int id)
+        public async Task Usun(int id)
         {
-            var uzytkownik = db.Uzytkownicy.Find(id);
+            var uzytkownik = await db.Uzytkownicy.FindAsync(id);
             if (uzytkownik != null) db.Uzytkownicy.Remove(uzytkownik);
         }
 
-        public void Aktualizuj(Uzytkownik uzytkownik)
+        public Task Aktualizuj(Uzytkownik uzytkownik)
         {
             if (uzytkownik == null) throw new ArgumentNullException(nameof(uzytkownik));
             db.Entry(uzytkownik).State = EntityState.Modified;
+            return Task.CompletedTask;
         }
 
-        public void Zapisz() => db.SaveChanges();
+        public async Task Zapisz() => await db.SaveChangesAsync();
 
         public void Dispose() => db.Dispose();
     }

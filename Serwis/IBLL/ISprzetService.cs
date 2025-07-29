@@ -9,11 +9,11 @@ namespace IBLL
 {
     public interface ISprzetService
     {
-        IEnumerable<Sprzet> PobierzPosortowaneSprzety();
-        Sprzet PobierzSprzetPoId(int id);
-        int PoliczSprzety();
-        void Dodaj(Sprzet sprzet);
-        void Usun(int id);
-        void Aktualizuj(Sprzet sprzet);
+        Task<IEnumerable<Sprzet>> PobierzPosortowaneSprzety();
+        Task<Sprzet?> PobierzSprzetPoId(int id);
+        Task<int> PoliczSprzety();
+        Task Dodaj(Sprzet sprzet);
+        Task Usun(int id);
+        Task Aktualizuj(Sprzet sprzet);
     }
 }

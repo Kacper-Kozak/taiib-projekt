@@ -10,7 +10,6 @@ namespace API.Controllers
     [ApiController]
     public class SprzetController : ControllerBase
     {
-
         private readonly ISprzetService sprzetService;
         private readonly IZleceniaService zleceniaService;
 
@@ -22,18 +21,18 @@ namespace API.Controllers
 
         //GET: api/sprzet
         [HttpGet]
-        public ActionResult<IEnumerable<Sprzet>> GetWszystko()
+        public async Task<ActionResult<IEnumerable<Sprzet>>> GetWszystko()
         {
-            var sprzety = sprzetService.PobierzPosortowaneSprzety();
+            var sprzety = await sprzetService.PobierzPosortowaneSprzety();
             return Ok(sprzety);
         }
 
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<Sprzet> GetPoId(int id)
+        public async Task<ActionResult<Sprzet>> GetPoId(int id)
         {
-            var sprzet = sprzetService.PobierzSprzetPoId(id);
+            var sprzet = await sprzetService.PobierzSprzetPoId(id);
             if (sprzet == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
             return Ok(sprzet);
@@ -41,9 +40,9 @@ namespace API.Controllers
 
         //GET: api/sprzet/liczba
         [HttpGet("liczba")]
-        public ActionResult<int> GetLiczbaSprzetow()
+        public async Task<ActionResult<int>> GetLiczbaSprzetow()
         {
-            var liczba = sprzetService.PoliczSprzety();
+            var liczba = await sprzetService.PoliczSprzety();
             return Ok(liczba);
         }
 
@@ -52,12 +51,12 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<Sprzet> DodajSprzet([FromBody] SprzetDTO sprzetDTO)
+        public async Task<ActionResult<Sprzet>> DodajSprzet([FromBody] SprzetDTO sprzetDTO)
         {
             if (sprzetDTO == null)
                 return BadRequest("Sprzęt nie może być pusty");
 
-            var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
+            var zlecenie = await zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
             if (zlecenie == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
@@ -69,7 +68,7 @@ namespace API.Controllers
                 ZlecenieId = sprzetDTO.ZlecenieId,
             };            
 
-            sprzetService.Dodaj(sprzet);
+            await sprzetService.Dodaj(sprzet);
             return CreatedAtAction(nameof(GetWszystko), new { id = sprzet.SprzetId }, sprzet);
         }
 
@@ -78,16 +77,16 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult AktualizujSprzet(int id, [FromBody] SprzetDTO sprzetDTO)
+        public async Task<IActionResult> AktualizujSprzet(int id, [FromBody] SprzetDTO sprzetDTO)
         {
             if (sprzetDTO == null)
                 return BadRequest("Sprzęt nie może być pusty");
 
-            var istniejacy = sprzetService.PobierzSprzetPoId(id);
+            var istniejacy = await sprzetService.PobierzSprzetPoId(id);
             if (istniejacy == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
 
-            var zlecenie = zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
+            var zlecenie = await zleceniaService.PobierzZleceniePoId(sprzetDTO.ZlecenieId);
             if (zlecenie == null)
                 return NotFound("Zlecenie o takim id nie istnieje");
 
@@ -96,7 +95,7 @@ namespace API.Controllers
             istniejacy.NrSeryjny = sprzetDTO.NrSeryjny;
             istniejacy.ZlecenieId = sprzetDTO.ZlecenieId;
 
-            sprzetService.Aktualizuj(istniejacy);
+            await sprzetService.Aktualizuj(istniejacy);
             return NoContent();
         }
 
@@ -104,13 +103,13 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult UsunSprzet(int id)
+        public async Task<IActionResult> UsunSprzet(int id)
         {
-            var istniejacy = sprzetService.PobierzSprzetPoId(id);
+            var istniejacy = await sprzetService.PobierzSprzetPoId(id);
             if (istniejacy == null)
                 return NotFound("Sprzęt o takim id nie istnieje");
 
-            sprzetService.Usun(id);
+            await sprzetService.Usun(id);
             return NoContent();
         }
     }

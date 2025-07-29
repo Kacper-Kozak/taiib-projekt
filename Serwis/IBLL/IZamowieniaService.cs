@@ -9,14 +9,14 @@
     {
         public interface IZamowieniaService
         {
-            IEnumerable<Zamowienie> PobierzPosortowaneZamowienia();
-            IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data);
-            IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data);
-            IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data);
-            Zamowienie PobierzZamowieniePoId(int id);
-            int PoliczZamowienia();
-            void Dodaj(Zamowienie zamowienie);
-            void Usun(int id);
-            void Aktualizuj(Zamowienie zamowienie);
+            Task<IEnumerable<Zamowienie>> PobierzPosortowaneZamowienia();
+            Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieRos(DateTime data);
+            Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieMal(DateTime data);
+            Task<IEnumerable<Zamowienie>> PobierzZamowieniaWgDaty(DateTime data);
+            Task<Zamowienie?> PobierzZamowieniePoId(int id);
+            Task<int> PoliczZamowienia();
+            Task Dodaj(Zamowienie zamowienie);
+            Task Usun(int id);
+            Task Aktualizuj(Zamowienie zamowienie);
         }
     }

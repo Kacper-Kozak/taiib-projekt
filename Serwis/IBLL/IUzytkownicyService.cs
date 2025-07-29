@@ -9,9 +9,9 @@ namespace IBLL
         Task<IEnumerable<Uzytkownik>> PobierzPosortowanychUzytkownikow();
         Task<IEnumerable<Uzytkownik>> PobierzWszystkich();
         Task<Uzytkownik?> PobierzPoId(int id);
-        void Dodaj(Uzytkownik uzytkownik);
-        void Usun(int id);
-        void Aktualizuj(Uzytkownik uzytkownik);
+        Task Dodaj(Uzytkownik uzytkownik);
+        Task Usun(int id);
+        Task Aktualizuj(Uzytkownik uzytkownik);
         Task<bool> SprawdzHaslo(int id, string haslo);
         Task<string> LoginAsync(LoginFormDTO loginFormDTO);
     }

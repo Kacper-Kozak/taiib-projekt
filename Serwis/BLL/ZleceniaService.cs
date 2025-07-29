@@ -37,7 +37,7 @@ namespace BLL
             return zlecenia.Where(z => z.WykonawcaId == uzytkownikId).OrderByDescending(z => z.ZlecenieId);
         }
 
-        public async Task<Zlecenie> PobierzZleceniePoId(int id) =>
+        public async Task<Zlecenie?> PobierzZleceniePoId(int id) =>
             await repo.PobierzPoId(id);
 
         public async Task<int> PoliczZlecenia()

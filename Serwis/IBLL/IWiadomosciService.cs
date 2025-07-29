@@ -9,15 +9,15 @@ namespace IBLL
 {
     public interface IWiadomosciService
     {
-        IEnumerable<Wiadomosc> PobierzWszystkieWiadomosci();
-        IEnumerable<Wiadomosc> PobierzWiadomosciPoNadawcy(int nadawcaId);
-        IEnumerable<Wiadomosc> PobierzWiadomosciPoAdresacie(int adresatId);
-        IEnumerable<Wiadomosc> PobierzWiadomosciPoZleceniu(int zlecenieId);
-        Wiadomosc PobierzWiadomoscPoId(int id);
-        void DodajWiadomosc(Wiadomosc wiadomosc);
-        void UsunWiadomosc(int id);
-        void AktualizujWiadomosc(Wiadomosc wiadomosc);
-        void WyslijWiadomosc(int nadawcaId, int adresatId, int zlecenieId, string tresc);
-        int PoliczWiadomosci();
+        Task<IEnumerable<Wiadomosc>> PobierzWszystkieWiadomosci();
+        Task<IEnumerable<Wiadomosc>> PobierzWiadomosciPoNadawcy(int nadawcaId);
+        Task<IEnumerable<Wiadomosc>> PobierzWiadomosciPoAdresacie(int adresatId);
+        Task<IEnumerable<Wiadomosc>> PobierzWiadomosciPoZleceniu(int zlecenieId);
+        Task<Wiadomosc?> PobierzWiadomoscPoId(int id);
+        Task DodajWiadomosc(Wiadomosc wiadomosc);
+        Task UsunWiadomosc(int id);
+        Task AktualizujWiadomosc(Wiadomosc wiadomosc);
+        Task WyslijWiadomosc(int nadawcaId, int adresatId, int zlecenieId, string tresc);
+        Task<int> PoliczWiadomosci();
     }
 }
