@@ -34,7 +34,6 @@ export class ZlecenieWszystkieComponent implements OnInit {
     this.zleceniaService.getWszystkie().subscribe({
       next: (data) => {
         this.zlecenia = data;
-        console.log("Pobrano zlecenia:", data);
       },
       error: (err) => {
         this.komunikat = 'Błąd przy pobieraniu zleceń.';
