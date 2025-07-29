@@ -6,43 +6,50 @@ using Model;
 using API;
 using API.Controllers;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Xunit;
 namespace UnitTesting.ControllerTests;
 
 public class FakeZarzadzanieZamowieniami : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new()
-   {
-           new Zamowienie { ZamowienieId = 1, Data = new DateTime(2024, 1, 1), PowiazaneZasoby = new List<ZamowienieZasob>()},
-           new Zamowienie { ZamowienieId = 2, Data = new DateTime(2024, 2, 1), PowiazaneZasoby = new List<ZamowienieZasob>()}
-   };
+    {
+        new Zamowienie { ZamowienieId = 1, Data = new DateTime(2024, 1, 1), PowiazaneZasoby = new List<ZamowienieZasob>()},
+        new Zamowienie { ZamowienieId = 2, Data = new DateTime(2024, 2, 1), PowiazaneZasoby = new List<ZamowienieZasob>()}
+    };
 
-    public void Aktualizuj(Zamowienie zamowienie)
+    public Task Aktualizuj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public void Dodaj(Zamowienie zamowienie)
+    public Task Dodaj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
-        zamowienia.OrderByDescending(z => z.ZamowienieId);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
-        zamowienia.OrderByDescending(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
-        zamowienia.OrderBy(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
-        zamowienia.Where(z => z.Data.Date == data.Date);
+    public Task<IEnumerable<Zamowienie>> PobierzPosortowaneZamowienia() =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.ZamowienieId).AsEnumerable());
 
-    public Zamowienie PobierzZamowieniePoId(int id)
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
+        Task.FromResult(zamowienia.OrderBy(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaWgDaty(DateTime data) =>
+        Task.FromResult(zamowienia.Where(z => z.Data.Date == data.Date).AsEnumerable());
+
+    public Task<Zamowienie?> PobierzZamowieniePoId(int id)
     {
         throw new NotImplementedException();
     }
 
-    public int PoliczZamowienia() => zamowienia.Count;
+    public Task<int> PoliczZamowienia() => Task.FromResult(zamowienia.Count);
 
-    public void Usun(int id)
+    public Task Usun(int id)
     {
         throw new NotImplementedException();
     }
@@ -52,33 +59,36 @@ public class FakeZarzadzanieZamowieniamiEmptyList : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new();
 
-    public void Aktualizuj(Zamowienie zamowienie)
+    public Task Aktualizuj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public void Dodaj(Zamowienie zamowienie)
+    public Task Dodaj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
-        zamowienia.OrderByDescending(z => z.ZamowienieId);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
-        zamowienia.OrderByDescending(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
-        zamowienia.OrderBy(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
-        zamowienia.Where(z => z.Data.Date == data.Date);
+    public Task<IEnumerable<Zamowienie>> PobierzPosortowaneZamowienia() =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.ZamowienieId).AsEnumerable());
 
-    public Zamowienie PobierzZamowieniePoId(int id)
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
+        Task.FromResult(zamowienia.OrderBy(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaWgDaty(DateTime data) =>
+        Task.FromResult(zamowienia.Where(z => z.Data.Date == data.Date).AsEnumerable());
+
+    public Task<Zamowienie?> PobierzZamowieniePoId(int id)
     {
         throw new NotImplementedException();
     }
 
-    public int PoliczZamowienia() => zamowienia.Count;
+    public Task<int> PoliczZamowienia() => Task.FromResult(zamowienia.Count);
 
-    public void Usun(int id)
+    public Task Usun(int id)
     {
         throw new NotImplementedException();
     }
@@ -87,37 +97,40 @@ public class FakeZarzadzanieZamowieniamiEmptyList : IZamowieniaService
 public class FakeZarzadzanieZamowieniamiSingleItem : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new()
-   {
-       new Zamowienie { ZamowienieId = 1, Data = new DateTime(2024, 3, 15), PowiazaneZasoby = new List<ZamowienieZasob>()}
-   };
+    {
+        new Zamowienie { ZamowienieId = 1, Data = new DateTime(2024, 3, 15), PowiazaneZasoby = new List<ZamowienieZasob>()}
+    };
 
-    public void Aktualizuj(Zamowienie zamowienie)
+    public Task Aktualizuj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public void Dodaj(Zamowienie zamowienie)
+    public Task Dodaj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
-        zamowienia.OrderByDescending(z => z.ZamowienieId);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
-        zamowienia.OrderByDescending(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
-        zamowienia.OrderBy(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
-        zamowienia.Where(z => z.Data.Date == data.Date);
+    public Task<IEnumerable<Zamowienie>> PobierzPosortowaneZamowienia() =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.ZamowienieId).AsEnumerable());
 
-    public Zamowienie PobierzZamowieniePoId(int id)
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
+        Task.FromResult(zamowienia.OrderBy(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaWgDaty(DateTime data) =>
+        Task.FromResult(zamowienia.Where(z => z.Data.Date == data.Date).AsEnumerable());
+
+    public Task<Zamowienie?> PobierzZamowieniePoId(int id)
     {
         throw new NotImplementedException();
     }
 
-    public int PoliczZamowienia() => zamowienia.Count;
+    public Task<int> PoliczZamowienia() => Task.FromResult(zamowienia.Count);
 
-    public void Usun(int id)
+    public Task Usun(int id)
     {
         throw new NotImplementedException();
     }
@@ -126,80 +139,84 @@ public class FakeZarzadzanieZamowieniamiSingleItem : IZamowieniaService
 public class FakeZarzadzanieZamowieniamiNullValues : IZamowieniaService
 {
     private readonly List<Zamowienie> zamowienia = new()
-   {
-       new Zamowienie { ZamowienieId = 1, Data = DateTime.MinValue, PowiazaneZasoby = null},
-       new Zamowienie { ZamowienieId = 2, Data = DateTime.MaxValue, PowiazaneZasoby = new List<ZamowienieZasob>()}
-   };
+    {
+        new Zamowienie { ZamowienieId = 1, Data = DateTime.MinValue, PowiazaneZasoby = null},
+        new Zamowienie { ZamowienieId = 2, Data = DateTime.MaxValue, PowiazaneZasoby = new List<ZamowienieZasob>()}
+    };
 
-    public void Aktualizuj(Zamowienie zamowienie)
+    public Task Aktualizuj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public void Dodaj(Zamowienie zamowienie)
+    public Task Dodaj(Zamowienie zamowienie)
     {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Zamowienie> PobierzPosortowaneZamowienia() =>
-        zamowienia.OrderByDescending(z => z.ZamowienieId);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
-        zamowienia.OrderByDescending(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
-        zamowienia.OrderBy(z => z.Data);
-    public IEnumerable<Zamowienie> PobierzZamowieniaWgDaty(DateTime data) =>
-        zamowienia.Where(z => z.Data.Date == data.Date);
+    public Task<IEnumerable<Zamowienie>> PobierzPosortowaneZamowienia() =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.ZamowienieId).AsEnumerable());
 
-    public Zamowienie PobierzZamowieniePoId(int id)
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieMal(DateTime data) =>
+        Task.FromResult(zamowienia.OrderByDescending(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaSortPoDacieRos(DateTime data) =>
+        Task.FromResult(zamowienia.OrderBy(z => z.Data).AsEnumerable());
+
+    public Task<IEnumerable<Zamowienie>> PobierzZamowieniaWgDaty(DateTime data) =>
+        Task.FromResult(zamowienia.Where(z => z.Data.Date == data.Date).AsEnumerable());
+
+    public Task<Zamowienie?> PobierzZamowieniePoId(int id)
     {
         throw new NotImplementedException();
     }
 
-    public int PoliczZamowienia() => zamowienia.Count;
+    public Task<int> PoliczZamowienia() => Task.FromResult(zamowienia.Count);
 
-    public void Usun(int id)
+    public Task Usun(int id)
     {
         throw new NotImplementedException();
     }
 }
+
 public class FakeZasobyService : IZasobyService
 {
-    public void Aktualizuj(Zasob zasob)
+    public Task Aktualizuj(Zasob zasob)
     {
         throw new NotImplementedException();
     }
 
-    public void Dodaj(Zasob zasob)
+    public Task Dodaj(Zasob zasob)
     {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+    public Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby()
     {
         throw new NotImplementedException();
     }
 
-    public Zasob PobierzZasobPoId(int zasobId)
+    public Task<Zasob?> PobierzZasobPoId(int zasobId)
     {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy)
+    public Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStanMagazynowy)
     {
         throw new NotImplementedException();
     }
 
-    public int PoliczZasoby()
+    public Task<int> PoliczZasoby()
     {
         throw new NotImplementedException();
     }
 
-    public int SumarycznaIloscZasobow()
+    public Task<int> SumarycznaIloscZasobow()
     {
         throw new NotImplementedException();
     }
 
-    public void Usun(int id)
+    public Task Usun(int id)
     {
         throw new NotImplementedException();
     }
@@ -210,12 +227,12 @@ public class ZamowieniaControllerTests
     private readonly FakeZasobyService fakeZasobyService = new();
 
     [Fact]
-    public void Pobieranie_wszystkich_zamowien()
+    public async Task Pobieranie_wszystkich_zamowien()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetWszystkie();
+        var result = await controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -223,12 +240,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void Pobieranie_wszystkich_zamowien_pusta_lista()
+    public async Task Pobieranie_wszystkich_zamowien_pusta_lista()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniamiEmptyList();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetWszystkie();
+        var result = await controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -236,12 +253,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void Pobieranie_wszystkich_zamowien_jeden_element()
+    public async Task Pobieranie_wszystkich_zamowien_jeden_element()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniamiSingleItem();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetWszystkie();
+        var result = await controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -250,12 +267,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetLiczbaZamowien_ZwracaPoprawnaLiczbe()
+    public async Task GetLiczbaZamowien_ZwracaPoprawnaLiczbe()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetLiczbaZamowien();
+        var result = await controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
 
@@ -263,12 +280,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetLiczbaZamowien_pusta_lista()
+    public async Task GetLiczbaZamowien_pusta_lista()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniamiEmptyList();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetLiczbaZamowien();
+        var result = await controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
 
@@ -276,12 +293,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetLiczbaZamowien_jeden_element()
+    public async Task GetLiczbaZamowien_jeden_element()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniamiSingleItem();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetLiczbaZamowien();
+        var result = await controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
 
@@ -289,12 +306,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetSortPoDacieMalejaco_zwraca_posortowane_zamowienia()
+    public async Task GetSortPoDacieMalejaco_zwraca_posortowane_zamowienia()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetSortPoDacieMalejaco(DateTime.Now);
+        var result = await controller.GetSortPoDacieMalejaco(DateTime.Now);
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -303,12 +320,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetSortPoDacieRosnaco_zwraca_posortowane_zamowienia()
+    public async Task GetSortPoDacieRosnaco_zwraca_posortowane_zamowienia()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetSortPoDacieRosnaco(DateTime.Now);
+        var result = await controller.GetSortPoDacieRosnaco(DateTime.Now);
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -317,12 +334,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetWgDaty_zwraca_zamowienia_z_konkretnej_daty()
+    public async Task GetWgDaty_zwraca_zamowienia_z_konkretnej_daty()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetWgDaty(new DateTime(2024, 1, 1));
+        var result = await controller.GetWgDaty(new DateTime(2024, 1, 1));
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -331,12 +348,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetWgDaty_brak_zamowien_z_konkretnej_daty()
+    public async Task GetWgDaty_brak_zamowien_z_konkretnej_daty()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniami();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetWgDaty(new DateTime(2030, 1, 1));
+        var result = await controller.GetWgDaty(new DateTime(2030, 1, 1));
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -344,12 +361,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void Pobieranie_wszystkich_zamowien_ekstremalne_wartosci()
+    public async Task Pobieranie_wszystkich_zamowien_ekstremalne_wartosci()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniamiNullValues();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetWszystkie();
+        var result = await controller.GetWszystkie();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var zamowienia = Assert.IsAssignableFrom<IEnumerable<Zamowienie>>(okResult.Value);
 
@@ -359,12 +376,12 @@ public class ZamowieniaControllerTests
     }
 
     [Fact]
-    public void GetLiczbaZamowien_ekstremalne_wartosci()
+    public async Task GetLiczbaZamowien_ekstremalne_wartosci()
     {
         var fakeSerwis = new FakeZarzadzanieZamowieniamiNullValues();
         var controller = new ZamowieniaController(fakeSerwis, fakeZasobyService);
 
-        var result = controller.GetLiczbaZamowien();
+        var result = await controller.GetLiczbaZamowien();
         var okResult = Assert.IsType<OkObjectResult>(result.Result);
         var liczba = Assert.IsType<int>(okResult.Value);
 
