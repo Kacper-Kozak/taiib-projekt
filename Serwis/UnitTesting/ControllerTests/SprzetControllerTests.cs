@@ -1,309 +1,177 @@
-﻿using DAL;
-using FluentAssertions;
+﻿using API.Controllers;
 using IBLL;
-using Microsoft.EntityFrameworkCore;
-using Model;
-using API;
-using API.Controllers;
 using Microsoft.AspNetCore.Mvc;
+using Model;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Xunit;
 
-namespace UnitTesting.ControllerTests;
-
-public class FakeZarzadzanieSprzetem : ISprzetService
+namespace UnitTesting.ControllerTests
 {
-    private readonly List<Sprzet> sprzety = new()
-           {
-               new Sprzet { Nazwa = "Drukarka HP Elipson", NrSeryjny ="EF53452", SprzetId = 1, Typ="Drukarka", ZlecenieId=1},
-               new Sprzet { Nazwa = "Myszka Logitech Vertical", NrSeryjny ="34092KD", SprzetId = 2, Typ="Mysz Komputerowa", ZlecenieId=2},
-           };
-
-    public void Aktualizuj(Sprzet sprzet)
+    public class FakeZarzadzanieSprzetemAsync : ISprzetService
     {
-        throw new NotImplementedException();
+        private readonly List<Sprzet> sprzety;
+
+        public FakeZarzadzanieSprzetemAsync(List<Sprzet> initialSprzety)
+        {
+            sprzety = initialSprzety;
+        }
+
+        public Task Aktualizuj(Sprzet sprzet) => Task.CompletedTask;
+        public Task Dodaj(Sprzet sprzet) => Task.CompletedTask;
+        public Task<IEnumerable<Sprzet>> PobierzPosortowaneSprzety() => Task.FromResult(sprzety.OrderBy(s => s.Nazwa).AsEnumerable());
+        public Task<Sprzet?> PobierzSprzetPoId(int id) => Task.FromResult(sprzety.FirstOrDefault(s => s.SprzetId == id));
+        public Task<int> PoliczSprzety() => Task.FromResult(sprzety.Count);
+        public Task Usun(int id) => Task.CompletedTask;
     }
 
-    public void Dodaj(Sprzet sprzet)
+    public class FakeZleceniaServiceAsync : IZleceniaService
     {
-        throw new NotImplementedException();
+        public Task Aktualizuj(Zlecenie zlecenie) => Task.CompletedTask;
+        public Task Dodaj(Zlecenie zlecenie) => Task.CompletedTask;
+        public Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia() => Task.FromResult(Enumerable.Empty<Zlecenie>());
+        public Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca) => Task.FromResult(Enumerable.Empty<Zlecenie>());
+        public Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status) => Task.FromResult(Enumerable.Empty<Zlecenie>());
+        public Task<Zlecenie?> PobierzZleceniePoId(int id) => Task.FromResult<Zlecenie?>(new Zlecenie { ZlecenieId = id });
+        public Task<int> PoliczZlecenia() => Task.FromResult(0);
+        public Task Usun(int id) => Task.CompletedTask;
     }
 
-    public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
+    public class SprzetControllerTests
     {
-        return sprzety.OrderBy(s => s.Nazwa);
-    }
+        [Fact]
+        public async Task Pobranie_Wszystkiego()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>
+            {
+                new Sprzet { Nazwa = "Drukarka HP Elipson", NrSeryjny = "EF53452", SprzetId = 1, Typ = "Drukarka", ZlecenieId = 1 },
+                new Sprzet { Nazwa = "Myszka Logitech Vertical", NrSeryjny = "34092KD", SprzetId = 2, Typ = "Mysz Komputerowa", ZlecenieId = 2 }
+            });
 
-    public Sprzet PobierzSprzetPoId(int id)
-    {
-        throw new NotImplementedException();
-    }
+            var zlecenieService = new FakeZleceniaServiceAsync();
+            var controller = new SprzetController(fakeService, zlecenieService);
 
-    public int PoliczSprzety()
-    {
-        return sprzety.Count;
-    }
+            var result = await controller.GetWszystko();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
 
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
-}
+            Assert.Equal(2, sprzety.Count());
+            Assert.Equal("Drukarka HP Elipson", sprzety.First().Nazwa);
+        }
 
-public class FakeZarzadzanieSprzetEmptyList : ISprzetService
-{
-    private readonly List<Sprzet> sprzety = new();
+        [Fact]
+        public async Task Pobranie_Liczby_Sprzetow()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>
+            {
+                new Sprzet { SprzetId = 1 }, new Sprzet { SprzetId = 2 }
+            });
 
-    public void Aktualizuj(Sprzet sprzet)
-    {
-        throw new NotImplementedException();
-    }
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public void Dodaj(Sprzet sprzet)
-    {
-        throw new NotImplementedException();
-    }
+            var result = await controller.GetLiczbaSprzetow();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var count = Assert.IsType<int>(okResult.Value);
 
-    public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
-    {
-        return sprzety.OrderBy(s => s.Nazwa);
-    }
+            Assert.Equal(2, count);
+        }
 
-    public Sprzet PobierzSprzetPoId(int id)
-    {
-        throw new NotImplementedException();
-    }
+        [Fact]
+        public async Task Pobranie_Wszystkiego_Pusta_Lista()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>());
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public int PoliczSprzety()
-    {
-        return sprzety.Count;
-    }
+            var result = await controller.GetWszystko();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
 
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
-}
+            Assert.Empty(sprzety);
+        }
 
-public class FakeZarzadzanieSprzetSingleItem : ISprzetService
-{
-    private readonly List<Sprzet> sprzety = new()
-   {
-       new Sprzet { Nazwa = "Jedyny Sprzet", NrSeryjny ="SINGLE001", SprzetId = 1, Typ="Test", ZlecenieId=1}
-   };
+        [Fact]
+        public async Task Pobranie_Liczby_Sprzetow_Pusta_Lista()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>());
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public void Aktualizuj(Sprzet sprzet)
-    {
-        throw new NotImplementedException();
-    }
+            var result = await controller.GetLiczbaSprzetow();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var count = Assert.IsType<int>(okResult.Value);
 
-    public void Dodaj(Sprzet sprzet)
-    {
-        throw new NotImplementedException();
-    }
+            Assert.Equal(0, count);
+        }
 
-    public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
-    {
-        return sprzety.OrderBy(s => s.Nazwa);
-    }
+        [Fact]
+        public async Task Pobranie_Wszystkiego_Jeden_Element()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>
+            {
+                new Sprzet { Nazwa = "Jedyny Sprzet", NrSeryjny = "SINGLE001", SprzetId = 1, Typ = "Test", ZlecenieId = 1 }
+            });
 
-    public Sprzet PobierzSprzetPoId(int id)
-    {
-        throw new NotImplementedException();
-    }
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public int PoliczSprzety()
-    {
-        return sprzety.Count;
-    }
+            var result = await controller.GetWszystko();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
 
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
-}
+            Assert.Single(sprzety);
+            Assert.Equal("Jedyny Sprzet", sprzety.First().Nazwa);
+        }
 
-public class FakeZarzadzanieSprzetNullValues : ISprzetService
-{
-    private readonly List<Sprzet> sprzety = new()
-   {
-       new Sprzet { Nazwa = null, NrSeryjny = null, SprzetId = 1, Typ = null, ZlecenieId = 1},
-       new Sprzet { Nazwa = "", NrSeryjny = "", SprzetId = 2, Typ = "", ZlecenieId = 2}
-   };
+        [Fact]
+        public async Task Pobranie_Liczby_Sprzetow_Jeden_Element()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>
+            {
+                new Sprzet { SprzetId = 1 }
+            });
 
-    public void Aktualizuj(Sprzet sprzet)
-    {
-        throw new NotImplementedException();
-    }
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public void Dodaj(Sprzet sprzet)
-    {
-        throw new NotImplementedException();
-    }
+            var result = await controller.GetLiczbaSprzetow();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var count = Assert.IsType<int>(okResult.Value);
 
-    public IEnumerable<Sprzet> PobierzPosortowaneSprzety()
-    {
-        return sprzety.OrderBy(s => s.Nazwa);
-    }
+            Assert.Equal(1, count);
+        }
 
-    public Sprzet PobierzSprzetPoId(int id)
-    {
-        throw new NotImplementedException();
-    }
+        [Fact]
+        public async Task Pobranie_Wszystkiego_Null_I_Puste_Wartosci()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>
+            {
+                new Sprzet { Nazwa = null, NrSeryjny = null, Typ = null, SprzetId = 1, ZlecenieId = 1 },
+                new Sprzet { Nazwa = "", NrSeryjny = "", Typ = "", SprzetId = 2, ZlecenieId = 2 }
+            });
 
-    public int PoliczSprzety()
-    {
-        return sprzety.Count;
-    }
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public void Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
-}
+            var result = await controller.GetWszystko();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
 
-public class FakeZleceniaService : IZleceniaService
-{
-    public Task Aktualizuj(Zlecenie zlecenie)
-    {
-        throw new NotImplementedException();
-    }
+            Assert.Equal(2, sprzety.Count());
+        }
 
-    public Task Dodaj(Zlecenie zlecenie)
-    {
-        throw new NotImplementedException();
-    }
+        [Fact]
+        public async Task Pobranie_Liczby_Sprzetow_Null_I_Puste_Wartosci()
+        {
+            var fakeService = new FakeZarzadzanieSprzetemAsync(new List<Sprzet>
+            {
+                new Sprzet { Nazwa = null, NrSeryjny = null, Typ = null, SprzetId = 1, ZlecenieId = 1 },
+                new Sprzet { Nazwa = "", NrSeryjny = "", Typ = "", SprzetId = 2, ZlecenieId = 2 }
+            });
 
-    public Task<IEnumerable<Zlecenie>> PobierzPosortowaneZlecenia()
-    {
-        throw new NotImplementedException();
-    }
+            var controller = new SprzetController(fakeService, new FakeZleceniaServiceAsync());
 
-    public Task<IEnumerable<Zlecenie>> PobierzZleceniaUzytkownika(int uzytkownikId, bool jakoZleceniodawca)
-    {
-        throw new NotImplementedException();
-    }
+            var result = await controller.GetLiczbaSprzetow();
+            var okResult = Assert.IsType<OkObjectResult>(result.Result);
+            var count = Assert.IsType<int>(okResult.Value);
 
-    public Task<IEnumerable<Zlecenie>> PobierzZleceniaWgStatusu(StatusZlecenia status)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<Zlecenie> PobierzZleceniePoId(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<int> PoliczZlecenia()
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task Usun(int id)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-public class SprzetControllerTests
-{
-    [Fact]
-    public void Pobranie_Wszystkiego()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetWszystko();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        Assert.NotNull(okResult.Value);
-        var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
-        Assert.Equal(2, sprzety.Count());
-        Assert.Equal("Drukarka HP Elipson", sprzety.First().Nazwa);
-    }
-
-    [Fact]
-    public void Pobranie_Liczby_Sprzetow()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetLiczbaSprzetow();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        var count = Assert.IsType<int>(okResult.Value);
-        Assert.Equal(2, count);
-    }
-
-    [Fact]
-    public void Pobranie_Wszystkiego_Pusta_Lista()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetWszystko();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        Assert.NotNull(okResult.Value);
-        var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
-        Assert.Empty(sprzety);
-    }
-
-    [Fact]
-    public void Pobranie_Liczby_Sprzetow_Pusta_Lista()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetLiczbaSprzetow();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        var count = Assert.IsType<int>(okResult.Value);
-        Assert.Equal(0, count);
-    }
-
-    [Fact]
-    public void Pobranie_Wszystkiego_Jeden_Element()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetWszystko();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        Assert.NotNull(okResult.Value);
-        var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
-        Assert.Single(sprzety);
-        Assert.Equal("Jedyny Sprzet", sprzety.First().Nazwa);
-    }
-
-    [Fact]
-    public void Pobranie_Liczby_Sprzetow_Jeden_Element()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetLiczbaSprzetow();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        var count = Assert.IsType<int>(okResult.Value);
-        Assert.Equal(1, count);
-    }
-
-    [Fact]
-    public void Pobranie_Wszystkiego_Null_I_Puste_Wartosci()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetWszystko();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        Assert.NotNull(okResult.Value);
-        var sprzety = Assert.IsAssignableFrom<IEnumerable<Sprzet>>(okResult.Value);
-        Assert.Equal(2, sprzety.Count());
-    }
-
-    [Fact]
-    public void Pobranie_Liczby_Sprzetow_Null_I_Puste_Wartosci()
-    {
-        var zlecenie = new FakeZleceniaService();
-        var fakeService = new FakeZarzadzanieSprzetem();
-        var controller = new SprzetController(fakeService, zlecenie);
-        var result = controller.GetLiczbaSprzetow();
-        var okResult = Assert.IsType<OkObjectResult>(result.Result);
-        var count = Assert.IsType<int>(okResult.Value);
-        Assert.Equal(2, count);
+            Assert.Equal(2, count);
+        }
     }
 }

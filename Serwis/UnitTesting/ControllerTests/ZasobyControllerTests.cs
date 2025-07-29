@@ -5,8 +5,9 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using Xunit;
+
 namespace UnitTesting.ControllerTests
 {
     public class FakeZarzadzanieZasobami : IZasobyService
@@ -16,38 +17,43 @@ namespace UnitTesting.ControllerTests
            new Zasob { ZasobId = 1, Nazwa = "Taśma", Ilosc = 5},
            new Zasob { ZasobId = 2, Nazwa = "Klej", Ilosc = 2}
        };
-        public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+
+        public async Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby()
         {
-            return zasoby.OrderBy(z => z.Nazwa);
-        }
-        public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStan)
-        {
-            return zasoby.Where(z => z.Ilosc < minimalnyStan);
-        }
-        public Zasob PobierzZasobPoId(int id)
-        {
-            return zasoby.Where(z => z.ZasobId == id).FirstOrDefault();
-        }
-        public int PoliczZasoby()
-        {
-            return zasoby.Count;
-        }
-        public int SumarycznaIloscZasobow()
-        {
-            return zasoby.Sum(z => z.Ilosc);
+            return await Task.FromResult(zasoby.OrderBy(z => z.Nazwa));
         }
 
-        public void Dodaj(Zasob zasob)
+        public async Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStan)
+        {
+            return await Task.FromResult(zasoby.Where(z => z.Ilosc < minimalnyStan));
+        }
+
+        public async Task<Zasob?> PobierzZasobPoId(int id)
+        {
+            return await Task.FromResult(zasoby.FirstOrDefault(z => z.ZasobId == id));
+        }
+
+        public async Task<int> PoliczZasoby()
+        {
+            return await Task.FromResult(zasoby.Count);
+        }
+
+        public async Task<int> SumarycznaIloscZasobow()
+        {
+            return await Task.FromResult(zasoby.Sum(z => z.Ilosc));
+        }
+
+        public Task Dodaj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
 
-        public void Usun(int id)
+        public Task Usun(int id)
         {
             throw new NotImplementedException();
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public Task Aktualizuj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
@@ -57,38 +63,42 @@ namespace UnitTesting.ControllerTests
     {
         public List<Zasob> zasoby = new List<Zasob>();
 
-        public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+        public async Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby()
         {
-            return zasoby.OrderBy(z => z.Nazwa);
-        }
-        public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStan)
-        {
-            return zasoby.Where(z => z.Ilosc < minimalnyStan);
-        }
-        public Zasob PobierzZasobPoId(int id)
-        {
-            return zasoby.Where(z => z.ZasobId == id).FirstOrDefault();
-        }
-        public int PoliczZasoby()
-        {
-            return zasoby.Count;
-        }
-        public int SumarycznaIloscZasobow()
-        {
-            return zasoby.Sum(z => z.Ilosc);
+            return await Task.FromResult(zasoby.OrderBy(z => z.Nazwa));
         }
 
-        public void Dodaj(Zasob zasob)
+        public async Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStan)
+        {
+            return await Task.FromResult(zasoby.Where(z => z.Ilosc < minimalnyStan));
+        }
+
+        public async Task<Zasob?> PobierzZasobPoId(int id)
+        {
+            return await Task.FromResult(zasoby.FirstOrDefault(z => z.ZasobId == id));
+        }
+
+        public async Task<int> PoliczZasoby()
+        {
+            return await Task.FromResult(zasoby.Count);
+        }
+
+        public async Task<int> SumarycznaIloscZasobow()
+        {
+            return await Task.FromResult(zasoby.Sum(z => z.Ilosc));
+        }
+
+        public Task Dodaj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
 
-        public void Usun(int id)
+        public Task Usun(int id)
         {
             throw new NotImplementedException();
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public Task Aktualizuj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
@@ -101,38 +111,42 @@ namespace UnitTesting.ControllerTests
            new Zasob { ZasobId = 1, Nazwa = "Jedyny Zasob", Ilosc = 10}
        };
 
-        public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+        public async Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby()
         {
-            return zasoby.OrderBy(z => z.Nazwa);
-        }
-        public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStan)
-        {
-            return zasoby.Where(z => z.Ilosc < minimalnyStan);
-        }
-        public Zasob PobierzZasobPoId(int id)
-        {
-            return zasoby.Where(z => z.ZasobId == id).FirstOrDefault();
-        }
-        public int PoliczZasoby()
-        {
-            return zasoby.Count;
-        }
-        public int SumarycznaIloscZasobow()
-        {
-            return zasoby.Sum(z => z.Ilosc);
+            return await Task.FromResult(zasoby.OrderBy(z => z.Nazwa));
         }
 
-        public void Dodaj(Zasob zasob)
+        public async Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStan)
+        {
+            return await Task.FromResult(zasoby.Where(z => z.Ilosc < minimalnyStan));
+        }
+
+        public async Task<Zasob?> PobierzZasobPoId(int id)
+        {
+            return await Task.FromResult(zasoby.FirstOrDefault(z => z.ZasobId == id));
+        }
+
+        public async Task<int> PoliczZasoby()
+        {
+            return await Task.FromResult(zasoby.Count);
+        }
+
+        public async Task<int> SumarycznaIloscZasobow()
+        {
+            return await Task.FromResult(zasoby.Sum(z => z.Ilosc));
+        }
+
+        public Task Dodaj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
 
-        public void Usun(int id)
+        public Task Usun(int id)
         {
             throw new NotImplementedException();
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public Task Aktualizuj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
@@ -146,38 +160,42 @@ namespace UnitTesting.ControllerTests
            new Zasob { ZasobId = 2, Nazwa = "Inny Pusty", Ilosc = 0}
        };
 
-        public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+        public async Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby()
         {
-            return zasoby.OrderBy(z => z.Nazwa);
-        }
-        public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStan)
-        {
-            return zasoby.Where(z => z.Ilosc < minimalnyStan);
-        }
-        public Zasob PobierzZasobPoId(int id)
-        {
-            return zasoby.Where(z => z.ZasobId == id).FirstOrDefault();
-        }
-        public int PoliczZasoby()
-        {
-            return zasoby.Count;
-        }
-        public int SumarycznaIloscZasobow()
-        {
-            return zasoby.Sum(z => z.Ilosc);
+            return await Task.FromResult(zasoby.OrderBy(z => z.Nazwa));
         }
 
-        public void Dodaj(Zasob zasob)
+        public async Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStan)
+        {
+            return await Task.FromResult(zasoby.Where(z => z.Ilosc < minimalnyStan));
+        }
+
+        public async Task<Zasob?> PobierzZasobPoId(int id)
+        {
+            return await Task.FromResult(zasoby.FirstOrDefault(z => z.ZasobId == id));
+        }
+
+        public async Task<int> PoliczZasoby()
+        {
+            return await Task.FromResult(zasoby.Count);
+        }
+
+        public async Task<int> SumarycznaIloscZasobow()
+        {
+            return await Task.FromResult(zasoby.Sum(z => z.Ilosc));
+        }
+
+        public Task Dodaj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
 
-        public void Usun(int id)
+        public Task Usun(int id)
         {
             throw new NotImplementedException();
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public Task Aktualizuj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
@@ -191,38 +209,42 @@ namespace UnitTesting.ControllerTests
            new Zasob { ZasobId = 2, Nazwa = "", Ilosc = -1}
        };
 
-        public IEnumerable<Zasob> PobierzPosortowaneZasoby()
+        public async Task<IEnumerable<Zasob>> PobierzPosortowaneZasoby()
         {
-            return zasoby.OrderBy(z => z.Nazwa);
-        }
-        public IEnumerable<Zasob> PobierzZasobyPonizejStanu(int minimalnyStan)
-        {
-            return zasoby.Where(z => z.Ilosc < minimalnyStan);
-        }
-        public Zasob PobierzZasobPoId(int id)
-        {
-            return zasoby.Where(z => z.ZasobId == id).FirstOrDefault();
-        }
-        public int PoliczZasoby()
-        {
-            return zasoby.Count;
-        }
-        public int SumarycznaIloscZasobow()
-        {
-            return zasoby.Sum(z => z.Ilosc);
+            return await Task.FromResult(zasoby.OrderBy(z => z.Nazwa));
         }
 
-        public void Dodaj(Zasob zasob)
+        public async Task<IEnumerable<Zasob>> PobierzZasobyPonizejStanu(int minimalnyStan)
+        {
+            return await Task.FromResult(zasoby.Where(z => z.Ilosc < minimalnyStan));
+        }
+
+        public async Task<Zasob?> PobierzZasobPoId(int id)
+        {
+            return await Task.FromResult(zasoby.FirstOrDefault(z => z.ZasobId == id));
+        }
+
+        public async Task<int> PoliczZasoby()
+        {
+            return await Task.FromResult(zasoby.Count);
+        }
+
+        public async Task<int> SumarycznaIloscZasobow()
+        {
+            return await Task.FromResult(zasoby.Sum(z => z.Ilosc));
+        }
+
+        public Task Dodaj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
 
-        public void Usun(int id)
+        public Task Usun(int id)
         {
             throw new NotImplementedException();
         }
 
-        public void Aktualizuj(Zasob zasob)
+        public Task Aktualizuj(Zasob zasob)
         {
             throw new NotImplementedException();
         }
@@ -231,97 +253,97 @@ namespace UnitTesting.ControllerTests
     public class ZasobyControllerTests
     {
         [Fact]
-        public void Pobieranie_Wszystkich_Zasobow()
+        public async Task Pobieranie_Wszystkich_Zasobow()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetWszystkie();
+            var result = await ctrl.GetWszystkie();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Equal(svc.zasoby.Count, zasoby.Count());
         }
 
         [Fact]
-        public void Pobieranie_Zasobow_Ponizej_Stanu()
+        public async Task Pobieranie_Zasobow_Ponizej_Stanu()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetPonizejStanu(4);
+            var result = await ctrl.GetPonizejStanu(4);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.All(zasoby, z => Assert.True(z.Ilosc < 4));
         }
 
         [Fact]
-        public void Pobieranie_zasobu_po_ID()
+        public async Task Pobieranie_zasobu_po_ID()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetZasob(1);
+            var result = await ctrl.GetZasob(1);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasob = Assert.IsType<Zasob>(ok.Value);
             Assert.Equal(1, zasob.ZasobId);
-            var notFoundResult = ctrl.GetZasob(999);
+            var notFoundResult = await ctrl.GetZasob(999);
             Assert.IsType<NotFoundResult>(notFoundResult.Result);
         }
 
         [Fact]
-        public void Pobieranie_liczby_typow_zasobow()
+        public async Task Pobieranie_liczby_typow_zasobow()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetLiczbaZasobow();
+            var result = await ctrl.GetLiczbaZasobow();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(svc.zasoby.Count, ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_sumy_zasobow()
+        public async Task Pobieranie_sumy_zasobow()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetSumarycznaIlosc();
+            var result = await ctrl.GetSumarycznaIlosc();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(svc.zasoby.Sum(z => z.Ilosc), ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_Wszystkich_Zasobow_Pusta_Lista()
+        public async Task Pobieranie_Wszystkich_Zasobow_Pusta_Lista()
         {
             var svc = new FakeZarzadzanieZasobamiEmptyList();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetWszystkie();
+            var result = await ctrl.GetWszystkie();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Empty(zasoby);
         }
 
         [Fact]
-        public void Pobieranie_liczby_typow_zasobow_pusta_lista()
+        public async Task Pobieranie_liczby_typow_zasobow_pusta_lista()
         {
             var svc = new FakeZarzadzanieZasobamiEmptyList();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetLiczbaZasobow();
+            var result = await ctrl.GetLiczbaZasobow();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(0, ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_sumy_zasobow_pusta_lista()
+        public async Task Pobieranie_sumy_zasobow_pusta_lista()
         {
             var svc = new FakeZarzadzanieZasobamiEmptyList();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetSumarycznaIlosc();
+            var result = await ctrl.GetSumarycznaIlosc();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(0, ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_Wszystkich_Zasobow_Jeden_Element()
+        public async Task Pobieranie_Wszystkich_Zasobow_Jeden_Element()
         {
             var svc = new FakeZarzadzanieZasobamiSingleItem();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetWszystkie();
+            var result = await ctrl.GetWszystkie();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Single(zasoby);
@@ -329,31 +351,31 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void Pobieranie_liczby_typow_zasobow_jeden_element()
+        public async Task Pobieranie_liczby_typow_zasobow_jeden_element()
         {
             var svc = new FakeZarzadzanieZasobamiSingleItem();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetLiczbaZasobow();
+            var result = await ctrl.GetLiczbaZasobow();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(1, ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_sumy_zasobow_jeden_element()
+        public async Task Pobieranie_sumy_zasobow_jeden_element()
         {
             var svc = new FakeZarzadzanieZasobamiSingleItem();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetSumarycznaIlosc();
+            var result = await ctrl.GetSumarycznaIlosc();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(10, ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_Zasobow_Ponizej_Stanu_Wszystkie_Zasoby_Spelniaja_Warunek()
+        public async Task Pobieranie_Zasobow_Ponizej_Stanu_Wszystkie_Zasoby_Spelniaja_Warunek()
         {
             var svc = new FakeZarzadzanieZasobamiZeroQuantity();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetPonizejStanu(1);
+            var result = await ctrl.GetPonizejStanu(1);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Equal(2, zasoby.Count());
@@ -361,73 +383,73 @@ namespace UnitTesting.ControllerTests
         }
 
         [Fact]
-        public void Pobieranie_Zasobow_Ponizej_Stanu_Zadne_Zasoby_Nie_Spelniaja_Warunku()
+        public async Task Pobieranie_Zasobow_Ponizej_Stanu_Zadne_Zasoby_Nie_Spelniaja_Warunku()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetPonizejStanu(0);
+            var result = await ctrl.GetPonizejStanu(0);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Empty(zasoby);
         }
 
         [Fact]
-        public void Pobieranie_sumy_zasobow_zerowe_ilosci()
+        public async Task Pobieranie_sumy_zasobow_zerowe_ilosci()
         {
             var svc = new FakeZarzadzanieZasobamiZeroQuantity();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetSumarycznaIlosc();
+            var result = await ctrl.GetSumarycznaIlosc();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(0, ok.Value);
         }
 
         [Fact]
-        public void Pobieranie_zasobu_po_ID_pusta_lista()
+        public async Task Pobieranie_zasobu_po_ID_pusta_lista()
         {
             var svc = new FakeZarzadzanieZasobamiEmptyList();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetZasob(1);
+            var result = await ctrl.GetZasob(1);
             Assert.IsType<NotFoundResult>(result.Result);
         }
 
         [Fact]
-        public void Pobieranie_Wszystkich_Zasobow_Null_Wartosci()
+        public async Task Pobieranie_Wszystkich_Zasobow_Null_Wartosci()
         {
             var svc = new FakeZarzadzanieZasobamiNullValues();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetWszystkie();
+            var result = await ctrl.GetWszystkie();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Equal(2, zasoby.Count());
         }
 
         [Fact]
-        public void Pobieranie_sumy_zasobow_ujemne_wartosci()
+        public async Task Pobieranie_sumy_zasobow_ujemne_wartosci()
         {
             var svc = new FakeZarzadzanieZasobamiNullValues();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetSumarycznaIlosc();
+            var result = await ctrl.GetSumarycznaIlosc();
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             Assert.Equal(4, ok.Value);
         }
 
         [Fact]
-        public void GetPonizejStanu_z_ujemnym_parametrem()
+        public async Task GetPonizejStanu_z_ujemnym_parametrem()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetPonizejStanu(-5);
+            var result = await ctrl.GetPonizejStanu(-5);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Empty(zasoby);
         }
 
         [Fact]
-        public void GetPonizejStanu_z_bardzo_wysokim_parametrem()
+        public async Task GetPonizejStanu_z_bardzo_wysokim_parametrem()
         {
             var svc = new FakeZarzadzanieZasobami();
             var ctrl = new ZasobyController(svc);
-            var result = ctrl.GetPonizejStanu(1000);
+            var result = await ctrl.GetPonizejStanu(1000);
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var zasoby = Assert.IsAssignableFrom<IEnumerable<Zasob>>(ok.Value);
             Assert.Equal(2, zasoby.Count());
