@@ -10,6 +10,7 @@ namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Pracownik")]
     public class ZasobyController : ControllerBase
     {
         private readonly IZasobyService zasobyService;

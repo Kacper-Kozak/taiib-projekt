@@ -11,12 +11,28 @@
             <li class="nav-item">
               <a class="nav-link text-white" [routerLink]="['/']">Panel główny</a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link text-white" [routerLink]="['zasoby']">Magazyn</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-white" [routerLink]="['zlecenia']">Zlecenia</a>
-            </li>
+            
+            @if(tokenService.isEmployee()) {
+              <li class="nav-item">
+                <a class="nav-link text-white" [routerLink]="['zlecenia/wszystkie']">Zlecenia wszystkie</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" [routerLink]="['zasoby']">Magazyn</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" [routerLink]="['zamowienia']">Zamowienia</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" [routerLink]="['sprzety']">Sprzety</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" [routerLink]="['uzytkownicy']">Uzytkownicy</a>
+              </li>
+            } @else {
+              <li class="nav-item">
+                <a class="nav-link text-white" [routerLink]="['zlecenia']">Zlecenia</a>
+              </li>
+            }
           } @else {
             <li class="nav-item">
               <a class="nav-link text-white" [routerLink]="['login']">Logowanie</a>

@@ -5,10 +5,13 @@ using IBLL;
 using Model;
 using API.DTO;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Pracownik")]
     public class ZamowieniaController : ControllerBase
     {
         private readonly IZamowieniaService zamowieniaService;

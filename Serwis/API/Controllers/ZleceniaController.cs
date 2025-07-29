@@ -1,5 +1,6 @@
 ﻿using API.DTO;
 using IBLL;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Model;
@@ -96,6 +97,7 @@ namespace API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [Authorize(Roles = "Pracownik")]
         public async Task<IActionResult> AktualizujZlecenie(int id, [FromBody] ZleceniePutDTO zlecenieDTO)
         {
             if(zlecenieDTO == null)

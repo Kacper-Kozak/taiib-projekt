@@ -14,6 +14,7 @@ import { SprzetyFormularzComponent } from './pages/sprzety-formularz/sprzety-for
 import { straznikGuard } from './straznik.guard';
 import { RejestracjaComponent } from './pages/rejestracja/rejestracja.component';
 import { UzytkownicyComponent } from './pages/uzytkownicy/uzytkownicy.component';
+import { pracownikGuard } from './pracownik.guard';
 
 export const routes: Routes = [
   { 
@@ -27,6 +28,7 @@ export const routes: Routes = [
       },
       { 
         path: 'zasoby', 
+        canActivate: [pracownikGuard],
         children: [
           {
             path: '',
@@ -39,7 +41,8 @@ export const routes: Routes = [
         ]
       },
             { 
-        path: 'uzytkownicy', 
+        path: 'uzytkownicy',
+        canActivate: [pracownikGuard],
         children: [
           {
             path: '',
@@ -66,6 +69,7 @@ export const routes: Routes = [
       },
       {
         path: 'sprzety',
+        canActivate: [pracownikGuard],
         children: [
           {
             path: '',
@@ -83,6 +87,7 @@ export const routes: Routes = [
       },
       {
         path: 'zamowienia',
+        canActivate: [pracownikGuard],
         children: [
           {
             path: '',
