@@ -15,8 +15,8 @@ export const appConfig: ApplicationConfig = {
       JwtModule.forRoot({
         config: {
           tokenGetter: getToken,
-          allowedDomains: ['localhost:5219'],
-          disallowedRoutes: ['localhost:5219/api/autoryzacja']
+          allowedDomains: ['localhost:5219', 'taiib-dbkgk-b5fef6c2b6gxaqgc.polandcentral-01.azurewebsites.net'],
+          disallowedRoutes: ['localhost:5219/api/uzytkownicy/logowanie', 'taiib-dbkgk-b5fef6c2b6gxaqgc.polandcentral-01.azurewebsites.net/uzytkownicy/logowanie']
         }
       })
     ),
