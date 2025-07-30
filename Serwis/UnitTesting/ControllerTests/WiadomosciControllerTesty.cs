@@ -259,9 +259,7 @@ public class WiadomosciControllerTesty
         var uzytkownicySvc = new FakeUzytkownicyService();
         var zleceniaSvc = new FakeIZleceniaService();
         var ctrl = new WiadomosciController(svc, uzytkownicySvc, zleceniaSvc);
-
-        var result = await ctrl.GetWszystkieAsync();
-
+        var result = await ctrl.GetWszystkie();
         var ok = Assert.IsType<OkObjectResult>(result.Result);
         var list = Assert.IsAssignableFrom<IEnumerable<Wiadomosc>>(ok.Value);
         Assert.Equal(3, list.Count());
