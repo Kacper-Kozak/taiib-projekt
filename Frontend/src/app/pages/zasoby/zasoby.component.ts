@@ -90,6 +90,7 @@ export class ZasobyComponent implements OnInit {
         this.zasobyService.aktualizujZasob(id, updatedZasob).subscribe({
           next: () => {
             this.loadAll();
+            this.loadStats();
           },
           error: (error) => {
             console.error('Błąd podczas aktualizacji zasobu: ', error);
@@ -103,6 +104,7 @@ export class ZasobyComponent implements OnInit {
     if (confirm('Czy na pewno chcesz usunąć ten zasób?')) {
       this.zasobyService.usunZasob(id).subscribe(() => {
         this.zasoby = this.zasoby.filter(z => z.zasobId !== id);
+        this.loadStats();
       });
     }
   }

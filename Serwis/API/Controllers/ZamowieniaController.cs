@@ -5,10 +5,13 @@ using IBLL;
 using Model;
 using API.DTO;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Pracownik")]
     public class ZamowieniaController : ControllerBase
     {
         private readonly IZamowieniaService zamowieniaService;
@@ -38,7 +41,7 @@ namespace API.Controllers
 
         // GET: api/zamowienia/data/malejaco
         [HttpGet("data/malejaco")]
-        public async Task<ActionResult<IEnumerable<Zamowienie>>> GetSortPoDacieMalejaco(DateTime data) //ToDo: naprawić działanie DateTime - Zamienić na Date albo przedział czasu
+        public async Task<ActionResult<IEnumerable<Zamowienie>>> GetSortPoDacieMalejaco(DateTime data)
         {
             var zamowienia = await zamowieniaService.PobierzZamowieniaSortPoDacieMal(data);
             return Ok(zamowienia);

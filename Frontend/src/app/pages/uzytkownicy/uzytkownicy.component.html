@@ -43,6 +43,8 @@
               (click)="zapiszZmiany(u)">Zapisz</button>
             <button class="btn btn-primary btn-sm me-1" *ngIf="czyEdytowany(u.uzytkownikId)"
               (click)="anulujEdycje()">Anuluj</button>
+            <button class="btn btn-primary btn-sm me-1"
+              (click)="usunUzytkownika(u.uzytkownikId)">Usuń</button>
           </td>
         </tr>
       }

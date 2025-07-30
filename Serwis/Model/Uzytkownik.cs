@@ -12,6 +12,7 @@ namespace Model
             public string Nazwa { get; set; }
 
             [MaxLength(100)]
+            [JsonIgnore]
             public string Haslo { get; set; }
 
             [MaxLength(50)]

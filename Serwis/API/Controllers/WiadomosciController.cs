@@ -25,7 +25,7 @@ namespace API.Controllers
 
         // GET: api/wiadomosci
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Wiadomosc>>> GetWszystkieAsync()
+        public async Task<ActionResult<IEnumerable<Wiadomosc>>> GetWszystkie()
         {
             var wiadomosci = await wiadomosciService.PobierzWszystkieWiadomosci();
             return Ok(wiadomosci);

@@ -6,6 +6,7 @@ using Xunit;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace UnitTesting.ServiceTests
 {
@@ -21,7 +22,7 @@ namespace UnitTesting.ServiceTests
         }
 
         [Fact]
-        public void PobierzWszystkieWiadomosci()
+        public async Task PobierzWszystkieWiadomosci()
         {
             var messages = new List<Wiadomosc>
             {
@@ -29,16 +30,16 @@ namespace UnitTesting.ServiceTests
                 new Wiadomosc { WiadomoscId = 2, DataWyslania = DateTime.Now }
             };
 
-            mockRepo.Setup(repo => repo.PobierzWszystkie()).Returns(messages.AsQueryable());
+            mockRepo.Setup(repo => repo.PobierzWszystkie()).ReturnsAsync(messages.AsQueryable());
 
-            var result = wiadomosciService.PobierzWszystkieWiadomosci().ToList();
+            var result = await wiadomosciService.PobierzWszystkieWiadomosci();
 
-            Assert.Equal(2, result.Count);
-            Assert.Equal(2, result[0].WiadomoscId);
+            Assert.Equal(2, result.Count());
+            Assert.Equal(2, result.First().WiadomoscId);
         }
 
         [Fact]
-        public void PobierzWiadomosciPoNadawcy()
+        public async Task PobierzWiadomosciPoNadawcy()
         {
             int nadawcaId = 1;
             var messages = new List<Wiadomosc>
@@ -47,101 +48,99 @@ namespace UnitTesting.ServiceTests
                 new Wiadomosc { WiadomoscId = 2, NadawcaId = nadawcaId, DataWyslania = DateTime.Now }
             };
 
-            mockRepo.Setup(r => r.PobierzPoNadawcy(nadawcaId)).Returns(messages.AsQueryable());
+            mockRepo.Setup(r => r.PobierzPoNadawcy(nadawcaId)).ReturnsAsync(messages.AsQueryable());
 
-            var result = wiadomosciService.PobierzWiadomosciPoNadawcy(nadawcaId).ToList();
+            var result = await wiadomosciService.PobierzWiadomosciPoNadawcy(nadawcaId);
 
-            Assert.Equal(2, result.Count);
-            Assert.Equal(2, result[0].WiadomoscId);
+            Assert.Equal(2, result.Count());
+            Assert.Equal(2, result.First().WiadomoscId);
         }
 
         [Fact]
-        public void PobierzWiadomoscPoId()
+        public async Task PobierzWiadomoscPoId()
         {
             int id = 42;
             var message = new Wiadomosc { WiadomoscId = id };
-            mockRepo.Setup(r => r.PobierzPoId(id)).Returns(message);
+            mockRepo.Setup(r => r.PobierzPoId(id)).ReturnsAsync(message);
 
-            var result = wiadomosciService.PobierzWiadomoscPoId(id);
+            var result = await wiadomosciService.PobierzWiadomoscPoId(id);
 
             Assert.Equal(id, result.WiadomoscId);
         }
 
         [Fact]
-        public void DodajWiadomoscCzyWyrzucaWyjatek()
+        public async Task DodajWiadomoscCzyWyrzucaWyjatek()
         {
-            Assert.Throws<ArgumentNullException>(() => wiadomosciService.DodajWiadomosc(null));
+            await Assert.ThrowsAsync<ArgumentNullException>(() => wiadomosciService.DodajWiadomosc(null));
         }
 
         [Fact]
-        public void DodajWiadomosc()
+        public async Task DodajWiadomosc()
         {
             Wiadomosc message = new Wiadomosc { Tresc = "text" };
-            wiadomosciService.DodajWiadomosc(message);
+            await wiadomosciService.DodajWiadomosc(message);
             mockRepo.Verify(r => r.Dodaj(It.Is<Wiadomosc>(w => w.Tresc == "text" && w.DataWyslania <= DateTime.Now)), Times.Once);
             mockRepo.Verify(r => r.Zapisz(), Times.Once);
         }
 
         [Fact]
-        public void UsunWiadomosc()
+        public async Task UsunWiadomosc()
         {
             int id = 3;
-            wiadomosciService.UsunWiadomosc(id);
+            await wiadomosciService.UsunWiadomosc(id);
             mockRepo.Verify(r => r.Usun(id), Times.Once);
             mockRepo.Verify(r => r.Zapisz(), Times.Once);
         }
 
         [Fact]
-        public void WyslijWiadomoscCzyWyrzucaWyjatek()
+        public async Task WyslijWiadomoscCzyWyrzucaWyjatek()
         {
-            Assert.Throws<ArgumentException>(() => wiadomosciService.WyslijWiadomosc(1, 2, 3, null));
-            Assert.Throws<ArgumentException>(() => wiadomosciService.WyslijWiadomosc(1, 2, 3, ""));
+            await Assert.ThrowsAsync<ArgumentException>(() => wiadomosciService.WyslijWiadomosc(1, 2, 3, null));
+            await Assert.ThrowsAsync<ArgumentException>(() => wiadomosciService.WyslijWiadomosc(1, 2, 3, ""));
         }
 
         [Fact]
-        public void PoliczWiadomosci()
+        public async Task PoliczWiadomosci()
         {
             var messages = new List<Wiadomosc> { new Wiadomosc(), new Wiadomosc(), new Wiadomosc() };
-            mockRepo.Setup(r => r.PobierzWszystkie()).Returns(messages.AsQueryable());
+            mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(messages.AsQueryable());
 
-            int count = wiadomosciService.PoliczWiadomosci();
+            int count = await wiadomosciService.PoliczWiadomosci();
 
             Assert.Equal(3, count);
         }
 
         [Fact]
-        public void PobierzWszystkieWiadomosci_PustaLista_ZwracaPustaListe()
+        public async Task PobierzWszystkieWiadomosci_PustaLista_ZwracaPustaListe()
         {
             var pustaLista = new List<Wiadomosc>();
-            mockRepo.Setup(r => r.PobierzWszystkie()).Returns(pustaLista.AsQueryable());
+            mockRepo.Setup(r => r.PobierzWszystkie()).ReturnsAsync(pustaLista.AsQueryable());
 
-            var result = wiadomosciService.PobierzWszystkieWiadomosci().ToList();
+            var result = await wiadomosciService.PobierzWszystkieWiadomosci();
 
             Assert.Empty(result);
         }
 
         [Fact]
-        public void PobierzWiadomosciPoNadawcy_NieistniejacyNadawca_ZwracaPustaListe()
+        public async Task PobierzWiadomosciPoNadawcy_NieistniejacyNadawca_ZwracaPustaListe()
         {
             int nieistniejacyId = 999;
             var messages = new List<Wiadomosc>();
-            mockRepo.Setup(r => r.PobierzPoNadawcy(nieistniejacyId)).Returns(messages.AsQueryable());
+            mockRepo.Setup(r => r.PobierzPoNadawcy(nieistniejacyId)).ReturnsAsync(messages.AsQueryable());
 
-            var result = wiadomosciService.PobierzWiadomosciPoNadawcy(nieistniejacyId).ToList();
+            var result = await wiadomosciService.PobierzWiadomosciPoNadawcy(nieistniejacyId);
 
             Assert.Empty(result);
         }
 
         [Fact]
-        public void PobierzWiadomoscPoId_NieistniejaceId_ZwracaNull()
+        public async Task PobierzWiadomoscPoId_NieistniejaceId_ZwracaNull()
         {
             int nieistniejaceId = 999;
-            mockRepo.Setup(r => r.PobierzPoId(nieistniejaceId)).Returns((Wiadomosc)null);
-            var result = wiadomosciService.PobierzWiadomoscPoId(nieistniejaceId);
+            mockRepo.Setup(r => r.PobierzPoId(nieistniejaceId)).ReturnsAsync((Wiadomosc)null);
+            var result = await wiadomosciService.PobierzWiadomoscPoId(nieistniejaceId);
 
             Assert.Null(result);
         }
-
-
     }
 }

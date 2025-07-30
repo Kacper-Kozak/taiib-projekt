@@ -5,11 +5,13 @@ using Microsoft.AspNetCore.Mvc;
 using API.DTO;
 using DAL.DTOs;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Pracownik")]
     public class UzytkownicyController : ControllerBase
     {
         private readonly IUzytkownicyService uzytkownicyService;
@@ -44,6 +46,7 @@ namespace API.Controllers
         }
         
         [HttpPost("login")]
+        [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] LoginFormDTO form)
         {
             var token = await uzytkownicyService.LoginAsync(form);
@@ -62,6 +65,7 @@ namespace API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [AllowAnonymous]
         public async Task<ActionResult<Uzytkownik>> Dodaj([FromBody] UzytkownikDTO uzytkownikDto)
         {
             var uzytkownik = new Uzytkownik

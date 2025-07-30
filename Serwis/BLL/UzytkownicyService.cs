@@ -38,6 +38,10 @@ namespace BLL
 
         public async Task Dodaj(Uzytkownik uzytkownik)
         {
+            var istniejacyUzytkownik = await repo.PobierzPoNazwie(uzytkownik.Nazwa);
+
+            if (istniejacyUzytkownik != null) throw new BadRequestException("Uzytkownik o tej nazwie juz istnieje");
+            
             await repo.Dodaj(uzytkownik);
             await repo.Zapisz();
         }
@@ -97,7 +101,7 @@ namespace BLL
                 return tokenHandler.WriteToken(token);
             }
 
-            throw new BadRequestException("Podano niepoprawny Login lub Hasło." + loginFormDTO.Haslo);
+            throw new BadRequestException("Podano niepoprawny Login lub Hasło.");
         }
     }
 }

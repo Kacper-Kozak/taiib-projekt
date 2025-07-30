@@ -1,5 +1,8 @@
 <main class="w-100 d-flex flex-column vh-100 align-items-center">
-  <form class="d-flex flex-column bg-white p-4" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  @if (errorMsg) {
+    <div class="alert alert-danger">{{ errorMsg }}</div>
+  }
+  <form class="d-flex flex-column bg-white p-4 mt-5" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
     <h2 class="mb-3">Zaloguj się</h2>
     <input class="form-control mb-3" type="text" formControlName="nazwa" placeholder="Nazwa">
     <input class="form-control mb-3" type="password" formControlName="haslo" placeholder="Hasło">
@@ -13,5 +16,5 @@
       }
     </button>
   </form>
-  <a class="mt-3 link-underline-opacity-0" routerLink="/rejestracja">Nie mam konta, zarejestruj</a>
+  <a class="mt-3 link-underline-opacity-0" routerLink="/rejestracja">Nie mam konta - zarejestruj</a>
 </main>

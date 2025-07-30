@@ -40,6 +40,18 @@ export class UzytkownicyComponent implements OnInit {
     this.edytowanyUzytkownikId = null;
   }
 
+  usunUzytkownika(id: number): void {
+    if (confirm('Czy na pewno chcesz usunąć ten zasób?')) {
+      this.uzytkownicyService.usunUzytkownika(id).subscribe({
+        next: () => {
+          this.komunikat = `Usunięto użytkownika`;
+          this.pobierzUzytkownikow();
+        },
+        error: () => this.blad = 'Wystąpił błąd podczas usuwania.'
+      })
+    }
+  }
+
   zapiszZmiany(uzytkownik: Uzytkownik): void {
     const dto: UzytkownikDTO = {
       nazwa: uzytkownik.nazwa,

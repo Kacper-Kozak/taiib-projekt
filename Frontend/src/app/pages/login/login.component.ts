@@ -13,6 +13,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class LoginComponent {
   loginForm: FormGroup;
   isLoading = false;
+  errorMsg: string | null = null;
 
   constructor(
     private fb: FormBuilder, 
@@ -37,11 +38,10 @@ export class LoginComponent {
           console.error(res);
           this.isLoading = false;
         
-          let errorMsg = '';
           if (res.status == 0) {
-            errorMsg = 'Nie uda�o si� po��czy� z serwerem';
+            this.errorMsg = 'Nie udało się połączyć z serwerem';
           } else {
-            errorMsg = res.statusText;
+            this.errorMsg = res.error.detail;
           }
         }
       });
